@@ -32,7 +32,8 @@ const { meta, body } = parseMetadata(raw_md);
 // Only support title and data metadata for now 
 document.getElementById("page-title").textContent = `Hector Astrom HTMAA: {meta.title}` ?? "TITLE MISSING"; 
 document.getElementById("post-title").textContent = meta.title ?? "TITLE MISSING";
-document.getElementById("post-date").textContent = meta.date ?? "";
+document.getElementById("post-created").textContent = meta["post-created"] ? `Created: ${meta["post-created"]}` : "";
+document.getElementById("post-updated").textContent = meta["post-updated"] ? `Updated: ${meta["post-updated"]}` : "";
 
 // Override marked image rendered for custom insertion (specify width / caption)
 const sizeClasses = {

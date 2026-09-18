@@ -1,10 +1,8 @@
 ---
 title: Week 1
-date: 2026-09-09
+post-created: 2026-09-09
+post-updated: 2026-09-18
 ---
-# Welcome week 1!
-This week we came up with final project designs.
-
-![Check my corkboard](cork_board.jpg "w=1")
-![smaller corkboard](cork_board.jpg "w=1/4")
-![]
+# Overview
+### Goals
+1. Final project planning

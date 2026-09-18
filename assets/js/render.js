@@ -2,28 +2,55 @@
 // Request: Generate a JS script to automatically parse markdown files in posts/
 // into complete HTML pages, adhering to the template in weekly.html.
 
-import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js"
+import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
+// see extensions available: https://marked.js.org/using_advanced#extensions
 
-function parseFrontMatter(raw) {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  if (!match) return { meta: {}, body: raw };
+function parseMetadata(raw_md) {
+  // Search for metadata header
+  const match = raw_md.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!match) return { meta: {}, body: raw_md };
+  
+  // Grab metadata separately
   const meta = Object.fromEntries(
-    match[1].split("\n").filter(Boolean).map(line => {
-      const [key, ...rest] = line.split(":");
-      return [key.trim(), rest.join(":").trim()];
-    })
+    match[1]
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => {
+        const [key, ...rest] = line.split(":");
+        return [key.trim(), rest.join(":").trim()];
+      }),
   );
   return { meta, body: match[2] };
 }
 
 const params = new URLSearchParams(location.search);
-const slug = params.get("post"); // e.g. weekly.html?post=week-1
+const slug = params.get("post"); // e.g. weekly.html?post=week-1 gives week-1
 
-const raw = await fetch(`./posts/${slug}.md`).then(r => r.text());
-const { meta, body } = parseFrontMatter(raw);
+const raw_md = await fetch(`./posts/${slug}.md`).then((r) => r.text());
+const { meta, body } = parseMetadata(raw_md);
 
-document.getElementById("page-title").textContent = meta.title ?? "Untitled";
-document.getElementById("post-title").textContent = meta.title ?? "Untitled";
+// Only support title and data metadata for now 
+document.getElementById("page-title").textContent = `Hector Astrom HTMAA: {meta.title}` ?? "TITLE MISSING"; 
+document.getElementById("post-title").textContent = meta.title ?? "TITLE MISSING";
 document.getElementById("post-date").textContent = meta.date ?? "";
-document.getElementById("post-body").innerHTML = marked.parse(body);
 
+// Override marked image rendered for custom insertion (specify width / caption)
+const sizeClasses = {
+  "1/4": "img-w-25", 
+  "1/2": "img-w-50",
+  "1": "img-w-100"
+};
+
+// Insert images with ![caption](img_path "w=1/2") 
+// -> {href=img_path, title="w=1/2", text="caption"}
+const renderer = new marked.Renderer()
+renderer.image = ({href, title, text}) => { // inline method
+  const src = `assets/img/${slug}/${href}`;
+  const cls = title ? sizeClasses[title.slice(2)] : sizeClasses["1"]; // default full width
+  const caption = text ? `<figcaption>${text}</figcaption>` : ""
+  return `<figure class="${cls}"><img src="${src}" alt="${text}">${caption}</figure>`;
+}
+marked.use({ renderer });
+
+// Insert marked processing
+document.getElementById("post-body").innerHTML = marked.parse(body);

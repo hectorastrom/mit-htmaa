@@ -1,11 +1,42 @@
+@font-face {
+    font-family: "Newsreader";
+    src: url("../fonts/newsreader/Newsreader_24pt-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    src: url("../fonts/newsreader/Newsreader_24pt-Italic.ttf") format("truetype");
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    src: url("../fonts/newsreader/Newsreader_24pt-Bold.ttf") format("truetype");
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    src: url("../fonts/newsreader/Newsreader_24pt-BoldItalic.ttf") format("truetype");
+    font-weight: bold;
+    font-style: italic;
+}
+
 body {
     background-color: beige;
+    font-family: "Newsreader", serif;
 }
 
 img {
     width: 100%;
     height: auto;
     display: block;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
 }
 
 .img-w-100 { width: 100%; }

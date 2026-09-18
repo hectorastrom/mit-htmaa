@@ -1,0 +1,4 @@
+export const posts = [
+  { slug: "week-1", title: "Week 1: Final Project Ideation" },
+  { slug: "week-2", title: "Week 2: Project Management, Computer-Controlled Cutting" },
+];

@@ -1,11 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Hector Astrom's fab class home page</title>
-</head>
-<body>
-Hector Astrom's fab class home page
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Hector Astrom - How to Make Almost Anything</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <h2>Welcome</h2>
+    <p>
+        Welcome to my HTMAA page! This is where I'll store progress of my work
+        throughout the weeks.
+    </p>
+    <h2>Website structure ideas</h2>
+    <ul>
+        <li>Main page: built like a crime coard board, with red threads
+        connecting the weeks</li>
+        <img src="assets/img/cork_board.jpg" alt="cork board example">
+        <li>
+            <b>Weekly pages:</b> support for images, cad files (+ render),
+            headings, automatic markdown conversion using <code>marked</code>
+        <ul>
+            <li>
+                Con: requires <code>npm</code> 
+            </li>
+        </ul>
+        </li>
+    </ul>
+
+    <h1>Weekly</h1>
+    <ul id="post-list"></ul>
+    <!-- Private module for this file -->
+    <script type="module">
+        // Get list of posts (manually maintained)
+        import { posts } from "./posts/manifest.js";
+
+        // Iterate through posts, creating a list item link to them by content
+        // in posts iterable
+        document.getElementById('post-list').innerHTML = posts
+            .map(p => `<li><a href="./weekly.html?post=${p.slug}">${p.title}</a></li>`)
+            .join("");
+    </script>
+  </body>
 </html>
-      

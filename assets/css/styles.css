@@ -31,6 +31,11 @@ body {
     font-family: "Newsreader", serif;
 }
 
+p {
+    line-height: 1.4;
+    display: block;
+}
+
 img {
     width: 100%;
     height: auto;
@@ -49,6 +54,23 @@ img {
     width: 100%;
     height: auto;
     display: block;
+}
+
+.breadcrumbs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: beige;
+    text-align: right;
+    text-transform: lowercase;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+a {
+    color: #ff746c;
 }
 
 .page {

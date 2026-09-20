@@ -29,6 +29,7 @@
 body {
     background-color: beige;
     font-family: "Newsreader", serif;
+    font-size: 1.1rem;
 }
 
 p {
@@ -61,11 +62,8 @@ img {
     top: 0;
     z-index: 10;
     background-color: beige;
-    text-align: right;
     text-transform: lowercase;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
+    padding: 0.75rem 0;
     font-size: 0.9rem;
 }
 

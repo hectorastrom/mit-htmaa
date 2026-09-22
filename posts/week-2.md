@@ -25,7 +25,7 @@ accounting for the kerf of the beam/blade.
 
 ## Log Cabin Design
 
-![A Swedish Log Cabin](log_cabin.jpeg)
+![A Swedish Log Cabin](log_cabin.png)
 
 ### Sketches
 
@@ -55,7 +55,7 @@ the offset as a guideline for how big to make the snap-fit connections. So
 moving forward I'll just offset by thickness on the sketches, and have redefined
 length to `6in-2*kerf` and similarly for the other dimensions.*
 
-![Cube with front panel complete](box-with-face.png)
+![Cube with front panel complete](box-with-face)
 
 --For a good blend of assembly ease and structral integrity I opted for [chamfer
 joints](https://academy.cba.mit.edu/classes/computer_cutting/joints.png)
@@ -68,7 +68,7 @@ pieces that finger joints were the easiest to design in CAD.
 
 Before we complete the whole thing, let's practice laser cutting!
 
-![Walls of cabin complete!](cabin-walls.png)
+![Walls of cabin complete!](cabin-walls)
 
 There were a couple options to add a roof, which I discussed with Liam in EDS.
 One benefit of using cardboard, which I'm leaning into, is its light weight and
@@ -82,7 +82,7 @@ projecting the image of the chimney. Instead, I used the `Combine > Cut`
 operation on the components to carve out the part the chimney intersected the
 roof.
 
-![Carving out the chimeny](chimney.png)
+![Carving out the chimeny](chimney)
 
 Note that I also played around with chamfered finger mounts for the chimney.
 Those were tricky to visualize since for the second chamfer you needed a chamfer
@@ -98,7 +98,7 @@ through.
 To turn the wall components into objects we can laser cut, we'll use the
 `arrange` tool, demonstrated in recitation. 
 
-![Using the arrange tool.](arrange.png)
+![Using the arrange tool.](arrange)
 
 The arrange tool lets us flatten our components onto a plane. We access it in
 the "Manufacturing" mode of Fusion, after building a "Manufacturing model" of
@@ -131,7 +131,7 @@ a sign to my door that says "DUNGEON," as I self-elected myself to take the room
 with *no windows* (at a handsomely reduced rate). So to prepare incoming guests
 to the drab feel that my room projects, I built this sign.
 
-![Dungeon sign file](dungeon.png)
+![Dungeon sign file](dungeon)
 
 We used the [modsproject](https://modsproject.org) software for the Roland
 GX/GS-24 Relative to turn out png (created in Illustrator) into a path for the
@@ -143,4 +143,4 @@ This weekend I also participated in HackMIT 2026, collaborating with my brother
 and two friends to design Socky: a living sock puppet, designed for personalized
 education in elementary schools.
 
-![Socky!](socky.png "w=1/2")
+![Socky!](socky "w=1/2")

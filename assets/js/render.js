@@ -46,10 +46,11 @@ const sizeClasses = {
 // Insert images with ![caption](img_path "w=1/2") 
 // -> {href=img_path, title="w=1/2", text="caption"}
 const renderer = new marked.Renderer()
+let figNum = 0;
 renderer.image = ({href, title, text}) => { // inline method
   const src = `assets/img/${slug}/${href}`.split('.')[0]; // remove extension
   const cls = title ? sizeClasses[title.slice(2)] : sizeClasses["1"]; // default full width
-  const caption = text ? `<figcaption>${text}</figcaption>` : ""
+  const caption = text ? `<figcaption><b>Figure ${++figNum}</b>: ${text}</figcaption>` : ""
   return `<figure class="${cls}"><img src="${src}.jpg" alt="${text}">${caption}</figure>`;
 }
 marked.use({ renderer });

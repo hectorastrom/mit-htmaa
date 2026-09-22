@@ -45,7 +45,7 @@ img {
     padding-bottom: 2.5rem;
 }
 
-.img-w-100 { width: 100%; }
+.img-w-100 { width: 80%; }
 .img-w-50 { width: 50%; }
 .img-w-25 { width: 25%; }
 
@@ -55,6 +55,21 @@ img {
     width: 100%;
     height: auto;
     display: block;
+}
+
+figure img {
+    padding-bottom: 0.8rem;
+}
+
+figcaption {
+    text-align: center;
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+code {
+    font-size: 0.8em;
 }
 
 .breadcrumbs {

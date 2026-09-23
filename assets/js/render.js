@@ -55,5 +55,22 @@ renderer.image = ({href, title, text}) => { // inline method
 }
 marked.use({ renderer });
 
-// Insert marked processing
-document.getElementById("post-body").innerHTML = marked.parse(body);
+// Raw HTML escape hatches, pulled out before marked sees them:
+//   {{start HTML}} ...arbitrary html... {{end HTML}}
+//   {{fusion https://...autodesk360.com/shares/public/SH...}}
+const rawBlocks = [];
+const stash = (html) => `\n\n%%RAW${rawBlocks.push(html) - 1}%%\n\n`;
+
+const fusionEmbed = (url) => {
+  const src = url.includes("mode=embed") ? url : `${url}${url.includes("?") ? "&" : "?"}mode=embed`;
+  return `<iframe src="${src}" width="640" height="480" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" frameborder="0"></iframe>`;
+};
+
+const preprocessed = body
+  .replace(/\{\{\s*start HTML\s*\}\}([\s\S]*?)\{\{\s*end HTML\s*\}\}/gi, (_, html) => stash(html))
+  .replace(/\{\{\s*fusion\s+(\S+?)\s*\}\}/gi, (_, url) => stash(fusionEmbed(url)));
+
+// Insert marked processing, then restore raw blocks
+document.getElementById("post-body").innerHTML = marked
+  .parse(preprocessed)
+  .replace(/<p>%%RAW(\d+)%%<\/p>|%%RAW(\d+)%%/g, (_, a, b) => rawBlocks[a ?? b]);

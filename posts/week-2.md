@@ -120,6 +120,9 @@ The arrange tool lets us flatten our components onto a plane. We access it in
 the "Manufacturing" mode of Fusion, after building a "Manufacturing model" of
 our house. 
 
+Here's the completed CAD model:
+{{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72b14af3bf3141eac8d}}
+
 # Laser Cutting Cabin
 ## Settings and Setup
 Got some tips from fellow students in EDS. Power 100%, speed 14% seemed to work

@@ -6,7 +6,11 @@ post-updated: 2026-09-20
 
 Week 2: [(1)](https://academy.cba.mit.edu/classes/project_management/index.html), [(2)](https://academy.cba.mit.edu/classes/computer_cutting/index.html)
 
-# Overview
+![Final result!](house-demo-2)
+
+## Learnings
+- Leave space for kerf in joints
+- Reference all dimensions to parameters
 
 # Planning
 
@@ -25,24 +29,38 @@ accounting for the kerf of the beam/blade.
 
 ## Log Cabin Design
 
+Here's the kind of design we're going for:
 ![A Swedish Log Cabin](log_cabin.png)
 
-### Sketches
+Cozy, and simple to CAD.
 
-TODO: Insert images of log cabin dimensions, CAD
+I began by sketching the design on paper
+![First pass at the vision I had. No dimensions or consideration to joints yet](hand-sketch.jpg). 
 
-First I sketched out the design on paper.
+Time to CAD!
 
 ### CAD
+
+I am a novice at CAD, but really enjoy it. The process of learning new tools
+peacefully and gradually is a satisfying process, and very easy to see my
+growth. I found my brain initially struggled to think in 3D, but it became
+better each time I revisted the design.
+
+A house is nothing more than a box, with a couple cutouts, and an angled roof on
+top. The chimney we'll worry about later. 
 
 Following Alfonso's [puzzle-making
 tutorial](https://www.youtube.com/watch?v=tYXRD0z2omE), I began by extruding a
 rectangle forming the overall shape of the house.
 
 I focused on keeping all dimensions of the cabin — namely `length`, `width`,
-`height`, `thickness`, `roof_slope`, `roof_angle`, and `kerf` — entirely
-parametric. That way I can revisit this design and start again later. `kerf` was
-found
+`height`, `thickness`, `roof_overhang`, `roof_height`, `chimney_height` and `kerf` — entirely
+parametric. That way I can revisit this design and start again later. *EDIT: I
+realize that I generally just made features (like windows, finger joints) in
+independent dimensions rather than referencing them back to some parameter. This
+totally defeats the parametric design I was originally going for, and is a
+lesson for future self!*. `kerf` was
+determined
 [experimentally](https://docs.google.com/spreadsheets/d/1uxNzOrX9DovzRW4d9qUCys2yD4NYQKLavowXuafdq2M/edit?gid=0#gid=0)
 by some other students in EECS.
 
@@ -57,16 +75,11 @@ length to `6in-2*kerf` and similarly for the other dimensions.*
 
 ![Cube with front panel complete](box-with-face)
 
---For a good blend of assembly ease and structral integrity I opted for [chamfer
-joints](https://academy.cba.mit.edu/classes/computer_cutting/joints.png)
-wherever possible. This decision was made after playing around with a couple
-small pieces with press-fit, chamfer or snap-fit joints, and finding chamfer
-strong enough and easiest to use.--
-
-While I was originally planning on using chamfer joints, I found for these large
-pieces that finger joints were the easiest to design in CAD.
-
-Before we complete the whole thing, let's practice laser cutting!
+While I was originally planning on using chamfer joints, finger joints were much
+easier for me to conceptualize. These were made by extending a rectangular
+pattern of rectangles in a non-precise way, until it looked approximately right.
+*Edit: I realized later that I failed to account
+for kerf in these finger cuts, which made the joints loose. Note to future self!*
 
 ![Walls of cabin complete!](cabin-walls)
 
@@ -74,13 +87,16 @@ There were a couple options to add a roof, which I discussed with Liam in EDS.
 One benefit of using cardboard, which I'm leaning into, is its light weight and
 adherance to glue. So rather than complicate the fastening mechanism of the roof
 to the house, I plan to simply glue together the top halves of the roof to the
-triangle supports, and keep that as a detachable component. 
+triangle supports, and keep that as a detachable component so I can place a
+light inside.
 
-One interesting detail was carving out space for the chimney from the roof.
+One interesting challenge was carving out space for the chimney from the roof.
 Since the chimney was a later component, I couldn't edit the roof sketch by
 projecting the image of the chimney. Instead, I used the `Combine > Cut`
 operation on the components to carve out the part the chimney intersected the
-roof.
+roof. *EDIT: Once again I should have accounted for kerf here by making the
+chimney width `kerf` bigger than I make the chimney, which would have made it
+much easier to slot in*
 
 ![Carving out the chimeny](chimney)
 
@@ -104,38 +120,49 @@ The arrange tool lets us flatten our components onto a plane. We access it in
 the "Manufacturing" mode of Fusion, after building a "Manufacturing model" of
 our house. 
 
-
 # Laser Cutting Cabin
 ## Settings and Setup
 Got some tips from fellow students in EDS. Power 100%, speed 14% seemed to work
-well for others. Importing DXF from Fusion -> Inkscape should work fine to
-preserve dimensions, just remember to change the stroke to hairline, color to
-red, and corners to be sharp instead of blunted/chamfered. Then level, and
+well for others, however I started at Power 100%, speed 18% and that cut through
+perfectly. So I avoided raising the power any further.
+
+Importing DXF from Fusion -> Inkscape should works fine to
+preserve dimensions as long as you use the 'Manual' option. Remember to change the stroke to hairline, color to
+red, and corners to be sharp instead of blunted/chamfered. Then level the Z, and
 print!
 
 ## Result
 
+![Laser cut complete! Used some tape to hold down the bowing cardboard](laser-cut-result)
+
 ## Assembly
 The joints I opted for -- fingers, with no offset for kerf (I realize now!)
 failed to form any structural rigidity. For this first iteration, I had to rely
-heavily on the glue gun (*my old friend*) to put the parts together. 
+heavily on a glue gun to put the parts together. 
+
+![Joints were too lose to hold themselves up](bad-joints.jpg "w=1/2")
+![Glue saved the day](glueing-together "w=1/2")
 
 To improve the joints in the future, I'd expand them by kerf on the extrusions,
 knowing that that amount will be cut out by the cutter so the slots are tight.
 Using chamfer would have improved ease of assembly, but not rigidity: so those
 wouldn't help. Something like a snap-fit *would*, but those are complex.
 
-# Vinyl Cutter
-I used the vinyl cutter to pimp out my apartment more. I've been meaning to add
-a sign to my door that says "DUNGEON," as I self-elected myself to take the room
-with *no windows* (at a handsomely reduced rate). So to prepare incoming guests
-to the drab feel that my room projects, I built this sign.
+## Final Pictures
+![Final result](house-demo)
 
-![Dungeon sign file](dungeon)
+# Vinyl Cutter
+I used the vinyl cutter to pimp out my apartment more. I wanted some wall art,
+and for some reason an enderman felt like a classy touch to cut out of vinyl.
+
+![Vinyl design of the enderman; built by tracing an enderman image in
+Illustrator.](enderman "w=1/4")
 
 We used the [modsproject](https://modsproject.org) software for the Roland
 GX/GS-24 Relative to turn out png (created in Illustrator) into a path for the
 knife to trace. 
+
+![New friend on the door!](enderman-wall "w=1/2")
 
 # Bonus: Socky!
 
@@ -144,3 +171,20 @@ and two friends to design Socky: a living sock puppet, designed for personalized
 education in elementary schools.
 
 ![Socky!](socky "w=1/2")
+
+Socky was made of three high power servos (drawing up to 2.5A each at stall)
+custom laser-cut parts (cut in Metropolis over the weekend), and an Arduino Uno
+Q as the firmware brain. Movements were orchestrated through LLM tool calls by
+GPT-Live, a real-time conversational model with separate branches for "thinking"
+and "speaking". This made Socky a real time conversational partner with frontier
+intelligence and dynamic, customizable movements. 
+
+![CAD design for Socky, made to be 2D for laser cutting out of plywood](socky-cad "w=1/2")
+![Endoskeleton of Socky](socky-servos "w=1/2")
+![The rat's nest of wires that lived in Socky's base](socky-wires "w=1/2")
+
+I worked on all parts of the project intentionally. I started by co-designing
+the CAD model, fabricated it, then helped with firmware both on motor control
+and driving custom OLED eye displays. I finished off by integrating all the
+pieces into a React app and C++ firmware. LLMs were great coding partners in this 24h hackathon. Code is
+[here](https://github.com/albertastrom/sock-puppet). 

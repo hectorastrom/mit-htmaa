@@ -182,9 +182,11 @@ GPT-Live, a real-time conversational model with separate branches for "thinking"
 and "speaking". This made Socky a real time conversational partner with frontier
 intelligence and dynamic, customizable movements. 
 
-![CAD design for Socky, made to be 2D for laser cutting out of plywood](socky-cad "w=1/2")
-![Endoskeleton of Socky](socky-servos "w=1/2")
-![The rat's nest of wires that lived in Socky's base](socky-wires "w=1/2")
+{{group w=1 | CAD design for Socky, made to be 2D for laser cutting out of plywood (left); Socky's endoskeleton (middle); the rat's nest of wires that lived in Socky's base (right)}}
+![](socky-cad)
+![](socky-servos)
+![](socky-wires)
+{{end group}}
 
 I worked on all parts of the project intentionally. I started by co-designing
 the CAD model, fabricated it, then helped with firmware both on motor control

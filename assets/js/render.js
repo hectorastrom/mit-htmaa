@@ -55,6 +55,36 @@ renderer.image = ({href, title, text}) => { // inline method
 }
 marked.use({ renderer });
 
+// Side-by-side image group (max 3) sharing one caption & figure number:
+//   {{group w=1 | Shared caption}}
+//   ![](a)
+//   ![](b)
+//   {{end group}}
+const group = {
+  name: "group",
+  level: "block",
+  start: (src) => src.match(/\{\{\s*group/i)?.index,
+  tokenizer(src) {
+    const m = src.match(/^\{\{\s*group\s*(w=\S+)?\s*(?:\|\s*([\s\S]*?))?\s*\}\}\n([\s\S]*?)\{\{\s*end group\s*\}\}\n?/i);
+    if (!m) return;
+    let hrefs = [...m[3].matchAll(/!\[[^\]]*\]\(([^\s)]+)/g)].map((x) => x[1]);
+    if (hrefs.length > 3) {
+      console.warn(`{{group}} supports up to 3 images, dropping ${hrefs.length - 3}`);
+      hrefs = hrefs.slice(0, 3);
+    }
+    return { type: "group", raw: m[0], width: m[1], caption: m[2] ?? "", hrefs };
+  },
+  renderer({ width, caption, hrefs }) {
+    const cls = width ? sizeClasses[width.slice(2)] : sizeClasses["1"];
+    const imgs = hrefs
+      .map((h) => `<img src="assets/img/${slug}/${h.split(".")[0]}.jpg" alt="${caption}">`)
+      .join("");
+    const cap = caption ? `<figcaption><b>Figure ${++figNum}</b>: ${marked.parseInline(caption)}</figcaption>` : "";
+    return `<figure class="${cls} img-group"><div class="img-row">${imgs}</div>${cap}</figure>`;
+  },
+};
+marked.use({ extensions: [group] });
+
 // Raw HTML escape hatches, pulled out before marked sees them:
 //   {{start HTML}} ...arbitrary html... {{end HTML}}
 //   {{fusion https://...autodesk360.com/shares/public/SH...}}

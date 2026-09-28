@@ -299,7 +299,7 @@ a {
 .polaroid {
     position: relative;
     aspect-ratio: 339 / 261;
-    background: url("../img/polaroid-horizontal.png") center / 100% 100% no-repeat;
+    background: url("../img/frames/polaroid-horizontal.webp") center / 100% 100% no-repeat;
     margin: 0 auto 1.2rem;
     transform: rotate(var(--tilt, 0deg));
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
@@ -307,7 +307,7 @@ a {
 
 .polaroid.v {
     aspect-ratio: 209 / 261;
-    background-image: url("../img/polaroid-vertical.png");
+    background-image: url("../img/frames/polaroid-vertical.webp");
     width: 61.65%; /* 209/339: same height as a horizontal frame */
 }
 
@@ -333,6 +333,28 @@ figure .polaroid.fit img {
     width: 86.6%;
     height: 77%;
 }
+
+/* Tape: the pngs are vertical strips, so rotating ~90deg lays them across the top edge.
+   Visual length = element height (~2.27x width). */
+figure .polaroid img.tape {
+    position: absolute;
+    left: var(--tx, 50%);
+    top: var(--ty, 0%);
+    width: 10%;
+    height: auto;
+    object-fit: fill;
+    background: none;
+    transform: translate(-50%, -50%) rotate(var(--tape-rot, 90deg));
+    pointer-events: none;
+    z-index: 1;
+}
+.polaroid.v img.tape { width: 14%; }
+figure .polaroid img.tape.corner { width: 7%; }
+.polaroid.v img.tape.corner { width: 10%; }
+
+/* Frames (and their tape) paint beneath surrounding text */
+.polaroid { z-index: 0; }
+figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
 
 /* In a group, grow each frame by its width ratio so all heights match */
 .img-row .polaroid { flex: 339 1 0; width: auto; margin: 0; }

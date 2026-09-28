@@ -66,21 +66,49 @@ const parseOpts = (title = "") => ({
 // Works by hashing path to image char by char with a polynomial rolling hash:
 // each char gets multiplied by increasing powers of 31
 // Varies per image name, but deterministic across computers and page loads
-const tilt = (src) => {
+const hash = (str) => {
   let h = 0;
-  for (const c of src) h = (h * 31 + c.charCodeAt(0)) | 0;
-  return ((Math.abs(h) % 401) / 100 - 2).toFixed(1);
+  for (const c of str) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return Math.abs(h);
+};
+const tilt = (src) => ((hash(src) % 401) / 100 - 2).toFixed(1);
+
+// Tape strips on each frame: one of 5 pngs per strip, jittered +- 5 degrees
+// (same seeding trick, salted so it's independent of the tilt).
+// Layout (top-only / top corners / four corners) is seeded separately so a
+// group can pass one shared seed and keep all its frames consistent.
+// Each spot: [x%, y%, base rotation]; the pngs are vertical, so 90 = horizontal.
+// Weights are out of 100.
+const tapeLayouts = [
+  { weight: 45, spots: [[50, 0, 90]] },
+  { weight: 45, spots: [[4, 5, 45], [96, 5, 135]] },
+  { weight: 10, spots: [[4, 5, 45], [96, 5, 135], [4, 95, 135], [96, 95, 45]] },
+];
+const pickLayout = (seed) => {
+  let r = hash(seed + "#tape-layout") % 100;
+  return tapeLayouts.find(({ weight }) => (r -= weight) < 0).spots;
+};
+const tape = (src, layoutSeed = src) => {
+  const layout = pickLayout(layoutSeed);
+  return layout
+    .map(([x, y, base], i) => {
+      const n = (hash(`${src}#tape${i}`) % 5) + 1;
+      const deg = base - 5 + (hash(`${src}#tape-rot${i}`) % 101) / 10;
+      return `<img class="tape${layout.length > 1 ? " corner" : ""}" src="assets/img/frames/tape_${n}.webp" alt="" style="--tx: ${x}%; --ty: ${y}%; --tape-rot: ${deg.toFixed(1)}deg">`;
+    })
+    .join("");
 };
 
 // Frame every image in a polaroid; orientation picked from the photo's aspect ratio
 const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.jpg`; // force .jpg
-const polaroid = (href, alt, title) => {
+const polaroid = (href, alt, title, layoutSeed) => {
   const { fit, pos } = parseOpts(title);
   const src = imgSrc(href);
   const style = pos ? ` style="object-position: ${pos}"` : "";
   return (
     `<div class="polaroid${fit ? " fit" : ""}" style="--tilt: ${tilt(src)}deg">` +
-    `<img src="${src}" alt="${alt}"${style} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)"></div>`
+    `<img src="${src}" alt="${alt}"${style} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)">` +
+    `${tape(src, layoutSeed)}</div>`
   );
 };
 
@@ -128,8 +156,10 @@ const group = {
     };
   },
   renderer({ width, caption, images }) {
+    // one tape layout for the whole group, seeded by its first image
+    const seed = imgSrc(images[0]?.href ?? "");
     const imgs = images
-      .map(({ href, title }) => polaroid(href, caption, title))
+      .map(({ href, title }) => polaroid(href, caption, title, seed))
       .join("");
     const cap = caption
       ? `<figcaption><b>Figure ${++figNum}</b>: ${marked.parseInline(caption)}</figcaption>`

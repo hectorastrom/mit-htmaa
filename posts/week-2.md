@@ -41,6 +41,7 @@ I began by sketching the design on paper
 
 Time to CAD!
 
+---
 # CAD
 
 I am a novice at CAD, but really enjoy it. The process of learning new tools
@@ -119,9 +120,10 @@ The arrange tool lets us flatten our components onto a plane. We access it in
 the "Manufacturing" mode of Fusion, after building a "Manufacturing model" of
 our house. 
 
+## Final CAD
 Here's the completed CAD model:
 {{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72b14af3bf3141eac8d}}
-
+---
 # Laser Cutting
 ## Settings and Setup
 Got some tips from fellow students in EDS. Power 100%, speed 14% seemed to work
@@ -156,6 +158,7 @@ wouldn't help. Something like a snap-fit *would*, but those are complex.
 ## Final Pictures
 ![Final result](house-demo)
 
+---
 # Vinyl Cutter
 I used the vinyl cutter to pimp out my apartment more. I wanted some wall art,
 and for some reason an enderman felt like a classy touch to cut out of vinyl.
@@ -169,7 +172,8 @@ knife to trace.
 
 ![New friend on the door!](enderman-wall "w=1/2")
 
-# Bonus: Socky!
+---
+# Bonus: HackMIT Socky!
 
 This weekend I also participated in HackMIT 2026, collaborating with my brother
 and two friends to design Socky: a living sock puppet, designed for personalized

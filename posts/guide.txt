@@ -36,5 +36,6 @@ FUSION EMBED
   {{fusion https://mymit81.autodesk360.com/shares/public/SH...}}
 
 IMAGE COMPRESSION
-  Run ./compress.zsh before committing (converts images to .jpg).
+  Run ./compress.zsh before committing (converts images to .jpg, and records
+  their sizes in assets/img/sizes.json so frames don't jump while loading).
   Skip files by listing glob patterns in compress-ignore.txt.

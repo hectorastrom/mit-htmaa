@@ -21,3 +21,16 @@ done
 
 (( before )) && printf "\nTotal: %dK -> %dK (%d%% smaller)\n" \
   $((before/1024)) $((after/1024)) $(( 100 - after*100/before ))
+
+# Record every post image's size so frames get the right orientation before
+# the photo loads (no layout jump). Read by render.js.
+sizes=()
+for f in assets/img/*/*.jpg(N); do
+  [[ $f == assets/img/frames/* ]] && continue
+  wh=(${(s: :)"$(magick "$f" -auto-orient -format '%w %h' info:)"})
+  sizes+=("  \"${${f#assets/img/}:r}\": [${wh[1]}, ${wh[2]}]")
+done
+print -r -- "{
+${(pj:,\n:)sizes}
+}" > assets/img/sizes.json
+echo "Wrote assets/img/sizes.json (${#sizes} images)"

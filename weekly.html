@@ -9,12 +9,18 @@
             // Sits above the stylesheet, which would otherwise block this script.
             window.postMd = fetch(`./posts/${new URLSearchParams(location.search).get("post")}.md`)
                 .then((r) => r.text());
+            // Photo sizes (written by compress.zsh) so frames start in the right orientation
+            window.imgSizes = fetch("assets/img/sizes.json")
+                .then((r) => r.json())
+                .catch(() => ({}));
         </script>
         <link rel="stylesheet" href="assets/css/styles.css">
         <!-- Start every download render.js needs in parallel, instead of one after another -->
         <link rel="modulepreload" href="assets/js/render.js">
         <link rel="modulepreload" href="assets/js/vendor/marked.esm.js">
         <link rel="modulepreload" href="posts/manifest.js">
+        <link rel="preload" href="assets/img/frames/polaroid-horizontal.webp" as="image">
+        <link rel="preload" href="assets/img/frames/polaroid-vertical.webp" as="image">
         <link rel="preload" href="assets/fonts/newsreader/Newsreader_24pt-Regular.ttf" as="font" type="font/ttf" crossorigin>
     </head>
     <body>

@@ -116,14 +116,18 @@ const tape = (src, layoutSeed = src) => {
     .join("");
 };
 
-// Frame every image in a polaroid; orientation picked from the photo's aspect ratio
+// Frame every image in a polaroid; orientation picked from the photo's aspect ratio.
+// Known up front from sizes.json (so the frame never flips and shifts the page),
+// with the onload check as a fallback for images added since compress.zsh last ran.
+const imgSizes = await (window.imgSizes ?? {});
 const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.jpg`; // force .jpg
 const polaroid = (href, alt, title, layoutSeed) => {
   const { fit, pos } = parseOpts(title);
   const src = imgSrc(href);
   const style = pos ? ` style="object-position: ${pos}"` : "";
+  const [w, h] = imgSizes[`${slug}/${href.split(".")[0]}`] ?? [];
   return (
-    `<div class="polaroid${fit ? " fit" : ""}" style="--tilt: ${tilt(src)}deg">` +
+    `<div class="polaroid${fit ? " fit" : ""}${w < h ? " v" : ""}" style="--tilt: ${tilt(src)}deg">` +
     `<img src="${src}" alt="${alt}"${style} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)">` +
     `${tape(src, layoutSeed)}</div>`
   );

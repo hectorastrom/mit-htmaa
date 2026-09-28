@@ -267,7 +267,7 @@ a {
     position: relative;
     aspect-ratio: 339 / 261;
     background: url("../img/polaroid-horizontal.png") center / 100% 100% no-repeat;
-    margin: 0 auto 0.8rem;
+    margin: 0 auto 1.2rem;
     transform: rotate(var(--tilt, 0deg));
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }

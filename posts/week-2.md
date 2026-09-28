@@ -55,31 +55,28 @@ rectangle forming the overall shape of the house.
 
 I focused on keeping all dimensions of the cabin — namely `length`, `width`,
 `height`, `thickness`, `roof_overhang`, `roof_height`, `chimney_height` and `kerf` — entirely
-parametric. That way I can revisit this design and start again later. *EDIT: I
+parametric. That way I can revisit this design and start again later.{{later Sep 23 | I
 realize that I generally just made features (like windows, finger joints) in
 independent dimensions rather than referencing them back to some parameter. This
 totally defeats the parametric design I was originally going for, and is a
-lesson for future self!*. `kerf` was
+lesson for future self!}} `kerf` was
 determined
 [experimentally](https://docs.google.com/spreadsheets/d/1uxNzOrX9DovzRW4d9qUCys2yD4NYQKLavowXuafdq2M/edit?gid=0#gid=0)
 by some other students in EECS.
 
 On each face of the rectangle, I offset inward
-by `thickness-kerf` (cumulatively `offset`) and extruded inward by `offset`.
-
-Edit: *realize this doesn't work, since we're not cutting the inside of the
+by `thickness-kerf` (cumulatively `offset`) and extruded inward by `offset`.{{later Sep 23 | This doesn't work, since we're not cutting the inside of the
 offset applied inwardly on each shape, we're cutting on the outside and using
 the offset as a guideline for how big to make the snap-fit connections. So
 moving forward I'll just offset by thickness on the sketches, and have redefined
-length to `6in-2*kerf` and similarly for the other dimensions.*
+length to `6in-2*kerf` and similarly for the other dimensions.}}
 
 ![Cube with front panel complete](box-with-face)
 
 While I was originally planning on using chamfer joints, finger joints were much
 easier for me to conceptualize. These were made by extending a rectangular
-pattern of rectangles in a non-precise way, until it looked approximately right.
-*Edit: I realized later that I failed to account
-for kerf in these finger cuts, which made the joints loose. Note to future self!*
+pattern of rectangles in a non-precise way, until it looked approximately right.{{later Sep 23 | I failed to account
+for kerf in these finger cuts, which made the joints loose. Note to future self!}}
 
 ![Walls of cabin complete!](cabin-walls)
 
@@ -94,9 +91,9 @@ One interesting challenge was carving out space for the chimney from the roof.
 Since the chimney was a later component, I couldn't edit the roof sketch by
 projecting the image of the chimney. Instead, I used the `Combine > Cut`
 operation on the components to carve out the part the chimney intersected the
-roof. *EDIT: Once again I should have accounted for kerf here by making the
+roof.{{later Sep 23 | Once again I should have accounted for kerf here by making the
 chimney width `kerf` bigger than I make the chimney, which would have made it
-much easier to slot in*
+much easier to slot in.}}
 
 ![Carving out the chimeny](chimney)
 
@@ -139,8 +136,8 @@ print!
 ![Laser cut complete! Used some tape to hold down the bowing cardboard](laser-cut-result)
 
 ## Assembly
-The joints I opted for -- fingers, with no offset for kerf (I realize now!)
-failed to form any structural rigidity. For this first iteration, I had to rely
+The joints I opted for—fingers, with no offset for kerf{{later Sep 23 | which I
+only realize now!}}—failed to form any structural rigidity. For this first iteration, I had to rely
 heavily on a glue gun to put the parts together. 
 
 {{group w=1 | Joints were too lose to hold themselves up, but glue saved the

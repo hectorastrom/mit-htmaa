@@ -435,3 +435,26 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
 @media (max-width: 900px) {
     #toc { display: none; }
 }
+
+/* {{later}} hindsight notes: † in text, dated note below the paragraph */
+.later-ref {
+    color: #b3261e;
+    font-size: 0.75em;
+}
+
+aside.later {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #555;
+    border-left: 2px solid #b3261e;
+    padding-left: 0.6rem;
+    margin: -0.4rem 0 1rem;
+}
+
+li aside.later { margin: 0.3rem 0 0.5rem; }
+
+aside.later b {
+    color: #b3261e;
+    font-weight: normal;
+    font-style: italic;
+}

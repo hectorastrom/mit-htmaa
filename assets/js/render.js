@@ -169,6 +169,31 @@ const group = {
 };
 marked.use({ extensions: [group] });
 
+// Hindsight note, written inline where the old claim is:
+//   ...should work out of the box{{later Sep 26 | It did not.}}, so...
+// Leaves a † in the text; the note is moved below its paragraph after render.
+// Date is optional ({{later | ...}}) and falls back to post-updated.
+const later = {
+  name: "later",
+  level: "inline",
+  start: (src) => src.match(/\{\{\s*later\b/i)?.index,
+  tokenizer(src) {
+    const m = src.match(/^\{\{\s*later\b\s*([^|}]*?)\s*\|\s*([\s\S]*?)\s*\}\}/i);
+    if (!m) return;
+    return {
+      type: "later",
+      raw: m[0],
+      date: m[1] || meta["post-updated"] || "",
+      tokens: this.lexer.inlineTokens(m[2]),
+    };
+  },
+  renderer({ date, tokens }) {
+    const note = this.parser.parseInline(tokens);
+    return `<sup class="later-ref"></sup><span class="later-note" hidden data-date="${date}">${note}</span>`;
+  },
+};
+marked.use({ extensions: [later] });
+
 // Raw HTML escape hatches, pulled out before marked sees them:
 //   {{start HTML}} ...arbitrary html... {{end HTML}}
 //   {{fusion https://...autodesk360.com/shares/public/SH...}}
@@ -199,6 +224,30 @@ document.getElementById("post-body").innerHTML = marked
     /<p>%%RAW(\d+)%%<\/p>|%%RAW(\d+)%%/g,
     (_, a, b) => rawBlocks[a ?? b],
   );
+
+// Move each {{later}} note below the block it was written in, marked †, ‡, §...
+const marks = ["†", "‡", "§", "¶"];
+const laterBlocks = new Set(
+  [...document.querySelectorAll("#post-body .later-note")].map((n) =>
+    n.closest("p, li, td, figcaption, blockquote"),
+  ),
+);
+laterBlocks.forEach((block) => {
+  const notes = [...block.querySelectorAll(".later-note")].filter(
+    (n) => n.closest("p, li, td, figcaption, blockquote") === block,
+  );
+  const asides = notes.map((n, i) => {
+    const mark = marks[i % marks.length].repeat(Math.floor(i / marks.length) + 1);
+    n.previousElementSibling.textContent = mark;
+    const aside = document.createElement("aside");
+    aside.className = "later";
+    aside.innerHTML = `<b>${mark} ${n.dataset.date ? `${n.dataset.date}, later` : "Later"}:</b> ${n.innerHTML}`;
+    n.remove();
+    return aside;
+  });
+  // li keeps notes inside itself so list structure stays valid
+  block.tagName === "LI" ? block.append(...asides) : block.after(...asides);
+});
 
 document.querySelectorAll(".fusion-embed button").forEach((btn) =>
   btn.addEventListener("click", () => {

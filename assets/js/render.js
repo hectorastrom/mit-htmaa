@@ -43,6 +43,21 @@ document.getElementById("post-updated").textContent = meta["post-updated"]
   ? `Updated: ${meta["post-updated"]}`
   : "";
 
+// source: comma-separated URLs; each is labeled by its HTMAA class folder name
+// (…/classes/computer_cutting/… -> "computer cutting"), else by hostname
+const sources = (meta.source ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+document.getElementById("post-source").innerHTML = sources.length
+  ? "Source: " +
+    sources
+      .map((url) => {
+        const label =
+          url.match(/\/classes\/([^/]+)/)?.[1].replaceAll("_", " ") ??
+          new URL(url).hostname;
+        return `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+      })
+      .join(", ")
+  : "";
+
 // Override marked image rendered for custom insertion (specify width / caption)
 const sizeClasses = {
   "1/4": "img-w-25",

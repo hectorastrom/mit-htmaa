@@ -150,7 +150,8 @@ a {
 }
 
 #post-created,
-#post-updated {
+#post-updated,
+#post-source {
     display: block;
     margin-top: 0.25rem;
     color: #888;

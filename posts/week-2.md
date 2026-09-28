@@ -2,9 +2,8 @@
 title: Week 2 - Laser Cutting
 post-created: 2026-09-16
 post-updated: 2026-09-23
+source: https://academy.cba.mit.edu/classes/project_management/index.html, https://academy.cba.mit.edu/classes/computer_cutting/index.html
 ---
-
-Week 2: [(1)](https://academy.cba.mit.edu/classes/project_management/index.html), [(2)](https://academy.cba.mit.edu/classes/computer_cutting/index.html)
 
 ![Final result!](house-demo-2)
 

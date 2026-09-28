@@ -5,7 +5,10 @@ HEADER
   title: Week 3 - Something
   post-created: 2026-09-27
   post-updated: 2026-09-28
+  source: https://academy.cba.mit.edu/classes/x/index.html, https://...
   ---
+  source is optional; comma-separate multiple links. HTMAA class URLs are
+  labeled by their folder name (computer_cutting -> "computer cutting").
 
 IMAGE  (file in assets/img/<post-slug>/, any extension -> loads .jpg)
   ![Caption text](photo "w=1/2 fit pos=top")

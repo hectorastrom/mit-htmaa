@@ -7,9 +7,12 @@ source: https://academy.cba.mit.edu/classes/project_management/index.html, https
 
 ![Final result!](house-demo-2)
 
-## Learnings
+# Learnings
 - Leave space for kerf in joints
-- Reference all dimensions to parameters
+- Reference *all* dimensions to core parameters
+- Make test pieces *early* before fabricating the whole design
+
+---
 
 # Planning
 
@@ -38,7 +41,7 @@ I began by sketching the design on paper
 
 Time to CAD!
 
-### CAD
+# CAD
 
 I am a novice at CAD, but really enjoy it. The process of learning new tools
 peacefully and gradually is a satisfying process, and very easy to see my
@@ -119,7 +122,7 @@ our house.
 Here's the completed CAD model:
 {{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72b14af3bf3141eac8d}}
 
-# Laser Cutting Cabin
+# Laser Cutting
 ## Settings and Setup
 Got some tips from fellow students in EDS. Power 100%, speed 14% seemed to work
 well for others, however I started at Power 100%, speed 18% and that cut through

@@ -365,11 +365,25 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
 .img-row .polaroid { flex: 339 1 0; width: auto; margin: 0; }
 .img-row .polaroid.v { flex-grow: 209; }
 
-/* Footer mirrors the header breadcrumbs, but scrolls with the page */
+/* Footer mirrors the header breadcrumbs, but scrolls with the page.
+   On short posts it's pushed below the first screen, so it only shows on scroll. */
+#post {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh + 3rem);
+}
 .post-footer {
     position: static;
-    margin-top: 3rem;
+    margin-top: auto;
     border-top: 1px solid #ccc;
+}
+#post-body { margin-bottom: 3rem; }
+
+/* Markdown --- dividers match the header/footer rules */
+#post-body hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 2rem 0;
 }
 
 /* Click a photo to open it large */

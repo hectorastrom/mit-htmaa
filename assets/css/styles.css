@@ -120,17 +120,21 @@ a {
 }
 
 .fusion-embed button {
-    font: inherit;
-    padding: 0.5rem 1.25rem;
-    color: black;
-    background: beige;
-    border: 1px solid black;
+    padding: 0;
+    background: none;
+    border: none;
     cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.fusion-embed button img {
+    display: block;
+    width: 96px;
+    height: 96px;
 }
 
 .fusion-embed button:hover {
-    color: beige;
-    background: black;
+    transform: scale(1.08);
 }
 
 /* Weekly posts */

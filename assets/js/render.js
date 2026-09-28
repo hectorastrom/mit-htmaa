@@ -180,7 +180,7 @@ const fusionEmbed = (url) => {
     ? url
     : `${url}${url.includes("?") ? "&" : "?"}mode=embed`;
   // Click-to-load placeholder so the viewer doesn't boot while scrolling past
-  return `<div class="fusion-embed" data-src="${src}"><button type="button">View CAD</button></div>`;
+  return `<div class="fusion-embed" data-src="${src}"><button type="button" aria-label="View CAD" title="View CAD"><img src="assets/img/fusion-logo.svg" alt=""></button></div>`;
 };
 
 const preprocessed = body

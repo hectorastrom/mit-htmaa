@@ -121,13 +121,30 @@ we're using, in addition to how to upload code and debug. It then gathers these
 scripts and tools into `~/.platformio` and runs the complete pipeline with its
 `pio` [CLI](https://en.wikipedia.org/wiki/Command-line_interface). 
 
-I write C or C++ code, which a compiler (like `gcc` or `g++`) turns into `.o` files (what
-are those?). A "linker" (combination of many things I don't know) then turns
-that into a `.elf` file (what's this intermediate for?). That then goes to
-`objcopy` (what's this for?) which turns it into the `.bin/.hex` that the
-microprocessor actually understands. This needs to be flashed onto the board
-using a "flasher" (why is this needed? what special port on the basic logic
-gates makes it accessible to a flasher but not something like a USB)? 
+The RP2040 (and most microcontrollers) come with three types of memory:
+1. ROM: non-volatile, read-only memory set by physical wiring of the chip at the factory, containing our
+   **bootrom** (see below)
+2. Flash: Non-volatile, read/write memory, but writeable through a special
+   procedure. Programs are stored here
+    1. Can only be erased in blocks of >4 KB, and write in pages of 256 bytes.
+    1. While flash is programmed it cannot execute code, so writing code must
+       live in ROM
+3. SRAM: Volatile, read/write memory. Stack and heap live here. 
+
+
+TODO: this description is wrong rn
+I write C or C++ code, which a compiler (`arm-none-eabi-gcc`/`g++`) turns into `.s` assembly then `.o` machine code files. `.o` means
+"relocatable object file", and is the machine code for a single `.c` file with a
+reference to what it needs from other files. A "linker" is a program responsible
+for putting that machine code at the right place in memory, setting up the
+stack, and loading a bootup script at the top of flash. The linker turns the
+`.o` into an `.elf` file, standing for *Executable and Linkable Format*, which is
+just the machine code with the write addresses in memory resolved. We must then
+pass the `.elf` to a separate chip called a flasher. Flash, unlike RAM, is not
+writeable. Thus, we either require that the microprocessor we're given has a
+**bootrom** permanently burned into flash, or a hardware debug port (like JTAG)
+that can read program memory from two pins. The RP2040 has a USB bootrom, so
+programs can be uploaded over USB and written to RAM to run.
 
 *[Conversation
 link](https://claude.ai/share/0a25f9d6-0b7b-42a7-9a3a-6f0273ecbc3e) where I got

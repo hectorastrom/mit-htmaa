@@ -1,7 +1,7 @@
 ---
 title: Week 2 - Laser Cutting
 post-created: 2026-09-16
-post-updated: 2026-09-20
+post-updated: 2026-09-23
 ---
 
 Week 2: [(1)](https://academy.cba.mit.edu/classes/project_management/index.html), [(2)](https://academy.cba.mit.edu/classes/computer_cutting/index.html)
@@ -143,8 +143,11 @@ The joints I opted for -- fingers, with no offset for kerf (I realize now!)
 failed to form any structural rigidity. For this first iteration, I had to rely
 heavily on a glue gun to put the parts together. 
 
-![Joints were too lose to hold themselves up](bad-joints.jpg "w=1/2")
-![Glue saved the day](glueing-together "w=1/2")
+{{group w=1 | Joints were too lose to hold themselves up, but glue saved the
+day.}}
+![](bad-joints)
+![](glueing-together)
+{{end group}}
 
 To improve the joints in the future, I'd expand them by kerf on the extrusions,
 knowing that that amount will be cut out by the cutter so the slots are tight.
@@ -159,7 +162,7 @@ I used the vinyl cutter to pimp out my apartment more. I wanted some wall art,
 and for some reason an enderman felt like a classy touch to cut out of vinyl.
 
 ![Vinyl design of the enderman; built by tracing an enderman image in
-Illustrator.](enderman "w=1/4")
+Illustrator.](enderman "w=1/2 fit")
 
 We used the [modsproject](https://modsproject.org) software for the Roland
 GX/GS-24 Relative to turn out png (created in Illustrator) into a path for the
@@ -183,7 +186,7 @@ and "speaking". This made Socky a real time conversational partner with frontier
 intelligence and dynamic, customizable movements. 
 
 {{group w=1 | CAD design for Socky, made to be 2D for laser cutting out of plywood (left); Socky's endoskeleton (middle); the rat's nest of wires that lived in Socky's base (right)}}
-![](socky-cad)
+![](socky-cad "fit")
 ![](socky-servos)
 ![](socky-wires)
 {{end group}}

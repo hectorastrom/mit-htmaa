@@ -458,3 +458,16 @@ aside.later b {
     font-weight: normal;
     font-style: italic;
 }
+
+/* Mobile: full-width column, smaller headings */
+@media (max-width: 700px) {
+    .page {
+        margin-left: 16px;
+        margin-right: 16px;
+        padding-top: 1.5rem;
+    }
+    #post-title { font-size: 2rem; }
+    .page h1 { font-size: 1.6rem; }
+    .page h2 { font-size: 1.3rem; }
+    .page h3 { font-size: 1.1rem; }
+}

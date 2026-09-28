@@ -1,0 +1,3 @@
+# Files compress.zsh should skip (glob patterns, relative to repo root)
+assets/img/polaroid-horizontal.png
+assets/img/polaroid-vertical.png

@@ -1,8 +1,15 @@
 # Run before a commit to compress the images!
 QUALITY=75
 
+# Glob patterns to skip, one per line (# comments allowed)
+ignore=()
+[[ -f compress-ignore.txt ]] && ignore=(${${(f)"$(<compress-ignore.txt)"}:#(\#*|)})
+
 before=0 after=0
 for f in assets/**/*.(png|PNG|jpeg|JPEG|heic|HEIC|webp|WEBP|tif|tiff|gif)(N); do
+  skip=0
+  for pat in $ignore; do [[ $f == ${~pat} ]] && skip=1 && break; done
+  (( skip )) && { echo "skip $f"; continue; }
   out="${f:r}.jpg"
   size=$(stat -f%z "$f")
   magick "$f" -quality $QUALITY "$out" || continue

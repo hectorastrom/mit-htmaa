@@ -206,3 +206,18 @@ document.querySelectorAll(".fusion-embed button").forEach((btn) =>
     box.innerHTML = `<iframe src="${box.dataset.src}" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" frameborder="0"></iframe>`;
   }),
 );
+
+// Lightbox: click a photo to view it large; any click (or Esc) closes
+const lightbox = document.createElement("dialog");
+lightbox.id = "lightbox";
+lightbox.innerHTML = `<img alt="">`;
+document.body.append(lightbox);
+const lightboxImg = lightbox.querySelector("img");
+lightbox.addEventListener("click", () => lightbox.close());
+document.querySelectorAll(".polaroid img:not(.tape)").forEach((img) =>
+  img.addEventListener("click", () => {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.showModal();
+  }),
+);

@@ -45,9 +45,9 @@ img {
     padding-bottom: 2.5rem;
 }
 
-.img-w-100 { width: 80%; }
-.img-w-50 { width: 50%; }
-.img-w-25 { width: 25%; }
+.img-w-100 { width: 60%; }
+.img-w-50 { width: 38%; }
+.img-w-25 { width: 20%; }
 
 .img-w-100 img,
 .img-w-50 img,
@@ -369,4 +369,32 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
     position: static;
     margin-top: 3rem;
     border-top: 1px solid #ccc;
+}
+
+/* Click a photo to open it large */
+.polaroid img:not(.tape) { cursor: zoom-in; }
+
+#lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    max-width: 92vw;
+    max-height: 92vh;
+    padding: 0;
+    border: none;
+    background: none;
+    overflow: visible;
+}
+#lightbox::backdrop { background: rgba(0, 0, 0, 0.8); }
+#lightbox img {
+    cursor: zoom-out;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 0; /* undo the global img padding */
+    max-width: 92vw;
+    max-height: 92vh;
+    object-fit: contain;
 }

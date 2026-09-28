@@ -15,6 +15,22 @@ two separated by <1m. There are two main parts to this project:
 This section describes how I will use each week of the curriculum as a time to
 make progress toward this final project. 
 
+1. **Week 1** (planning): complete before idea
+1. **Week 2** (laser cut): complete before idea
+1. **Week 3** (embedded):
+1. **Week 4** (3D scan + printing): print hexagonal structure, clips
+1. **Week 5** (electronics design): design PCB for all ultrasound transmitters
+1. **Week 6** (electronics production, PCB mill): print PCB for hex ultrasound
+   transmitters
+1. **Week 7** (CNC): side quest
+1. **Week 8** (input devices): camera localization/tracking system
+1. **Week 9** (output devices): motor tracking from camera tracking; drive all speakers
+1. **Week 10** (wildcard week, molding/casting): 
+1. **Week 11** (mechanical, machine design): tracking mechanism, machine tilt
+1. **Week 12** (networking, communications): wireless microphone / RC controller to
+   steer? 
+1. **Week 13** (system integration)
+
 ## Research
 - Human speech ranges from 50-8000Hz
 - 

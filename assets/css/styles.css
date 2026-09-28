@@ -100,6 +100,39 @@ a {
     margin-right: auto;
 }
 
+/* Fusion CAD embeds: click-to-load, same frame before and after */
+.fusion-embed {
+    width: 640px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 2.5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eee8d0;
+    border: 1px solid #ccc;
+}
+
+.fusion-embed iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.fusion-embed button {
+    font: inherit;
+    padding: 0.5rem 1.25rem;
+    color: black;
+    background: beige;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.fusion-embed button:hover {
+    color: beige;
+    background: black;
+}
+
 /* Weekly posts */
 #post header {
     margin-bottom: 2rem;
@@ -304,3 +337,10 @@ figure .polaroid.fit img {
 /* In a group, grow each frame by its width ratio so all heights match */
 .img-row .polaroid { flex: 339 1 0; width: auto; margin: 0; }
 .img-row .polaroid.v { flex-grow: 209; }
+
+/* Footer mirrors the header breadcrumbs, but scrolls with the page */
+.post-footer {
+    position: static;
+    margin-top: 3rem;
+    border-top: 1px solid #ccc;
+}

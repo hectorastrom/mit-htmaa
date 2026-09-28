@@ -35,6 +35,7 @@ document.getElementById("page-title").textContent =
 document.getElementById("post-title").textContent =
   meta.title ?? "TITLE MISSING";
 document.getElementById("post-crumb").textContent = meta.title ?? "";
+document.querySelectorAll(".post-crumb").forEach((el) => (el.textContent = meta.title ?? ""));
 document.getElementById("post-created").textContent = meta["post-created"]
   ? `Created: ${meta["post-created"]}`
   : "";
@@ -148,7 +149,8 @@ const fusionEmbed = (url) => {
   const src = url.includes("mode=embed")
     ? url
     : `${url}${url.includes("?") ? "&" : "?"}mode=embed`;
-  return `<iframe src="${src}" width="640" height="480" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" frameborder="0"></iframe>`;
+  // Click-to-load placeholder so the viewer doesn't boot while scrolling past
+  return `<div class="fusion-embed" data-src="${src}"><button type="button">View CAD</button></div>`;
 };
 
 const preprocessed = body
@@ -167,3 +169,10 @@ document.getElementById("post-body").innerHTML = marked
     /<p>%%RAW(\d+)%%<\/p>|%%RAW(\d+)%%/g,
     (_, a, b) => rawBlocks[a ?? b],
   );
+
+document.querySelectorAll(".fusion-embed button").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const box = btn.parentElement;
+    box.innerHTML = `<iframe src="${box.dataset.src}" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" frameborder="0"></iframe>`;
+  }),
+);

@@ -2,6 +2,7 @@
 // Request: Generate a JS script to automatically parse markdown files in posts/
 // into complete HTML pages, adhering to the template in weekly.html.
 
+import { posts } from "../../posts/manifest.js";
 import { marked } from "./vendor/marked.esm.js"; // marked v18.0.14, vendored to skip a CDN round trip
 // see extensions available: https://marked.js.org/using_advanced#extensions
 
@@ -287,7 +288,7 @@ document.querySelectorAll(".polaroid img:not(.tape)").forEach((img) =>
   }),
 );
 
-// Sticky left table of contents built from the post's h1/h2 headings.
+// Sticky right table of contents built from the post's h1/h2 headings.
 // Highlights the section currently being read.
 const headings = [...document.querySelectorAll("#post-body h1, #post-body h2")];
 if (headings.length) {
@@ -340,3 +341,18 @@ if (headings.length) {
   addEventListener("scroll", spy, { passive: true });
   spy();
 }
+
+// Weekly posts, current one highlighted : a mirror of the TOC
+const weeks = document.createElement("nav");
+weeks.id = "weeks";
+weeks.innerHTML =
+  `<h2>Weeks</h2><ul>` +
+  posts
+    .map((p) =>
+      p.slug === slug
+        ? `<li class="current">${p.title}</li>`
+        : `<li><a href="./weekly.html?post=${p.slug}">${p.title}</a></li>`,
+    )
+    .join("") +
+  `</ul>`;
+document.body.append(weeks);

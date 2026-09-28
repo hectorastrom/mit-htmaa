@@ -414,12 +414,11 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
     object-fit: contain;
 }
 
-/* Sticky left table of contents (in the .page's 25% left gutter) */
-#toc {
+/* Sticky right table of contents (in the .page's 25% right gutter),
+   mirrored on the left by #weeks, the list of other weekly posts */
+#toc, #weeks {
     position: fixed;
     top: 0;
-    /* hug the text: right edge sits 2rem left of the content column (starts at 25%) */
-    left: max(1.5rem, calc(25% - 16rem));
     width: min(14rem, calc(25% - 3.5rem));
     max-height: 100vh;
     overflow-y: auto;
@@ -427,28 +426,34 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
     padding: 6rem 0 1.5rem;
     z-index: 5;
 }
-#toc h2 {
+/* hug the text: each sits 2rem outside the content column (25% gutters) */
+#toc { right: max(1.5rem, calc(25% - 16rem)); }
+#weeks { left: max(1.5rem, calc(25% - 16rem)); font-size: 0.9rem; }
+#toc h2, #weeks h2 {
     margin: 0 0 1rem;
     font-size: 1.3rem;
 }
-#toc ul {
+#toc ul, #weeks ul {
     list-style: none;
     margin: 0;
     padding: 0;
 }
-#toc li { margin: 0 0 0.6rem; line-height: 1.3; }
+#toc li, #weeks li { margin: 0 0 0.6rem; line-height: 1.3; }
 #toc li.toc-h2 { padding-left: 1rem; font-size: 0.95rem; }
-#toc a {
+#toc a, #weeks a {
     color: black;
     text-decoration: none;
     opacity: 0.45;
     transition: opacity 0.15s;
 }
 #toc a:hover,
-#toc a.active { opacity: 1; }
+#toc a.active,
+#weeks a:hover { opacity: 1; }
+/* current post: full black, not a link; others stay grey like the TOC */
+#weeks .current { color: black; }
 
 @media (max-width: 900px) {
-    #toc { display: none; }
+    #toc, #weeks { display: none; }
 }
 
 /* {{later}} hindsight notes: † in text, dated note below the paragraph */

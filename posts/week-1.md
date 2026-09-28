@@ -58,7 +58,8 @@ In no particular order (yet):
 - Phased array speaker system, tracking people
   ([example](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/tcj26_ecs227/tcj26_ecs227/index.html#design))
 
-
+---
+## Inspiration
 
 Inspiration sites:
-(Hackaday)[https://hackaday.io/discover], 
+[Hackaday](https://hackaday.io/discover), [HTMAA Prior Years](https://pub.cba.mit.edu/863.26/site/file/prior.html)

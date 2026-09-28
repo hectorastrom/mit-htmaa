@@ -5,6 +5,12 @@
 import { posts } from "../../posts/manifest.js";
 import { marked } from "./vendor/marked.esm.js"; // marked v18.0.14, vendored to skip a CDN round trip
 // see extensions available: https://marked.js.org/using_advanced#extensions
+import { markedHighlight } from "./vendor/marked-highlight.js"
+import hljs from "./vendor/hljs/core.js"
+import cpp from "./vendor/hljs/languages/cpp.js";
+import python from "./vendor/hljs/languages/python.js";
+import javascript from "./vendor/hljs/languages/javascript.js";
+import bash from "./vendor/hljs/languages/bash.js";
 
 function parseMetadata(raw_md) {
   // Search for metadata header
@@ -132,6 +138,19 @@ const polaroid = (href, alt, title, layoutSeed) => {
     `${tape(src, layoutSeed)}</div>`
   );
 };
+
+// Syntax highlighting for ```lang code blocks; unknown languages stay default
+Object.entries({ cpp, python, javascript, bash }).forEach(([name, lang]) =>
+  hljs.registerLanguage(name, lang),
+);
+hljs.registerAliases(["arduino", "c", "ino"], { languageName: "cpp" });
+marked.use(
+  markedHighlight({
+    langPrefix: "hljs language-",
+    highlight: (code, lang) =>
+      hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : code,
+  }),
+);
 
 const renderer = new marked.Renderer();
 let figNum = 0;

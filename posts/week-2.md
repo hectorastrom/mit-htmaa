@@ -1,13 +1,20 @@
 ---
 title: Week 2 - Laser Cutting
 post-created: 2026-09-16
-post-updated: 2026-09-23
+post-updated: 2026-09-28
 source: https://academy.cba.mit.edu/classes/project_management/index.html, https://academy.cba.mit.edu/classes/computer_cutting/index.html
 ---
+# Overview
+The purpose of this week was to familiarize us with the laser cutter as a tool
+in the shop. This allows us to produce 3D structures out of 2D sheets, using
+a variety of joints as the interlocking mechanism to retain structure. For
+simplicity, we work entirely with cardboard. 
+
+## Result
 
 ![Final result!](house-demo-2)
 
-# Learnings
+## Learnings
 - Leave space for kerf in joints
 - Reference *all* dimensions to core parameters
 - Make test pieces *early* before fabricating the whole design

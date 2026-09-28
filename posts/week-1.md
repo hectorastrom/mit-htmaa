@@ -1,7 +1,7 @@
 ---
 title: Week 1 - Project Planning, CAD
 post-created: 2026-09-09
-post-updated: 2026-09-23
+post-updated: 2026-09-28
 ---
 # Overview
 The purpose of this week was to begin thinking about our final projects, and to
@@ -14,7 +14,6 @@ ideas that I had.
 TODO (CAD not yet complete)
 
 # Planning
-## TODO
 1. Plan 1+ final project ideas, post a description
 2. Model a possible final project
 
@@ -57,6 +56,9 @@ In no particular order (yet):
   ([example](https://www.raspberrypi.com/news/track-planes-on-your-ceiling/))
 - Phased array speaker system, tracking people
   ([example](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/tcj26_ecs227/tcj26_ecs227/index.html#design))
+
+## 2. Model/Sketch Final Project
+
 
 ---
 ## Inspiration

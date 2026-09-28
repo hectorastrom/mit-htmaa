@@ -491,3 +491,36 @@ aside.later b {
     .page h2 { font-size: 1.3rem; }
     .page h3 { font-size: 1.1rem; }
 }
+
+/* Code blocks: highlight.js colors, framed to sit on the beige page */
+pre {
+    background: #fbfaf3;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    /* long lines scroll instead of widening the page on mobile */
+    line-height: 1.45;
+}
+
+/* #post-body beats the theme's own "pre code.hljs" padding, which loads later */
+#post-body pre code.hljs {
+    background: none;
+    /* let the pre's background show */
+    padding: 0;
+    font-size: 0.7rem;
+}
+
+/* Inline `code`: small rounded chip */
+:not(pre) > code {
+    color: #ff746c; /* same as links */
+    background: #dcd9c8;
+    border-radius: 4px;
+    padding: 0.05em 0.2em;
+    /* a chip that wraps keeps rounded corners on both halves */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* Increase gap between list items */
+#post-body li + li { margin-top: 0.35rem; }

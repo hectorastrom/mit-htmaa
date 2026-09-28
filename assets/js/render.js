@@ -2,7 +2,7 @@
 // Request: Generate a JS script to automatically parse markdown files in posts/
 // into complete HTML pages, adhering to the template in weekly.html.
 
-import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
+import { marked } from "./vendor/marked.esm.js"; // marked v18.0.14, vendored to skip a CDN round trip
 // see extensions available: https://marked.js.org/using_advanced#extensions
 
 function parseMetadata(raw_md) {
@@ -26,7 +26,8 @@ function parseMetadata(raw_md) {
 const params = new URLSearchParams(location.search);
 const slug = params.get("post"); // e.g. weekly.html?post=week-1 gives week-1
 
-const raw_md = await fetch(`./posts/${slug}.md`).then((r) => r.text());
+// Fetch was already started by the inline script in weekly.html
+const raw_md = await (window.postMd ?? fetch(`./posts/${slug}.md`).then((r) => r.text()));
 const { meta, body } = parseMetadata(raw_md);
 
 // Only support title and data metadata for now

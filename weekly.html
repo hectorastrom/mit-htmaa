@@ -4,7 +4,17 @@
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title id="page-title">Loading...</title>
+        <script>
+            // Kick off the post fetch immediately; render.js picks up this promise.
+            // Sits above the stylesheet, which would otherwise block this script.
+            window.postMd = fetch(`./posts/${new URLSearchParams(location.search).get("post")}.md`)
+                .then((r) => r.text());
+        </script>
         <link rel="stylesheet" href="assets/css/styles.css">
+        <!-- Start every download render.js needs in parallel, instead of one after another -->
+        <link rel="modulepreload" href="assets/js/render.js">
+        <link rel="modulepreload" href="assets/js/vendor/marked.esm.js">
+        <link rel="preload" href="assets/fonts/newsreader/Newsreader_24pt-Regular.ttf" as="font" type="font/ttf" crossorigin>
     </head>
     <body>
 

@@ -221,3 +221,57 @@ document.querySelectorAll(".polaroid img:not(.tape)").forEach((img) =>
     lightbox.showModal();
   }),
 );
+
+// Sticky left table of contents built from the post's h1/h2 headings.
+// Highlights the section currently being read.
+const headings = [...document.querySelectorAll("#post-body h1, #post-body h2")];
+if (headings.length) {
+  const seen = {};
+  headings.forEach((h) => {
+    let id = h.textContent.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    seen[id] = (seen[id] ?? 0) + 1;
+    if (seen[id] > 1) id += `-${seen[id]}`;
+    h.id ||= id;
+  });
+  const toc = document.createElement("nav");
+  toc.id = "toc";
+  toc.innerHTML =
+    `<h2>Contents</h2><ul>` +
+    headings
+      .map((h) => `<li class="toc-${h.tagName.toLowerCase()}"><a href="#${h.id}">${h.textContent}</a></li>`)
+      .join("") +
+    `</ul>`;
+  document.body.append(toc);
+
+  // Click an entry: ease-in-out scroll to its heading (clears the sticky breadcrumbs)
+  const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+  toc.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    const target = document.getElementById(a.hash.slice(1));
+    const offset = document.querySelector(".breadcrumbs")?.offsetHeight ?? 0;
+    // destination re-measured every frame in case images above it finish loading
+    const dest = () => target.getBoundingClientRect().top + scrollY - offset - 16;
+    const from = scrollY;
+    const duration = Math.min(1200, 400 + Math.abs(dest() - from) / 8);
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      scrollTo(0, from + (dest() - from) * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    history.replaceState(null, "", a.hash);
+  });
+
+  // Active = last heading scrolled past the top third of the viewport
+  const links = toc.querySelectorAll("a");
+  const spy = () => {
+    let i = 0;
+    headings.forEach((h, j) => h.getBoundingClientRect().top < innerHeight / 3 && (i = j));
+    links.forEach((a, j) => a.classList.toggle("active", j === i));
+  };
+  addEventListener("scroll", spy, { passive: true });
+  spy();
+}

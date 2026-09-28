@@ -35,7 +35,7 @@ Here's the kind of design we're going for:
 Cozy, and simple to CAD.
 
 I began by sketching the design on paper
-![First pass at the vision I had. No dimensions or consideration to joints yet](hand-sketch.jpg). 
+![First pass at the vision I had. No dimensions or consideration to joints yet](hand-sketch.jpg)
 
 Time to CAD!
 
@@ -176,7 +176,7 @@ This weekend I also participated in HackMIT 2026, collaborating with my brother
 and two friends to design Socky: a living sock puppet, designed for personalized
 education in elementary schools.
 
-![Socky!](socky "w=1/2")
+![Socky!](socky "w=1")
 
 Socky was made of three high power servos (drawing up to 2.5A each at stall)
 custom laser-cut parts (cut in Metropolis over the weekend), and an Arduino Uno

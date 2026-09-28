@@ -18,5 +18,9 @@
   "week-2/socky-cad": [640, 880],
   "week-2/socky-servos": [4284, 5712],
   "week-2/socky-wires": [3024, 4032],
-  "week-2/socky": [920, 1124]
+  "week-2/socky": [920, 1124],
+  "week-3/qpad-circuit": [2073, 1114],
+  "week-3/qpad-solder": [4032, 3024],
+  "week-3/XIAO-overview": [1020, 577],
+  "week-3/xiao-pinout": [1020, 524]
 }

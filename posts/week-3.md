@@ -6,14 +6,156 @@ source: https://academy.cba.mit.edu/classes/embedded_programming/index.html
 ---
 
 # Tasks
-- read datasheet for microcontroller
+- Read datasheet for microcontroller
 - write and test a program for an embedded system
     - we're given a little QPAD to for some input ideas
 
 # Planning
-- pick an architecture
-- we have a XIAO RP2040
+## Research
+**Materials**
+1. [Seeed Studio XIAO
+   RP2040](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html)
+    1. [RP2040 Chipset](https://www.raspberrypi.com/documentation/microcontrollers/microcontroller-chips.html#rp2040)
+    1. Program in C, MicroPython
+    1. 3-color user LED
+    1. 264KB SRAM    
+    1. 2MB Flash
+    1. I2C x1, UART x1, SPI x1
+    1. Does *not* have:
+        1. Wireless
+        1. Accelerometer
+    1. [Wiki](https://wiki.seeedstudio.com/XIAO-RP2040/#resources),
+       [datasheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/rp2040_datasheet.pdf),
+       [schematic](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/Seeed-Studio-XIAO-RP2040-v1.3.pdf), 
+       
+{{group w=1 | Overview of XIAO RP2040 + pinout}}
+![](XIAO-overview)
+![](xiao-pinout)
+{{end group}}
 
+2. [QPAD](https://forge.cba.mit.edu/quentin.bolsee/qpad-xiao)
+    1. Six capactive touch sensors
+{{group w=1 | QPAD. (left) exterior (right) circuit}}
+![](qpad-solder)
+![](qpad-circuit "fit")
+{{end group}}
+
+```
+P03: touch pad 0
+P04: touch pad 1
+P02: touch pad 2
+P27: touch pad 3
+P01: touch pad 4
+P26: touch pad 5
+P06: display SDA
+P07: display SCL
+```
+
+3. [OLED](https://www.amazon.com/Self-Luminous-Display-Compatible-Arduino-Raspberry/dp/B09JWN8K99/)
+    1. *Probably* the
+       [SSD1306](https://academy.cba.mit.edu/classes/output_devices/OLED/SSD1306.pdf)
+       linked in HTMAA output devices?
+    1. 128x64
+    1. I2C comms
+    1. Examples at "OLED" on [output
+       devices](https://academy.cba.mit.edu/classes/output_devices/index.html)
+    
+
+## Brainstorming ideas
+Most cool things (wearables, IoT) involve wireless, and usually motion sensors.
+We don't have either of those, which narrows the space of my ideas. Another
+desire would be to make this work relevant to my [final
+project](weekly.html?post=final-project). Given that the final project involves
+controlling output devices (ultrasonic transmitters), it seems hard to do with
+just the "brain". One way we could be *clever* about this is to spend this week
+doing the **math** for the final project, and culminating it in a neat visual on
+the OLED!
+
+**Novel**
+1. [Dance Dance
+   Revolution](https://en.wikipedia.org/wiki/Dance_Dance_Revolution) on QPAD
+1. Dungeon crawler game
+1. 3D graphics renderer (have always wanted to make one of these)
+
+**Final Project Related**
+1. Wave / diffraction simulator
+    1. 4 buttons control position of source
+    2. Q0 controls type of source (collimated, point source)
+    3. Q1 spawns source in scene with various structures to defract & reflect
+       against 
+1. Spectrogram visualizer (MacBook Mic -> USB -> RP2040 -> FFT -> OLED)
+
+That's enough brainstorming for now... let's get on to flashing some code so we
+ground ourselves in how hard this'll be. 
+
+---
+# Work Notes
+## Preparation
+Soldering the QPAD was not a big problem. I followed the very well-documented
+[guide](https://pub.cba.mit.edu/quentin.bolsee/qpad-page/soldering/) prepared by Quentin, and was all set in ~25 mins. 
+
+Originally I was unable to view the [QPAD
+docs](https://forge.cba.mit.edu/quentin.bolsee/qpad-xiao) due to an
+[issue](https://github.com/go-gitea/gitea/issues/35690) in ForgeJo. However,
+Niel recommended the workaround to view in a private browser, which worked perfectly!
+
+### Toolchain
+I like to work in VSCode, and have done a fair bit of embedded programming
+before in classes (6.1903, 6.191, 6.3100, 6.115, 6.205) and independent projects ([Lucid](https://hectorastrom.com/projects/lucid),
+[Flopper](https://hectorastrom.com/projects/flopper)). Thus, I've been through the struggle of setting up a dev environment
+enough times so it's *relatively* seamless at this point. Although
+Arduino often works better out of the box, I **hate** that you're limited to one file scope at a time. Thus,
+I like to struggle through [PlatformIO](https://platformio.org/) until things
+work. Thankfully, [seeed
+studio](https://wiki.seeedstudio.com/xiao_rp2040_with_platform_io/) had a guide
+for this!
+
+Before walking through my installation process for PlatformIO, I'd like to
+endeavor to explain *what* PlatformIO is and why it is necessary. PlatformIO is
+a general build and dependency manager for embedded programming. Rather than
+locking us into one development environment per chip family, PlatformIO seeks to
+work across all programmable embedded devices through a modular `platform.ini`
+file. This special file tells PlatformIO which board, framework (code that talks
+to the hardware, e.g. [pico-sdk](https://github.com/raspberrypi/pico-sdk)), and libraries
+we're using, in addition to how to upload code and debug. It then gathers these
+scripts and tools into `~/.platformio` and runs the complete pipeline with its
+`pio` [CLI](https://en.wikipedia.org/wiki/Command-line_interface). 
+
+I write C or C++ code, which a compiler (like `gcc` or `g++`) turns into `.o` files (what
+are those?). A "linker" (combination of many things I don't know) then turns
+that into a `.elf` file (what's this intermediate for?). That then goes to
+`objcopy` (what's this for?) which turns it into the `.bin/.hex` that the
+microprocessor actually understands. This needs to be flashed onto the board
+using a "flasher" (why is this needed? what special port on the basic logic
+gates makes it accessible to a flasher but not something like a USB)? 
+
+*[Conversation
+link](https://claude.ai/share/0a25f9d6-0b7b-42a7-9a3a-6f0273ecbc3e) where I got
+this straight.*
+
+#### PlatformIO Setup
+I had previously used a Seeed Studio board, so I updated my `pio` packages
+```bash
+pio pkg uninstall -g -p "SeeedStudio"
+pio pkg install -g -p "SeeedStudio=https://github.com/Seeed-Studio/platform-seeedboards.git" --force
+```
+
+
+
+
+## Test Programs
+### RP2040
+
+### OLED
+
+### QPAD
+
+## Main Program: WHAT?
+TODO
+
+
+
+---
 # Other work
 A lot of this week was actually spent continuing to develop my website, so it
 becomes a platform where I can freely compose my ideas not try to jam them into
@@ -101,13 +243,5 @@ pre {
     overflow-x: auto;
     /* long lines scroll instead of widening the page on mobile */
     line-height: 1.45;
-}
-
-/* #post-body beats the theme's own "pre code.hljs" padding, which loads later */
-#post-body pre code.hljs {
-    background: none;
-    /* let the pre's background show */
-    padding: 0;
-    font-size: 0.7rem;
 }
 ```

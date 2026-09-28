@@ -64,4 +64,5 @@ In no particular order (yet):
 ## Inspiration
 
 Inspiration sites:
-[Hackaday](https://hackaday.io/discover), [HTMAA Prior Years](https://pub.cba.mit.edu/863.26/site/file/prior.html)
+[Hackaday](https://hackaday.io/discover), [HTMAA Prior
+Years](https://pub.cba.mit.edu/863.26/site/file/prior.html), [HTMAA Final Projects](https://academy.cba.mit.edu/classes/project_development/index.html)

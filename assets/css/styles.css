@@ -253,9 +253,54 @@ a {
     display: flex;
     gap: 0.5rem;
     align-items: flex-start;
+    margin-bottom: 1.2rem; /* caption gap; frames in a row have no bottom margin */
 }
 
 .img-row img {
     flex: 1 1 0;
     min-width: 0;
 }
+
+/* Polaroid frames: photo is cropped into the frame's dark window.
+   Window insets measured from the frame images (px / frame size). */
+.polaroid {
+    position: relative;
+    aspect-ratio: 339 / 261;
+    background: url("../img/polaroid-horizontal.png") center / 100% 100% no-repeat;
+    margin: 0 auto 0.8rem;
+    transform: rotate(var(--tilt, 0deg));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.polaroid.v {
+    aspect-ratio: 209 / 261;
+    background-image: url("../img/polaroid-vertical.png");
+    width: 61.65%; /* 209/339: same height as a horizontal frame */
+}
+
+figure .polaroid img {
+    position: absolute;
+    left: 6.2%;
+    top: 8%;
+    width: 87%;
+    height: 74.3%;
+    object-fit: cover;
+    padding: 0;
+}
+
+/* "fit": show the whole photo; window color fills the bars */
+figure .polaroid.fit img {
+    object-fit: contain;
+    background: #2b2b2b;
+}
+
+.polaroid.v img {
+    left: 6.7%;
+    top: 5.4%;
+    width: 86.6%;
+    height: 77%;
+}
+
+/* In a group, grow each frame by its width ratio so all heights match */
+.img-row .polaroid { flex: 339 1 0; width: auto; margin: 0; }
+.img-row .polaroid.v { flex-grow: 209; }

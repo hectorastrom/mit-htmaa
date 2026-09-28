@@ -1,0 +1,33 @@
+POST SYNTAX GUIDE (custom features) 
+
+HEADER
+  ---
+  title: Week 3 - Something
+  post-created: 2026-09-27
+  post-updated: 2026-09-28
+  ---
+
+IMAGE  (file in assets/img/<post-slug>/, any extension -> loads .jpg)
+  ![Caption text](photo "w=1/2 fit pos=top")
+    w=    frame size: 1/4, 1/2, 1 (default 1)
+    fit   show whole photo with dark bars (default: crop to fill)
+    pos=  crop focus: top, left, bottom right, 30% 20% (default center)
+  Empty caption ![](photo) = no caption, no figure number.
+
+GROUP  (side by side, max 3, one shared caption + figure number)
+  {{group w=1 | Shared caption, markdown works}}
+  ![](a "fit")
+  ![](b "pos=top")
+  {{end group}}
+
+RAW HTML
+  {{start HTML}}
+  <div>anything</div>
+  {{end HTML}}
+
+FUSION EMBED
+  {{fusion https://mymit81.autodesk360.com/shares/public/SH...}}
+
+IMAGE COMPRESSION
+  Run ./compress.zsh before committing (converts images to .jpg).
+  Skip files by listing glob patterns in compress-ignore.txt.

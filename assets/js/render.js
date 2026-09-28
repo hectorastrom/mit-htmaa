@@ -30,7 +30,7 @@ const raw_md = await fetch(`./posts/${slug}.md`).then((r) => r.text());
 const { meta, body } = parseMetadata(raw_md);
 
 // Only support title and data metadata for now 
-document.getElementById("page-title").textContent = `Hector Astrom HTMAA: {meta.title}` ?? "TITLE MISSING"; 
+document.getElementById("page-title").textContent = `Hector Astrom HTMAA: ${meta.title ?? "TITLE MISSING"}`; 
 document.getElementById("post-title").textContent = meta.title ?? "TITLE MISSING";
 document.getElementById("post-crumb").textContent = meta.title ?? "";
 document.getElementById("post-created").textContent = meta["post-created"] ? `Created: ${meta["post-created"]}` : "";
@@ -43,22 +43,47 @@ const sizeClasses = {
   "1": "img-w-100"
 };
 
-// Insert images with ![caption](img_path "w=1/2") 
-// -> {href=img_path, title="w=1/2", text="caption"}
+// Insert images with ![caption](img_path "w=1/2 fit pos=top")
+// -> {href=img_path, title="w=1/2 fit pos=top", text="caption"}
+//   w=    overall frame size (1/4, 1/2, 1)
+//   fit   show the whole photo, bars fill the rest of the window (default: crop to fill)
+//   pos=  which part of a cropped photo shows: top, left, "30% 20%", ... (default: center)
+const parseOpts = (title = "") => ({
+  cls: sizeClasses[title.match(/\bw=(\S+)/)?.[1] ?? "1"],
+  fit: /(^|\s)fit(\s|$)/.test(title),
+  pos: title.match(/\bpos=(.+?)(?=\s+(?:w=|fit\b)|$)/)?.[1],
+});
+
+// Stable pseudo-random tilt in [-2, 2] degrees, seeded by the image path
+const tilt = (src) => {
+  let h = 0;
+  for (const c of src) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return ((Math.abs(h) % 401) / 100 - 2).toFixed(1);
+};
+
+// Frame every image in a polaroid; orientation picked from the photo's aspect ratio
+const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.jpg`; // force .jpg
+const polaroid = (href, alt, title) => {
+  const { fit, pos } = parseOpts(title);
+  const src = imgSrc(href);
+  const style = pos ? ` style="object-position: ${pos}"` : "";
+  return `<div class="polaroid${fit ? " fit" : ""}" style="--tilt: ${tilt(src)}deg">` +
+    `<img src="${src}" alt="${alt}"${style} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)"></div>`;
+};
+
 const renderer = new marked.Renderer()
 let figNum = 0;
 renderer.image = ({href, title, text}) => { // inline method
-  const src = `assets/img/${slug}/${href}`.split('.')[0]; // remove extension
-  const cls = title ? sizeClasses[title.slice(2)] : sizeClasses["1"]; // default full width
   const caption = text ? `<figcaption><b>Figure ${++figNum}</b>: ${text}</figcaption>` : ""
-  return `<figure class="${cls}"><img src="${src}.jpg" alt="${text}">${caption}</figure>`;
+  return `<figure class="${parseOpts(title ?? "").cls}">${polaroid(href, text, title ?? "")}${caption}</figure>`;
 }
 marked.use({ renderer });
 
-// Side-by-side image group (max 3) sharing one caption & figure number:
+// Side-by-side image group (max 3) sharing one caption & figure number.
+// Each image takes its own fit/pos options; w= on the group sets the row size.
 //   {{group w=1 | Shared caption}}
-//   ![](a)
-//   ![](b)
+//   ![](a "fit")
+//   ![](b "pos=top")
 //   {{end group}}
 const group = {
   name: "group",
@@ -67,20 +92,18 @@ const group = {
   tokenizer(src) {
     const m = src.match(/^\{\{\s*group\s*(w=\S+)?\s*(?:\|\s*([\s\S]*?))?\s*\}\}\n([\s\S]*?)\{\{\s*end group\s*\}\}\n?/i);
     if (!m) return;
-    let hrefs = [...m[3].matchAll(/!\[[^\]]*\]\(([^\s)]+)/g)].map((x) => x[1]);
-    if (hrefs.length > 3) {
-      console.warn(`{{group}} supports up to 3 images, dropping ${hrefs.length - 3}`);
-      hrefs = hrefs.slice(0, 3);
+    let images = [...m[3].matchAll(/!\[[^\]]*\]\(([^\s)]+)(?:\s+"([^"]*)")?\)/g)]
+      .map(([, href, title]) => ({ href, title: title ?? "" }));
+    if (images.length > 3) {
+      console.warn(`{{group}} supports up to 3 images, dropping ${images.length - 3}`);
+      images = images.slice(0, 3);
     }
-    return { type: "group", raw: m[0], width: m[1], caption: m[2] ?? "", hrefs };
+    return { type: "group", raw: m[0], width: m[1] ?? "", caption: m[2] ?? "", images };
   },
-  renderer({ width, caption, hrefs }) {
-    const cls = width ? sizeClasses[width.slice(2)] : sizeClasses["1"];
-    const imgs = hrefs
-      .map((h) => `<img src="assets/img/${slug}/${h.split(".")[0]}.jpg" alt="${caption}">`)
-      .join("");
+  renderer({ width, caption, images }) {
+    const imgs = images.map(({ href, title }) => polaroid(href, caption, title)).join("");
     const cap = caption ? `<figcaption><b>Figure ${++figNum}</b>: ${marked.parseInline(caption)}</figcaption>` : "";
-    return `<figure class="${cls} img-group"><div class="img-row">${imgs}</div>${cap}</figure>`;
+    return `<figure class="${parseOpts(width).cls} img-group"><div class="img-row">${imgs}</div>${cap}</figure>`;
   },
 };
 marked.use({ extensions: [group] });

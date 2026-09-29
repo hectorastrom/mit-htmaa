@@ -83,7 +83,10 @@ the OLED!
     2. Q0 controls type of source (collimated, point source)
     3. Q1 spawns source in scene with various structures to defract & reflect
        against 
-1. Spectrogram visualizer (MacBook Mic -> USB -> RP2040 -> FFT -> OLED)
+1. Spectrogram visualizer (MacBook Mic -> USB -> RP2040 -> FFT -> OLED){{later
+   Sep 29 | I realize I don't want to add additional dependencies to my MacBook
+   in case the in-class show&tell provides just standard USB power. Cooler to
+   have a standalone program on the device.}}
 
 That's enough brainstorming for now... let's get on to flashing some code so we
 ground ourselves in how hard this'll be. 
@@ -111,7 +114,7 @@ studio](https://wiki.seeedstudio.com/xiao_rp2040_with_platform_io/) had a guide
 for this!
 
 Before walking through my installation process for PlatformIO, I'd like to
-endeavor to explain *what* PlatformIO is and why it is necessary. PlatformIO is
+endeavor to **explain *what* PlatformIO is and why it is necessary**. PlatformIO is
 a general build and dependency manager for embedded programming. Rather than
 locking us into one development environment per chip family, PlatformIO seeks to
 work across all programmable embedded devices through a modular `platform.ini`
@@ -119,55 +122,157 @@ file. This special file tells PlatformIO which board, framework (code that talks
 to the hardware, e.g. [pico-sdk](https://github.com/raspberrypi/pico-sdk)), and libraries
 we're using, in addition to how to upload code and debug. It then gathers these
 scripts and tools into `~/.platformio` and runs the complete pipeline with its
-`pio` [CLI](https://en.wikipedia.org/wiki/Command-line_interface). 
+`pio` [CLI](https://en.wikipedia.org/wiki/Command-line_interface). This lets me
+work in VSCode, using the same workflow, for every MCU! 
 
-The RP2040 (and most microcontrollers) come with three types of memory:
-1. ROM: non-volatile, read-only memory set by physical wiring of the chip at the factory, containing our
-   **bootrom** (see below)
-2. Flash: Non-volatile, read/write memory, but writeable through a special
-   procedure. Programs are stored here
-    1. Can only be erased in blocks of >4 KB, and write in pages of 256 bytes.
+Let's walk through that chain from `C` code written --> program uploaded on MCU,
+starting with an explanation of MCU memory.
+
+The RP2040 (and most microcontrollers) come with four types of memory:
+
+0. **Registers** (inside each of the 2 Cortex-M0+ cores): 16 registers used for
+   internal computation.
+1. **ROM** (16KB, on-chip): non-volatile, read-only memory set by physical wiring of the chip at the factory, containing our
+   bootrom (see below)
+2. **SRAM** (264KB, on-chip): Volatile, read/write memory. Stack and heap live here. 
+3. **Flash** (2MB on Seeed XIAO, off-chip): Non-volatile, read/write memory. Writeable through a special
+   procedure. Programs are stored here and executed from it.
+    1. Flash is erased in blocks of >4 KB, and programmed in pages of 256 bytes.
     1. While flash is programmed it cannot execute code, so writing code must
-       live in ROM
-3. SRAM: Volatile, read/write memory. Stack and heap live here. 
+    live in ROM or SRAM.
 
 
-TODO: this description is wrong rn
-I write C or C++ code, which a compiler (`arm-none-eabi-gcc`/`g++`) turns into `.s` assembly then `.o` machine code files. `.o` means
-"relocatable object file", and is the machine code for a single `.c` file with a
-reference to what it needs from other files. A "linker" is a program responsible
-for putting that machine code at the right place in memory, setting up the
-stack, and loading a bootup script at the top of flash. The linker turns the
-`.o` into an `.elf` file, standing for *Executable and Linkable Format*, which is
-just the machine code with the write addresses in memory resolved. We must then
-pass the `.elf` to a separate chip called a flasher. Flash, unlike RAM, is not
-writeable. Thus, we either require that the microprocessor we're given has a
-**bootrom** permanently burned into flash, or a hardware debug port (like JTAG)
-that can read program memory from two pins. The RP2040 has a USB bootrom, so
-programs can be uploaded over USB and written to RAM to run.
+I write C or C++ code, which a compiler (`arm-none-eabi-gcc`/`g++`) turns into
+`.s` assembly then `.o` "relocatable object files": the machine code for one
+`.c` source file, plus a list of symbols it needs from other files. All `.o`
+files are 
+then passed to the "linker", a program responsible
+for placing each section of machine code at an address specificed in the linker
+script (code in flash, variables in RAM). The linker transforms the
+`.o` into an `.elf` file, standing for "Executable and Linkable Format", which is
+just the machine code with the write addresses in memory resolved. `objcopy` or
+`picotool` are two pieces of software that turn the `.elf` into the
+`.hex/.bin/.uf2` to be flashed.
+
+To flash the program, we need a separate program called the "flasher" (e.g. `picotool`). Flash is
+writeable, but not like RAM. It must be deleted in large blocks and written in
+smaller pages. This is orchestrated by code run outside of the flash. On our
+RP2040, that code is usually the `bootrom` burned into the ROM at the factory.
+Since board designers pick the flash seperate from the chip, the ROM can't know
+what type of flash it's writing to, so it defers the actual details of writing
+to flash to a 2nd, 256-byte program at the top of flash called `boot2`. `boot2`
+makes writing to flash much quicker, and concludes the process of uploading our
+code. 
 
 *[Conversation
 link](https://claude.ai/share/0a25f9d6-0b7b-42a7-9a3a-6f0273ecbc3e) where I got
 this straight.*
 
 #### PlatformIO Setup
+[Guide](https://wiki.seeedstudio.com/xiao_rp2040_with_platform_io/)
+
 I had previously used a Seeed Studio board, so I updated my `pio` packages
 ```bash
 pio pkg uninstall -g -p "SeeedStudio"
 pio pkg install -g -p "SeeedStudio=https://github.com/Seeed-Studio/platform-seeedboards.git" --force
 ```
 
+Then I proceeded to create a new project in PlatformIO, only to run into an
+issue immediately (*we haven't even tried uploading code yet!*)
 
+![PlatformIO complaining on project creation](pio-error "w=1/2")
 
+This error popped up because I have a default configuration in my `.git` config
+to always substitute `https://github.com/` urls with `git@github.com` SSH links.
+For some reason these SSH links were being blocked when `pio` tried to use them
+to download the necessary packages from GitHub.
+
+Spoke with Claude, who recommended running the following in the partially
+initialized `pio` project
+```bash
+GIT_CONFIG_GLOBAL=/dev/null pio run
+```
+This resumes the setup while temporarily voiding my Git config, enabling us to
+download the public repos without conflicting with my Git config. 
+
+At the end of setup we saw another error:
+```bash
+Linking .pio/build/seeed-xiao-rp2040/firmware.elf
+/Users/hectorastrom/.platformio/packages/toolchain-rp2040-earlephilhower/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: .pio/build/seeed-xiao-rp2040/libFrameworkArduino.a(main.cpp.o): in function `main':
+main.cpp:(.text.startup.main+0xde): undefined reference to `setup'
+/Users/hectorastrom/.platformio/packages/toolchain-rp2040-earlephilhower/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: main.cpp:(.text.startup.main+0xe2): undefined reference to `loop'
+collect2: error: ld returned 1 exit status
+*** [.pio/build/seeed-xiao-rp2040/firmware.elf] Error 1
+```
+
+This is the linker from before complaining that our `main.cpp` script (which we
+hadn't yet created!) was missing our `setup()` and `loop()` functions, which
+must always be present. Perhaps running `pio run` was the step beyond what we
+should have done to continue setup, causing it to complain that we're missing a
+script (no boilerplate was created for us). In any case, this was easily solved
+by creating a simple `main.cpp` to blink an LED.
+
+```C
+#include <Arduino.h>
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(500);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(500);
+}
+```
+
+![XIAO RP2040 board with LEDs labelled](rp2040-schematic)
+
+This starter code given in the guide simply blinks the RGB LED in the top right, specifically on
+the red channel. This is not totally what I expected (why would `LED_BUILTIN`
+just point to GPIO17?), but was enough
+proof-of-life for me to believe that flashing is working fine! Jump to [test
+programs](#test-programs) to see me test some more complicated code using the full
+force of the QPAD.
+
+One note about the above program is the inclusion of the `<Arduino.h>` header.
+This might seem peculiar at first given we're programming a chip made by
+Raspberry Pi, not Arduino. The thing to note, as Niel said in class, is that
+Arduino is *many things*, and one of them is a standard API for basic functions
+(like blinking an LED, or accessing pins). Each chip family gets their own
+implementation of the Arduino core API. In particular, we are grabbing
+[arduino-pico](https://github.com/earlephilhower/arduino-pico), which was one of
+the dependencies in our setup process. 
+
+![Structure of the PlatformIO Project. This `platform.ini` file is
+all we need to build this project, with a canonical directory structure to go
+around it. On first build all the necessary dependencies for the XIAO RP2040
+will be fetched](pio-directories.png)
+
+#### `pio` CLI Reference
+```bash
+pio run                  # build only
+pio run -t upload        # build (if needed), then flash
+pio run -t clean         # delete build artifacts
+pio run -t upload -t monitor   # flash, then open serial monitor
+pio device monitor       # serial monitor on its own
+```
+---
+
+## 1. Reading a datasheet
+One big task of this week was to read a datasheet. I chose to read sections of the 646 page RP2040 datasheet, which Niel extoled as
+a pleasure to read.  
 
 ## Test Programs
 ### RP2040
+
 
 ### OLED
 
 ### QPAD
 
-## Main Program: WHAT?
+## 2. Main Program: WHAT?
 TODO
 
 

@@ -101,6 +101,29 @@ a {
 }
 
 /* Fusion CAD embeds: click-to-load, same frame before and after */
+/* {{video href=...}}: thick white frame with drop shadow */
+.video-embed {
+  max-width: 640px;
+  margin: 1.5rem auto;
+  padding: 12px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.video-embed > div {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .fusion-embed {
     width: 640px;
     max-width: 100%;

@@ -247,6 +247,7 @@ marked.use({
 // Raw HTML escape hatches, pulled out before marked sees them:
 //   {{start HTML}} ...arbitrary html... {{end HTML}}
 //   {{fusion https://...autodesk360.com/shares/public/SH...}}
+//   {{video href=https://drive.google.com/file/d/.../view}}
 const rawBlocks = [];
 const stash = (html) => `\n\n%%RAW${rawBlocks.push(html) - 1}%%\n\n`;
 
@@ -258,6 +259,12 @@ const fusionEmbed = (url) => {
   return `<div class="fusion-embed" data-src="${src}"><button type="button" aria-label="View CAD" title="View CAD"><img src="assets/img/fusion-logo.svg" alt=""></button></div>`;
 };
 
+// Drive share links only embed via /preview (plays on click, never autoplays)
+const videoEmbed = (url) => {
+  const src = url.replace(/\/(view|edit)(\?.*)?$/, "/preview");
+  return `<div class="video-embed"><div><iframe src="${src}" allow="fullscreen" allowfullscreen loading="lazy" title="Video"></iframe></div></div>`;
+};
+
 const preprocessed = body
   .replace(
     /\{\{\s*start HTML\s*\}\}([\s\S]*?)\{\{\s*end HTML\s*\}\}/gi,
@@ -265,6 +272,9 @@ const preprocessed = body
   )
   .replace(/\{\{\s*fusion\s+(\S+?)\s*\}\}/gi, (_, url) =>
     stash(fusionEmbed(url)),
+  )
+  .replace(/\{\{\s*video\s+href=(\S+?)\s*\}\}/gi, (_, url) =>
+    stash(videoEmbed(url)),
   );
 
 // Insert marked processing, then restore raw blocks

@@ -4,6 +4,14 @@ post-created: 2026-09-23
 post-updated: 2026-09-28
 source: https://academy.cba.mit.edu/classes/embedded_programming/index.html
 ---
+# Overview
+## Result
+Multi-particle bouncing (no collisions, no gravity control)
+{{video href=https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view}}
+
+## Learnings
+- Allow more time to work
+- Coding in C++ is actually pretty fun!
 
 # Tasks
 - Read datasheet for microcontroller
@@ -491,7 +499,9 @@ screen is so small, and I have additional control variables like `DT` which are
 tuned independently to make timesteps relatively small. 
 
 Each iteration of `loop()` simply calls the 4 methods of
-`update_state/vel/pos()` and `loadPixel()`. State variables are kept global,
+`update_state/vel/pos()`{{later Sep 30 | Realize now that state should be
+updated **last**, otherwise collisions are lagging one timestep. Still looked
+fine for a single particle.}} and `loadPixel()`. State variables are kept global,
 hence the methods are void and require no inputs. 
 
 ```C
@@ -510,21 +520,96 @@ void loop() {
 
 The full code can be found [here](ROOT/fluid-sim/src/single-particle-fall.cpp). 
 
-
-### 2.1. Single particle with controllable acceleration
-Before moving to multi-particle, I figured it'd be good to integrate touch into
-this demo. This is the idea of spiral development, where I hope to make this
-demo as functional as possible in case I don't reach the lofty goal of
-multi-particle simulation before tomorrow (written day before lecture, 10:36PM). 
-
-
+{{video href=https://drive.google.com/file/d/1wXK0EQ5bEYo_wcpedbahRdm9Xeq-JJBG/view}}
 
 
 ### 3. Simulate many particles
 It seems like real fluid simulations (surprise surprise!) use complicated
 algorithms like [SPH](https://arxiv.org/html/2403.11156v1). 
 
+For our purposes, we'll simply model many particles without collisions for now.
+I know: I really wanted collisions, too. But I unfortunately ran out of time
+before the presentations, so I figured it's better to have many particles
+anyway.
 
+The full code can be found [here](ROOT/fluid-sim/src/multi-particle-gravity.cpp). 
+
+This time, the main loop acted on a `Particle` object, of which I have a list
+with all the particles.
+```C
+void loop() {
+    display.clearDisplay();
+    for (int i = 0; i < particle_count; i++) {
+        Particle &p = particles[i];
+        update_vel(p);
+        update_pos(p);
+        loadPixel(p.x, p.y);
+    }
+    display.display(); // must be called after loading
+}
+```
+At initialization, we set the particle x position at `i % 127` for all the
+particles and the y at a random value from `0-31` (so if there are `127*3`
+particles then we'd have three in a column). To obtain the random value, we use
+the built-in `RP2040` random number generator. Read about it
+[here](https://arduino-pico.readthedocs.io/en/latest/rp2040.html#uint32-t-rp2040-hwrand32). 
+```C
+std::mt19937 gen(rp2040.hwrand32());
+```
+
+Each particle is updated according to a velocity update and position update. An
+improvement from last time is that state is updated in the `update_pos()`
+method, with a helper called `bounce()` that handles bouncing. 
+
+```C
+// apply acceleration (gravity) to velocity
+void update_vel(Particle &p) {
+    p.vx += ACCEL[0] * DT;
+    p.vy += ACCEL[1] * DT;
+}
+
+// integrate position, then resolve any wall collisions
+void update_pos(Particle &p) {
+    p.x += p.vx * DT;
+    p.y += p.vy * DT;
+    bounce(p.x, p.vx, BOUNDS[0], BOUNDS[1], p.collide_horiz);
+    bounce(p.y, p.vy, BOUNDS[2], BOUNDS[3], p.collide_vert);
+}
+
+// if pos left [lo, hi], reflect it back across the wall and reverse + damp vel.
+// the overshoot is damped too, since it's distance traveled after the bounce
+void bounce(float &pos, float &vel, float lo, float hi, bool &collided) {
+    collided = false;
+    if (pos < lo) {
+        // only apply bounce on the distance it OVERTRAVELLED past the floor
+        pos = lo + (lo - pos) * DAMP_COEFF;
+        vel = -vel * DAMP_COEFF;
+        collided = true;
+    } else if (pos > hi) {
+        pos = hi - (pos - hi) * DAMP_COEFF;
+        vel = -vel * DAMP_COEFF;
+        collided = true;
+    }
+}
+```
+
+Velocity updates are trivial. Position updates are just an discrete-time
+integration (summation) of velocity, with an additional function called
+`bounce()` to handle edge effects of colliding with walls. When colliding with a
+wall, we compute how much farther the particle *would have* traveled past the
+wall, then reflect that distance back *away* from the wall by a certain damp
+coefficient. 
+
+See this demo video for the bouncing effect!
+
+{{video href=https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view}}
+
+### 3.1. Changing gravity with DPAD
+Now I wanted to add DPAD controls for gravity. First thing is to make the top
+button flip gravity. 
+
+### 3.2. Adding collisions
+Ran out of time! For a future project...
 
 
 ---

@@ -258,6 +258,25 @@ pio run -t clean         # delete build artifacts
 pio run -t upload -t monitor   # flash, then open serial monitor
 pio device monitor       # serial monitor on its own
 ```
+
+We can separate code files (to keep many test files within one project) using
+*environments* added to `platformio.ini`
+```
+[env:seeed-xiao-rp2040]
+platform = SeeedStudio
+board = seeed-xiao-rp2040
+framework = arduino
+build_src_filter = +<main.cpp>
+
+[env:blink-RP2040]
+extends = env:seeed-xiao-rp2040
+build_src_filter = +<blink-RP2040.cpp>
+
+... etc
+```
+
+Then upload with `pio run -e blink-RP2040 -t upload`
+
 ---
 
 ## 1. Reading a datasheet
@@ -265,15 +284,164 @@ One big task of this week was to read a datasheet. I chose to read sections of t
 a pleasure to read.  
 
 ## Test Programs
-### RP2040
+I want to code in C++, since I have much more experience in Python (though never
+MicroPython, so I am slightly intrigued). 
 
+### RP2040
+[blink-RP2040.cpp](https://forge.cba.mit.edu/quentin.bolsee/qpad-xiao/src/branch/main/code/Arduino/blink_RP2040/blink_RP2040.ino)
+    - Blinks green only on the top RBG LED. Works great. 
 
 ### OLED
+[test_display.cpp](https://forge.cba.mit.edu/quentin.bolsee/qpad-xiao/src/branch/main/code/Arduino/test_display_RP2040/test_display_RP2040.ino#)
+    - Worked once additional libraries were installed.
+
+The previous code had an additional dependency, which reminded me that
+dependencies must be added explicitly in our `.ini`:
+```
+lib_deps =
+    adafruit/Adafruit SSD1306@^2.5.7
+    adafruit/Adafruit GFX Library@^1.11.9
+```
+All libraries can be found in the [PlatformIO
+Registry](https://registry.platformio.org/search). These are installed on next
+build. 
+
+![Isn't that just lovely 😊](hello-world)
 
 ### QPAD
+[test_touch.cpp](https://forge.cba.mit.edu/quentin.bolsee/qpad-xiao/src/branch/main/code/Arduino/test_touch_RP2040/test_touch_RP2040.ino#)
+    - Works well, except for `Q0`, which is being flakey.
 
-## 2. Main Program: WHAT?
-TODO
+It seems worthwhile to dig into how this code to detect touches works.
+Capacitive touch pads work by detecting a difference in voltage rise time when
+not being touched (very low capacitance, just through board and wires) and when
+being touched (much higher capacitance through your body).  
+
+When rise time is beyond a certain threshold, we say that the sensor is being
+touched. This `THRESHOLD` is likely chosen empirically, since it'd be difficult
+to exactly know our capacitance, the duration of each `for` iteration, the
+internal pull-up value, etc. — but it's all physics, and we definitely could
+compute the *exact* right threshold!
+
+Touches are detected in this loop, which runs continuously in `setup()`:
+```C
+#define THRESHOLD 6
+int touch_pins[N_TOUCH] = {3, 4, 2, 27, 1, 26};
+int touch_values[N_TOUCH] = {0, 0, 0, 0, 0, 0};
+bool pin_touched[N_TOUCH] = {false, false, false, false, false, false};
+
+void update_touch() {
+  int t; // hold time
+  int t_max = 200; // max hold time
+  int p; // temp variable for pin number through our 6 touch pins
+
+    // Loop through all pins
+    for (int i = 0; i < N_TOUCH; i++) {
+        p = touch_pins[i];
+
+        pinMode(p, OUTPUT); // set pin as an output
+        digitalWriteFast(p, LOW); // faster pin write
+        delayMicroseconds(25); // discharge pin to 0V
+
+        pinMode(p, INPUT_PULLUP); // release pin from LOW to start charging through pull up
+        
+        // measure time to rise
+        t = 0;
+        while (!digitalReadFast(p) && t < t_max) {
+            // Keep accumulating t while pin is low until t_max
+            t++;
+        }
+        touch_values[i] = t;
+
+        // if rise time on pin was > THRESHOLD (chosen empirically), call that a touch
+        pin_touched[i] = touch_values[i] > THRESHOLD;
+    }
+}
+```
+---
+
+Cool! So I'm pretty confident my hardware works. Now it's time to make something
+original with the ~day I left for myself to do this (procrastination...). 
+
+## 2. Main Program: Fluid Simulation
+One idea that was not part of my [brainstorming](#brainstorming-ideas) is a
+fluid simulation. A while back I saw this [fluid simulation
+pendant](https://mitxela.com/projects/fluid-pendant), which I just thought was
+so cool! Although we don't an onboard accelerometer, I figure I can use the QPAD
+D-Pad as an interface to rotate gravity. 
+![Inspiration - fluid sim pendant](pendant "w=1/2")
+
+![Fluid simulation controls using D-Pad](fluid-sim-controls "w=1/2")
+
+There are three things I *have no clue* how to do (yet):
+1. Control each individual pixel on the SSD1306 128x64 OLED display (easy)
+2. Simulate a single particle under a changing frame of gravity (medium) 
+3. Simulate *many* (max of 8192!) particles interacting with each other, with collision boxes
+   all computed efficiently (hard)
+
+*[Public chat](https://claude.ai/share/99fa8dec-133a-4a66-91db-8c53a0f2ca67) where I brainstorm solutions to these*
+
+### 1. Controlling an individual pixel on the OLED
+The SSD1306 is controlled through the `Adafruit_SS1306`
+[library](https://registry.platformio.org/libraries/adafruit/Adafruit%20SSD1306)
+and the .
+
+Displaying individual pixels turned out to be easy. Code is
+[here](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-3/fluid-sim/src/main.cpp). 
+```C
+// Author: Hector Astrom
+// Code inspired by 
+// https://github.com/adafruit/Adafruit_SSD1306/blob/master/examples/ssd1306_128x64_i2c/ssd1306_128x64_i2c.ino
+// https://forge.cba.mit.edu/quentin.bolsee/qpad-xiao/src/branch/main/code/Arduino/test_display_RP2040/test_display_RP2040.ino# 
+#include <Arduino.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <cassert>
+
+#define SCREEN_WIDTH 128 // OLED display width, in pixels
+#define SCREEN_HEIGHT 64 // OLED display height, in pixels
+// According to docs 0x3D = 128x64 and 0x3C = 128x32
+// However, my screen only responds to 0x3C and IS 128x64, so the docs seem wrong
+#define SCREEN_ADDRESS 0x3C 
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1, 1700000UL, 1700000UL);
+
+void loadPixel(int, int);
+
+void setup() {
+    delay(50);
+
+    // initialize display
+    display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS);
+    display.clearDisplay();
+    display.display();
+}
+
+void loop() {
+
+    display.clearDisplay();
+    loadPixel(5, 5);
+    loadPixel(5, 20);
+    loadPixel(5, 63);
+    loadPixel(10,63);
+    loadPixel(50, 20);
+    display.display(); // must be called after loading
+}
+
+void loadPixel(int x, int y) {
+    // These asserts don't seem to do anything when I flash...
+    assert(0 <= x < 128);
+    assert(0 <= y < 64);
+    display.drawPixel(x, y, SSD1306_WHITE);
+}
+
+```
+
+### 2. Simulate a single particle under gravity
+
+### 3. Simulate many particles
+It seems like real fluid simulations (surprise surprise!) use complicated
+algorithms like [SPH](https://arxiv.org/html/2403.11156v1). 
+
 
 
 

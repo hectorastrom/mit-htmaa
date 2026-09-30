@@ -234,6 +234,16 @@ const later = {
 };
 marked.use({ extensions: [later] });
 
+// Links into this post's code folder: [main](ROOT/fluid-sim/src/main.cpp)
+// -> https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/<slug>/fluid-sim/src/main.cpp
+const codeRoot = `https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/${slug}/`;
+marked.use({
+  walkTokens(token) {
+    if (token.type === "link" && token.href.startsWith("ROOT/"))
+      token.href = codeRoot + token.href.slice(5);
+  },
+});
+
 // Raw HTML escape hatches, pulled out before marked sees them:
 //   {{start HTML}} ...arbitrary html... {{end HTML}}
 //   {{fusion https://...autodesk360.com/shares/public/SH...}}

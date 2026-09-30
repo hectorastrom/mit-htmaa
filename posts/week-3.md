@@ -387,7 +387,7 @@ The SSD1306 is controlled through the `Adafruit_SS1306`
 and the .
 
 Displaying individual pixels turned out to be easy. Code is
-[here](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-3/fluid-sim/src/main.cpp). 
+[here](ROOT/fluid-sim/src/main.cpp). 
 ```C
 // Author: Hector Astrom
 // Code inspired by 

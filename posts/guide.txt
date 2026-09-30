@@ -32,6 +32,9 @@ RAW HTML
   <div>anything</div>
   {{end HTML}}
 
+CODE LINKS
+  [main](ROOT/fluid-sim/src/main.cpp) links into code/<week-N>/ on the forge repo
+
 FUSION EMBED
   {{fusion https://mymit81.autodesk360.com/shares/public/SH...}}
 

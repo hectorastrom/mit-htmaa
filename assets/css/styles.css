@@ -100,8 +100,7 @@ a {
     margin-right: auto;
 }
 
-/* Fusion CAD embeds: click-to-load, same frame before and after */
-/* {{video href=...}}: thick white frame with drop shadow */
+/* ![caption](drive/youtube link): thick white frame with drop shadow */
 .video-embed {
   max-width: 640px;
   margin: 1.5rem auto;
@@ -116,6 +115,10 @@ a {
   aspect-ratio: 16 / 9;
 }
 
+.video-embed figcaption {
+  margin: 10px 0 0;
+}
+
 .video-embed iframe {
   position: absolute;
   inset: 0;
@@ -124,6 +127,7 @@ a {
   border: 0;
 }
 
+/* Fusion CAD embeds: click-to-load, same frame before and after */
 .fusion-embed {
     width: 640px;
     max-width: 100%;

@@ -6,8 +6,7 @@ source: https://academy.cba.mit.edu/classes/embedded_programming/index.html
 ---
 # Overview
 ## Result
-Multi-particle bouncing (no collisions, no gravity control)
-{{video href=https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view}}
+![Multi-particle bouncing (no collisions, no gravity control with DPAD)](https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view)
 
 ## Learnings
 - Allow more time to work
@@ -520,7 +519,7 @@ void loop() {
 
 The full code can be found [here](ROOT/fluid-sim/src/single-particle-fall.cpp). 
 
-{{video href=https://drive.google.com/file/d/1wXK0EQ5bEYo_wcpedbahRdm9Xeq-JJBG/view}}
+![](https://drive.google.com/file/d/1wXK0EQ5bEYo_wcpedbahRdm9Xeq-JJBG/view)
 
 
 ### 3. Simulate many particles
@@ -602,7 +601,7 @@ coefficient.
 
 See this demo video for the bouncing effect!
 
-{{video href=https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view}}
+![](https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view)
 
 ### 3.1. Changing gravity with DPAD
 Now I wanted to add DPAD controls for gravity. First thing is to make the top

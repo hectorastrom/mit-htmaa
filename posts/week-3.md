@@ -14,8 +14,7 @@ A substantial portion of this blog is devoted to explaining the
 internals of an embedded toolchain and how code is flashed to the chip. 
 
 ## Result
-![Multi-particle bouncing (no collisions, no gravity control with
-DPAD)](https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view)
+![Multi-particle bouncing with adjustable gravity (no cross-collisions)](https://drive.google.com/file/d/1weGNeW4OLa5V2mPltYRcxxlufTUMxxkP/view?usp=drive_link)
 
 ## Learnings
 - Allow more time to work
@@ -611,11 +610,19 @@ coefficient.
 
 See this demo video for the bouncing effect!
 
-![](https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view)
+![The demo from the top!](https://drive.google.com/file/d/1GsEl5f26EmOXRnad3ndABbgKXlaS5Tgg/view)
 
 ### 3.1. Changing gravity with DPAD
-Now I wanted to add DPAD controls for gravity. First thing is to make the top
-button flip gravity. 
+Now I wanted to add DPAD controls for gravity. I made the DPAD left/right
+adjust the horizontal gravity continuously, and the DPAD up/down adjusts the
+vertical gravity. 
+
+We started from the same capacitive discharge method as the DPAD control example
+used. Then we had a simple `switch(case)` statement to adjust gravity
+continuously depending on the button pressed.
+
+![300 particles with gravity!](https://drive.google.com/file/d/1weGNeW4OLa5V2mPltYRcxxlufTUMxxkP/view?usp=drive_link)
+
 
 ### 3.2. Adding collisions
 Ran out of time! For a future project...

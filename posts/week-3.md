@@ -621,6 +621,8 @@ We started from the same capacitive discharge method as the DPAD control example
 used. Then we had a simple `switch(case)` statement to adjust gravity
 continuously depending on the button pressed.
 
+The full code is [here](ROOT/fluid-sim/src/multi-particle-dpad-gravity.cpp).
+
 ![300 particles with gravity!](https://drive.google.com/file/d/1weGNeW4OLa5V2mPltYRcxxlufTUMxxkP/view?usp=drive_link)
 
 

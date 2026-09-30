@@ -508,7 +508,7 @@ void loop() {
 }
 ```
 
-The full code can be found [here](/ROOT/fluid-sim/src/single-particle-fall.cpp). 
+The full code can be found [here](ROOT/fluid-sim/src/single-particle-fall.cpp). 
 
 
 ### 2.1. Single particle with controllable acceleration

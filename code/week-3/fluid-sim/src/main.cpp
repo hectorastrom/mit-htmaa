@@ -5,102 +5,104 @@
 #include <Wire.h> // I2C for display
 #include <cassert> // for bounds assertion (doesn't work?)
 #include <algorithm> // for min
+#include <random> // for random start pos
 
 #define SCREEN_WIDTH 128 // OLED display width, in pixels
 #define SCREEN_HEIGHT 64 // OLED display height, in pixels
-// According to docs 0x3D = 128x64 and 0x3C = 128x32
-// However, my screen only responds to 0x3C and IS 128x64, so the docs seem wrong
 #define SCREEN_ADDRESS 0x3C 
 // Display overclocked to I2C rate of 1.7MHz (works?)
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1, 1700000UL, 1700000UL);
+
+struct Particle {
+    float x, y;
+    float vx, vy;
+    bool collide_vert;
+    bool collide_horiz;
+};
+
+const int MAX_PARTICLES = 1000;
+Particle particles[MAX_PARTICLES];
+int particle_count = 300;
 
 const float BOUNDS[4] = {0.0f, 127.0f, 0.0f, 63.0f}; // L, R, T, B
 const float ACCEL[2] = {0.0f, 9.8f}; // gravity
 const float DAMP_COEFF = 0.85f;
 const float DT = 0.02f;
-// global vars of single particle state
-float vel[2] = {0.0f, 0.0f};
-float pos[2] = {32.0f, 32.0f};
-enum CollisionState {
-    No_Collision,
-    Colliding_0, // colliding with left or top 
-    Colliding_1 // colliding with right or bottom
-};
-CollisionState states[2] = {No_Collision, No_Collision};
 
-void loadPixel(int, int);
+void loadPixel(float, float);
 
 // Simulation helpers
-// All refer to the global vars of vel and pos
-void update_state();
-void update_vel();
-void update_pos();
+// Each operates on a single particle
+void update_vel(Particle &p);
+void update_pos(Particle &p);
+void bounce(float &pos, float &vel, float lo, float hi, bool &collided);
 
 void setup() {
+    // initialize rng
+    // seed from the RP2040's hardware RNG
+    std::mt19937 gen(rp2040.hwrand32());
+    std::uniform_int_distribution<> distr(0,32);
+
     // initialize display
     delay(50); // 50ms: time for display boot
     display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS);
     display.clearDisplay();
+    // Spawn particles
+    for (int i = 0; i < particle_count; i++) {
+        Particle &p = particles[i];
+        p.x = i % 127; // very expensive?
+        p.y = distr(gen);
+        loadPixel(p.x, p.y);
+    }
     display.display();
 }
 
 void loop() {
     display.clearDisplay();
-    update_state();
-    update_vel();
-    update_pos();
-    int x = static_cast<int>(pos[0]);
-    int y = static_cast<int>(pos[1]);
-    loadPixel(x, y);
+    // TODO: looping through in same order each time is generally a bad idea, 
+    // since it biases some particles
+    for (int i = 0; i < particle_count; i++) {
+        Particle &p = particles[i];
+        update_vel(p);
+        update_pos(p);
+        loadPixel(p.x, p.y);
+    }
     display.display(); // must be called after loading
     delay(1); // ms (artifically reduce refresh rate)
 }
 
-void loadPixel(int x, int y) {
-    // These asserts don't seem to do anything when I flash...
-    assert(0 <= x && x < 128);
-    assert(0 <= y && y < 64);
-    display.drawPixel(x, y, SSD1306_WHITE);
+void loadPixel(float x, float y) {
+    int x_int = static_cast<int>(floorf(x));
+    int y_int = static_cast<int>(floorf(y));
+    display.drawPixel(x_int, y_int, SSD1306_WHITE);
 }
 
-// update state with current collision state based on pos
-void update_state() {
-    if (pos[0] <= BOUNDS[0]) {
-       states[0] = Colliding_0; 
-    } else if (pos[0] >= BOUNDS[1]) {
-        states[0] = Colliding_1;
-    } else {
-        states[0] = No_Collision;
-    }
-
-    if (pos[1] <= BOUNDS[2]) {
-        states[1] = Colliding_0;
-    } else if (pos[1] >= BOUNDS[3]) {
-        states[1] = Colliding_1;
-    } else {
-        states[1] = No_Collision;
-    }
+// apply acceleration (gravity) to velocity
+void update_vel(Particle &p) {
+    p.vx += ACCEL[0] * DT;
+    p.vy += ACCEL[1] * DT;
 }
 
-void update_vel() {
-    if (states[0] == No_Collision) {
-        vel[0] += ACCEL[0] * DT;
-    } else {
-        // Bounce on direction change
-        vel[0] = -vel[0] * DAMP_COEFF;
-    }
-    if (states[1] == No_Collision) {
-        vel[1] += ACCEL[1] * DT;
-    } else {
-        vel[1] = -vel[1] * DAMP_COEFF;
-    }
+// integrate position, then resolve any wall collisions
+void update_pos(Particle &p) {
+    p.x += p.vx * DT;
+    p.y += p.vy * DT;
+    bounce(p.x, p.vx, BOUNDS[0], BOUNDS[1], p.collide_horiz);
+    bounce(p.y, p.vy, BOUNDS[2], BOUNDS[3], p.collide_vert);
 }
 
-void update_pos() {
-    // min and max only work with same type
-    float new_x = pos[0] + vel[0] * DT;
-    float new_y = pos[1] + vel[1] * DT;
-    // bound to min(127, max(0, new_vel))
-    pos[0] = std::min(BOUNDS[1], std::max(BOUNDS[0], new_x));
-    pos[1] = std::min(BOUNDS[3], std::max(BOUNDS[2], new_y));
+// if pos left [lo, hi], reflect it back across the wall and reverse + damp vel.
+// the overshoot is damped too, since it's distance traveled after the bounce
+void bounce(float &pos, float &vel, float lo, float hi, bool &collided) {
+    collided = false;
+    if (pos < lo) {
+        // only apply bounce on the distance it OVERTRAVELLED past the floor
+        pos = lo + (lo - pos) * DAMP_COEFF;
+        vel = -vel * DAMP_COEFF;
+        collided = true;
+    } else if (pos > hi) {
+        pos = hi - (pos - hi) * DAMP_COEFF;
+        vel = -vel * DAMP_COEFF;
+        collided = true;
+    }
 }

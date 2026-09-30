@@ -249,7 +249,7 @@ the dependencies in our setup process.
 ![Structure of the PlatformIO Project. This `platform.ini` file is
 all we need to build this project, with a canonical directory structure to go
 around it. On first build all the necessary dependencies for the XIAO RP2040
-will be fetched](pio-directories.png)
+will be fetched](pio-directories.png "fit")
 
 #### `pio` CLI Reference
 ```bash
@@ -414,6 +414,14 @@ void loadPixel(int x, int y) {
 }
 ```
 
+The SSD1306 communicates with our RP2040 over I2C. In "Fast mode", this rate is
+400kHz for the display, which can be set using the `Wire.setClock()` function.
+We need to write `128 * 64 bits = 1024 bytes` each frame, with additional
+bytes for control and peripheral address. Each byte is transferred over 9 `SCL`
+clocks, at `2.5` us per clock (1/400kHz). This puts us at `~23.1` ms per frame or a
+theoretical maximum of `43` fps over I2C to this display. So this is the target
+we cannot exceed.
+
 ### 2. Simulate a single particle under gravity
 Now for the physics. 
 
@@ -444,15 +452,18 @@ could be found on page 120 of the
 > cycles** per floating point operation. Notably, float additions, subtractions
 > and division are ~71-74 cycles, multiplications are 58 cycles, and float
 > comparisons are 25 cycles. Our RP2040
-> clock runs at 133MHz. Some basic math to see if this is possible at the frame
+> clock runs at 133MHz. 
+> 
+> Some basic math to see if this is possible at the frame
 > rate we want, with no optimizations considered and ignoring collisions for
-> now. If we were trying to simulate ~2000 independent particles (1/4 of the
+> now: if we were trying to simulate ~2000 independent particles (1/4 of the
 > OLED covered), computing 2 additions (velocity += acceleration; position +=
 > velocity) and 4 comparisons (position against all walls), that would cost
-> `2000*(2*71 + 4*25)=484000 cycles` which on our 133MHz clock takes 3.6e-3s or
-> about 3.6ms. At that cost (assuming there were no cycles anywhere else) we'd
-> be able to run at ~275 FPS. While this is very crude, this gives me some
-> assurance that we can do this at a reasonable refresh rate >30Hz. 
+> `2000*(2*71 + 4*25)=484000 cycles` which on our 133MHz clock takes
+> about `3.6ms`. At that cost (assuming there were no cycles anywhere else) we'd
+> be able to run at `~275` FPS. While this is very crude, this gives me some
+> assurance that **the bottleneck is in the SSD1306's refresh rate**, not the
+> RP2040's computation.
 
 
 Floating point ops are implemented in the Pico SDK (`pico-float`:
@@ -470,7 +481,41 @@ vertical components from sin and cos) we'll use `sinf` and `cosf` included as
 part of `math.h`.
 
 #### Code implementation
+This type of code I have memory of writing earlier in my game development days.
+The core idea is simple: maintain state variables for the `ACCEL`, `vel`, `pos`,
+and `state` of the single particle, where `state` is an `enum` indicating
+whether the particle is colliding with a wall. `ACCEL` is a constant I define to
+be `9.8`, which has a real life meaning, but hardly any meaning when the refresh
+rate of my `loop()` method is unknown (I suppose it *could* be computed), the
+screen is so small, and I have additional control variables like `DT` which are
+tuned independently to make timesteps relatively small. 
 
+Each iteration of `loop()` simply calls the 4 methods of
+`update_state/vel/pos()` and `loadPixel()`. State variables are kept global,
+hence the methods are void and require no inputs. 
+
+```C
+void loop() {
+    display.clearDisplay();
+    update_state();
+    update_vel();
+    update_pos();
+    int x = static_cast<int>(pos[0]);
+    int y = static_cast<int>(pos[1]);
+    loadPixel(x, y);
+    display.display(); // must be called after loading
+    delay(1); // ms (reduce refresh rate)
+}
+```
+
+The full code can be found [here](/ROOT/fluid-sim/src/single-particle-fall.cpp). 
+
+
+### 2.1. Single particle with controllable acceleration
+Before moving to multi-particle, I figured it'd be good to integrate touch into
+this demo. This is the idea of spiral development, where I hope to make this
+demo as functional as possible in case I don't reach the lofty goal of
+multi-particle simulation before tomorrow (written day before lecture, 10:36PM). 
 
 
 

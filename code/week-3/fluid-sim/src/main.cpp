@@ -25,10 +25,11 @@ Particle particles[MAX_PARTICLES];
 int particle_count = 300;
 
 const float BOUNDS[4] = {0.0f, 127.0f, 0.0f, 63.0f}; // L, R, T, B
-const float ACCEL[2] = {0.0f, 9.8f}; // gravity
 const float DAMP_COEFF = 0.85f;
 const float DT = 0.02f;
+float ACCEL[2] = {0.0f, 9.8f}; // overall acceleration; adjusted by QPAD
 
+// OLED helper
 void loadPixel(float, float);
 
 // Simulation helpers
@@ -37,7 +38,27 @@ void update_vel(Particle &p);
 void update_pos(Particle &p);
 void bounce(float &pos, float &vel, float lo, float hi, bool &collided);
 
+// QPAD helper
+#define N_TOUCH 6
+#define THRESHOLD 6
+int touch_pins[N_TOUCH] = {3, 4, 2, 27, 1, 26};
+enum QPinMap {
+    No_Pin = 0,
+    Q0 = 1,
+    Q1 = 2,
+    Q2 = 3,
+    Q3 = 4,
+    Q4 = 5,
+    Q5 = 6
+};
+QPinMap detectTouch();
+
+// ----------------------
+
 void setup() {
+    // Serial port for debugging touch
+    Serial.begin(0);
+
     // initialize rng
     // seed from the RP2040's hardware RNG
     std::mt19937 gen(rp2040.hwrand32());
@@ -68,13 +89,70 @@ void loop() {
         loadPixel(p.x, p.y);
     }
     display.display(); // must be called after loading
-    delay(1); // ms (artifically reduce refresh rate)
+    // delay(1); // ms (artifically reduce refresh rate)
+
+    // Thought to do this on a separate thread, but does not seem necessary
+    // (delay is only 25us to discharge)
+    QPinMap touched_pin = detectTouch();
+    // char print_buffer[30];
+    // sprintf(print_buffer, "%d\n", touched_pin);
+    // Serial.println(print_buffer);
+    switch (touched_pin) {
+        case Q3:
+            ACCEL[0] += -0.1f;
+            break;
+        case Q4:
+            ACCEL[0] += 0.1f;
+            break;
+        case Q2:
+            ACCEL[1] += 1.0f; // positive = go down
+            break;
+        case Q5: 
+            ACCEL[1] += -1.0f; // negative = go up
+            break;
+        default: break;
+    }
 }
 
 void loadPixel(float x, float y) {
     int x_int = static_cast<int>(floorf(x));
     int y_int = static_cast<int>(floorf(y));
     display.drawPixel(x_int, y_int, SSD1306_WHITE);
+}
+
+// Detects capacitive touch on a SINGLE pad
+// Returns the first (iterated through 1-6, mapping sorta unknown) touched pad
+// Assumption that one pad is touched at a time is valid
+// Run this on a separate core as it has a 25us delay each cycle
+QPinMap detectTouch() {
+    int t;
+    int t_max = 200;
+    int p;
+
+    // Loop through all pins
+    for (int i = 0; i < N_TOUCH; i++)
+    {
+        p = touch_pins[i];
+
+        pinMode(p, OUTPUT);       // set pin as an output
+        digitalWriteFast(p, LOW); // faster pin write
+        delayMicroseconds(25);    // discharge pin to 0V
+
+        pinMode(p, INPUT_PULLUP); // release pin from LOW to start charging through pull up
+
+        // measure time to rise
+        t = 0;
+        while (!digitalReadFast(p) && t < t_max)
+        {
+            // Keep accumulating t while pin is low until t_max
+            t++;
+        }
+        // If rise time > empirically chosen THRESHOLD, call that touched!
+        if (t > THRESHOLD) {
+            return static_cast<QPinMap>(i+1);
+        }
+    }
+    return No_Pin;
 }
 
 // apply acceleration (gravity) to velocity

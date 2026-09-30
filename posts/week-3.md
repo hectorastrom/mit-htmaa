@@ -59,7 +59,8 @@ P07: display SCL
     1. I2C comms
     1. Examples at "OLED" on [output
        devices](https://academy.cba.mit.edu/classes/output_devices/index.html)
-    
+
+![SSD1306 Block Diagram](SSD1306-block) 
 
 ## Brainstorming ideas
 Most cool things (wearables, IoT) involve wireless, and usually motion sensors.
@@ -371,7 +372,7 @@ so cool! Although we don't an onboard accelerometer, I figure I can use the QPAD
 D-Pad as an interface to rotate gravity. 
 ![Inspiration - fluid sim pendant](pendant "w=1/2")
 
-![Fluid simulation controls using D-Pad](fluid-sim-controls "w=1/2")
+![Fluid simulation controls using D-Pad](fluid-sim-controls "w=1/2 fit")
 
 There are three things I *have no clue* how to do (yet):
 1. Control each individual pixel on the SSD1306 128x64 OLED display (easy)
@@ -382,61 +383,97 @@ There are three things I *have no clue* how to do (yet):
 *[Public chat](https://claude.ai/share/99fa8dec-133a-4a66-91db-8c53a0f2ca67) where I brainstorm solutions to these*
 
 ### 1. Controlling an individual pixel on the OLED
-The SSD1306 is controlled through the `Adafruit_SS1306`
+The SSD1306 is controlled through the `Adafruit_SSD1306`
 [library](https://registry.platformio.org/libraries/adafruit/Adafruit%20SSD1306)
-and the .
+and the `Adafruit_GFX`
+[library](https://registry.platformio.org/libraries/adafruit/Adafruit%20GFX%20Library),
+which is a dependency of `SSD1306`. The `GFX` library adds extra utilities for
+drawing graphics, which I don't expect to use. 
 
-Displaying individual pixels turned out to be easy. Code is
-[here](ROOT/fluid-sim/src/main.cpp). 
+Displaying individual pixels turned out to be easy. Aside from setup boilerplate
+for the OLED, the main method is `display.drawPixel(x, y, color)`. "Drawing"
+writes to the screen buffer, while `display.display()` actually writes to the
+screen. Full code is
+[here](ROOT/fluid-sim/src/display-pixel.cpp). 
 ```C
-// Author: Hector Astrom
-// Code inspired by 
-// https://github.com/adafruit/Adafruit_SSD1306/blob/master/examples/ssd1306_128x64_i2c/ssd1306_128x64_i2c.ino
-// https://forge.cba.mit.edu/quentin.bolsee/qpad-xiao/src/branch/main/code/Arduino/test_display_RP2040/test_display_RP2040.ino# 
-#include <Arduino.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
-#include <cassert>
-
-#define SCREEN_WIDTH 128 // OLED display width, in pixels
-#define SCREEN_HEIGHT 64 // OLED display height, in pixels
-// According to docs 0x3D = 128x64 and 0x3C = 128x32
-// However, my screen only responds to 0x3C and IS 128x64, so the docs seem wrong
-#define SCREEN_ADDRESS 0x3C 
+// ...
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1, 1700000UL, 1700000UL);
 
-void loadPixel(int, int);
-
-void setup() {
-    delay(50);
-
-    // initialize display
-    display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS);
-    display.clearDisplay();
-    display.display();
-}
-
+// ...
 void loop() {
-
+    // Common to draw in the loop, which runs as fast as the processor can
     display.clearDisplay();
     loadPixel(5, 5);
-    loadPixel(5, 20);
     loadPixel(5, 63);
-    loadPixel(10,63);
     loadPixel(50, 20);
     display.display(); // must be called after loading
 }
 
 void loadPixel(int x, int y) {
-    // These asserts don't seem to do anything when I flash...
-    assert(0 <= x < 128);
-    assert(0 <= y < 64);
     display.drawPixel(x, y, SSD1306_WHITE);
 }
-
 ```
 
 ### 2. Simulate a single particle under gravity
+Now for the physics. 
+
+One tempting option is the use the [Adafruit
+Pixeldust](https://github.com/adafruit/adafruit_pixeldust) library which, to my
+surprise, exists to solve precisely the issue I'm here to solve. It implements
+the
+crude multi-particle collision simulation that we seek to build here. 
+
+While I reserve my right to use this as an option if all goes south, I want to
+first attempt and intellectually engage with the task of building this myself.
+
+#### Planning the implementation
+To simulate just one particle, we'll need to keep track of its position,
+velocity, and acceleration constant. Each frame the velocity is increased by
+acceleration unless the direction of acceleration is blocked by an obstacle (the
+bounds of the screen). Then, the pixel is translated by its resultant velocity each
+frame. 
+
+We'd like movements to be precise; thus, we'll need the ability to track floats.
+RP2040 has a floating point library baked into the ROM. Information about this
+could be found on page 120 of the
+[datasheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/rp2040_datasheet.pdf).
+
+> **Aside: back of the napkin cycle math**
+>
+> One interesting thing this datasheet tells us from pg 121-124 is the **average
+> cycles** per floating point operation. Notably, float additions, subtractions
+> and division are ~71-74 cycles, multiplications are 58 cycles, and float
+> comparisons are 25 cycles. Our RP2040
+> clock runs at 133MHz. Some basic math to see if this is possible at the frame
+> rate we want, with no optimizations considered and ignoring collisions for
+> now. If we were trying to simulate ~2000 independent particles (1/4 of the
+> OLED covered), computing 2 additions (velocity += acceleration; position +=
+> velocity) and 4 comparisons (position against all walls), that would cost
+> `2000*(2*71 + 4*25)=484000 cycles` which on our 133MHz clock takes 3.6e-3s or
+> about 3.6ms. At that cost (assuming there were no cycles anywhere else) we'd
+> be able to run at ~275 FPS. While this is very crude, this gives me some
+> assurance that we can do this at a reasonable refresh rate >30Hz. 
+
+
+Floating point ops are implemented in the Pico SDK (`pico-float`:
+[link](https://pip-assets.raspberrypi.com/categories/609-microcontroller-boards/documents/RP-009085-KB-4-raspberry-pi-pico-c-sdk.pdf#group_pico_float)).
+These are evoked automatically to substitute any `math.h` ops to be optimized on
+the RP2040. Since `math.h` is included with `Arduino.h`, we're all set to just
+write as we normally would in Python, or something.
+
+One important note: floats must be declared explicitly like `0.5f` rather than
+`0.5`, which would become a double. It's much more optimized this way. 
+
+For later
+on when we're changing the angle of gravity (and will need the horizontal and
+vertical components from sin and cos) we'll use `sinf` and `cosf` included as
+part of `math.h`.
+
+#### Code implementation
+
+
+
+
 
 ### 3. Simulate many particles
 It seems like real fluid simulations (surprise surprise!) use complicated

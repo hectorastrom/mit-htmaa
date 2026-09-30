@@ -27,6 +27,7 @@
   "week-3/qpad-circuit": [2073, 1114],
   "week-3/qpad-solder": [4032, 3024],
   "week-3/rp2040-schematic": [7680, 4320],
+  "week-3/SSD1306-block": [1526, 1632],
   "week-3/XIAO-overview": [1020, 577],
   "week-3/xiao-pinout": [1020, 524]
 }

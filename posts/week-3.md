@@ -1,7 +1,7 @@
 ---
 title: Week 3 - Embedded Programming
 post-created: 2026-09-23
-post-updated: 2026-09-30
+post-updated: 2026-10-01
 source: https://academy.cba.mit.edu/classes/embedded_programming/index.html
 ---
 # Overview
@@ -14,15 +14,29 @@ A substantial portion of this blog is devoted to explaining the
 internals of an embedded toolchain and how code is flashed to the chip. 
 
 ## Result
-![Multi-particle bouncing with adjustable gravity (no cross-collisions)](https://drive.google.com/file/d/1weGNeW4OLa5V2mPltYRcxxlufTUMxxkP/view?usp=drive_link)
+![300 particles bouncing with adjustable gravity](https://drive.google.com/file/d/1weGNeW4OLa5V2mPltYRcxxlufTUMxxkP/view?usp=drive_link)
+
+### Peer highlights
+This section is meant to highlight some of the projects from this week that
+other students in the class made that I found to be *astonishing*. 
+
+1. [Michal Varsanyi](https://pub.cba.mit.edu/863.26/michal.varsanyi/weeks/week03.html): MNIST on the
+   XIAO!
+2. [Siddharth
+   Kulkarni](https://pub.cba.mit.edu/863.26/siddharth.kulkarni/index.html):
+   `week2.md`: a growing smiley face with *lots* of OLED and float math
+   optimization {{later Oct 1 | This also made me realize that float math is
+   super slow on the RP2040, so we could greatly optimize our sim by using a
+   similar method of purely-integer scaling.}}
+3. [Ellen Pan](https://pub.cba.mit.edu/863.26/ellen.pan/week3.html): ray-traced,
+   DOOM-like video game
 
 ## Learnings
 - Allow more time to work
 - Coding in C++ is actually pretty fun!
 
 ## Remaining todo
-1. Gravity controls with DPAD
-2. Particle collision physics
+1. Particle collision physics
 
 ---
 

@@ -22,7 +22,7 @@ struct Particle {
 
 const int MAX_PARTICLES = 1000;
 Particle particles[MAX_PARTICLES];
-int particle_count = 300;
+int particle_count = 750;
 
 const float BOUNDS[4] = {0.0f, 127.0f, 0.0f, 63.0f}; // L, R, T, B
 const float DAMP_COEFF = 0.85f;
@@ -53,16 +53,16 @@ enum QPinMap {
 };
 QPinMap detectTouch();
 
+// initialize rng
+// seed from the RP2040's hardware RNG
+std::mt19937 gen(rp2040.hwrand32());
+std::uniform_int_distribution<> distr(0, 32);
+
 // ----------------------
 
 void setup() {
     // Serial port for debugging touch
     Serial.begin(0);
-
-    // initialize rng
-    // seed from the RP2040's hardware RNG
-    std::mt19937 gen(rp2040.hwrand32());
-    std::uniform_int_distribution<> distr(0,32);
 
     // initialize display
     delay(50); // 50ms: time for display boot
@@ -109,6 +109,14 @@ void loop() {
             break;
         case Q5: 
             ACCEL[1] += -1.0f; // negative = go up
+            break;
+        case Q0: // the break everything button: randomize positional offsets (-16 to 15)
+            for (int i = 0; i < particle_count; i++) {
+                Particle &p = particles[i];
+                int random_offset = distr(gen);
+                p.x += -16 + random_offset;
+                p.y += -16 + random_offset;
+            }
             break;
         default: break;
     }

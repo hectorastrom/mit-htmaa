@@ -17,13 +17,14 @@ import katex from "./vendor/katex.mjs"; // katex v0.19.0, vendored
 
 function parseMetadata(raw_md) {
   // Search for metadata header
-  const match = raw_md.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  // \r?\n so CRLF files (e.g. saved on Windows) parse too
+  const match = raw_md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!match) return { meta: {}, body: raw_md };
 
   // Grab metadata separately
   const meta = Object.fromEntries(
     match[1]
-      .split("\n")
+      .split(/\r?\n/)
       .filter(Boolean)
       .map((line) => {
         const [key, ...rest] = line.split(":");

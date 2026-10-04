@@ -19,6 +19,8 @@
   "week-2/socky-servos": [4284, 5712],
   "week-2/socky-wires": [3024, 4032],
   "week-2/socky": [920, 1124],
+  "week-3/SSD1306-block": [1526, 1632],
+  "week-3/XIAO-overview": [1020, 577],
   "week-3/fluid-sim-controls": [1350, 1070],
   "week-3/hello-world": [3183, 1864],
   "week-3/pendant": [650, 650],
@@ -27,7 +29,8 @@
   "week-3/qpad-circuit": [2073, 1114],
   "week-3/qpad-solder": [4032, 3024],
   "week-3/rp2040-schematic": [7680, 4320],
-  "week-3/SSD1306-block": [1526, 1632],
-  "week-3/XIAO-overview": [1020, 577],
-  "week-3/xiao-pinout": [1020, 524]
+  "week-3/xiao-pinout": [1020, 524],
+  "week-4/mincraft-island": [1920, 1080],
+  "week-4/treehouse-slicer": [1174, 803],
+  "week-4/treehouse": [1600, 1066]
 }

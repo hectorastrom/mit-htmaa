@@ -10,7 +10,7 @@ HEADER
   source is optional; comma-separate multiple links. HTMAA class URLs are
   labeled by their folder name (computer_cutting -> "computer cutting").
 
-IMAGE  (file in assets/img/<post-slug>/, any extension -> loads .jpg)
+IMAGE  (file in assets/img/<post-slug>/, any extension -> loads .webp)
   ![Caption text](photo "w=1/2 fit pos=top")
     w=    frame size: 1/4, 1/2, 1 (default 1)
     fit   show whole photo with dark bars (default: crop to fill)
@@ -39,6 +39,6 @@ FUSION EMBED
   {{fusion https://mymit81.autodesk360.com/shares/public/SH...}}
 
 IMAGE COMPRESSION
-  Run ./compress.zsh before committing (converts images to .jpg, and records
+  Run ./compress.zsh before committing (converts images to .webp, and records
   their sizes in assets/img/sizes.json so frames don't jump while loading).
   Skip files by listing glob patterns in compress-ignore.txt.

@@ -133,7 +133,7 @@ const tape = (src, layoutSeed = src) => {
 // Known up front from sizes.json (so the frame never flips and shifts the page),
 // with the onload check as a fallback for images added since compress.zsh last ran.
 const imgSizes = await (window.imgSizes ?? {});
-const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.jpg`; // force .jpg
+const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.webp`; // force .webp
 const polaroid = (href, alt, title, layoutSeed) => {
   const { fit, pos } = parseOpts(title);
   const src = imgSrc(href);

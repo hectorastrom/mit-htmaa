@@ -4,6 +4,7 @@ post-created: 2026-10-04
 post-updated: 2026-10-04
 source: https://academy.cba.mit.edu/classes/scanning_printing/index.html
 ---
+
 # Overview
 The goal of this week was to design and print an object that can *only* be made
 additively, i.e. using the unique features of the 3D printer. Secondarily, we
@@ -26,10 +27,30 @@ other students in the class made that I found to be *astonishing*.
 
 # Planning
 
-Our design needs to follow the design rules that guide 3D printing. Those are:
+Our design needs to follow the design rules that guide, or are enabled by, 3D printing. Those are:
 
+1. Fine to use **overhangs**, with support beneath
+2. Leave sufficient **clearance** between two permanent structures for support to be breakable
+3. Build out at >= $30\deg$ **angles** to avoid needing supports
+4. Keep **support-less overhangs** short, else there won't be enough rigid
+   structure to hook back onto
+5. Use **bridges** to cross a gap without supports
+6. Keep **walls thicker** than your nozzle width
+7. Avoid trusting **dimensions** too closely, as the expansion and contraction
+   across printers and filaments varies drastically
+8. Understand the **anisotropy** of printing horizontally (cheap infill) vs.
+   vertically (strong stacks)
+9. Sand **layered** curves
+10. Change **infill** thickness depending on strain needs
 
-![](design-rules)
+![Raster scan order: wall thickness, supported overhangs, clearance, anisotropy,
+angles, layered curves, support-less overhangs, bridging, dimensions,
+infill](designrules "fit")
+
+The rules that I want to emphasize the most in my design are overhangs,
+interiors (putting features inside of others, which could never be CNC'd) and
+supports. In fact, I intend to make the supports *central* to my design, growing
+them in ways that appear intentional rather than temporary. 
 
 ## Ideas
 
@@ -75,9 +96,19 @@ and the snowman is there because the balls of the snowman take advantage of the
 
 # 3D Printing
 
+## CAD Design
+The first step 
+
 ---
 
 # 3D Scanning
+
+In class, Neil covered *so many* methods to do 3D scanning that it completely
+overwhelmed my curious mind. They all operate under pretty similar principles: a
+3D scanner observes how light, either ambient or actively emitted from the
+scanner, reflects, absorbs, transmits, refracts, scatters, diffracts and
+re-emits off of an object. It can then use that information to reconstruct the
+3D structure that would lead to the light observes by the camera or sensor.
 
 --- 
 
@@ -87,7 +118,10 @@ This week included minor improvements to the website:
 ### Features
 - Added support for math equations using the [KaTeX](https://katex.org/) `js`
   library
-- Auto-run `compress.zsh` image compression script with a `githook` on each commit
+- Auto-run `compress.zsh` image compression script with a `githook` on each
+  commit
+- TOC and week links are slightly down-shifted on post loads
+- TOC vertical minimap bar, rather than highlighting the visible headings 
 
 ### Performance
 - Store all images as `.webp` rather than `.jpg` (a superior compression format,

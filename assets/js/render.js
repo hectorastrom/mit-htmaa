@@ -11,6 +11,9 @@ import cpp from "./vendor/hljs/languages/cpp.js";
 import python from "./vendor/hljs/languages/python.js";
 import javascript from "./vendor/hljs/languages/javascript.js";
 import bash from "./vendor/hljs/languages/bash.js";
+import katex from "./vendor/katex.mjs"; // katex v0.19.0, vendored
+
+// ===== Load post + parse front matter ========================================
 
 function parseMetadata(raw_md) {
   // Search for metadata header
@@ -36,6 +39,8 @@ const slug = params.get("post"); // e.g. weekly.html?post=week-1 gives week-1
 // Fetch was already started by the inline script in weekly.html
 const raw_md = await (window.postMd ?? fetch(`./posts/${slug}.md`).then((r) => r.text()));
 const { meta, body } = parseMetadata(raw_md);
+
+// ===== Post header (title, dates, sources) ===================================
 
 // Only support title and data metadata for now
 document.getElementById("page-title").textContent =
@@ -65,6 +70,8 @@ document.getElementById("post-source").innerHTML = sources.length
       })
       .join(", ")
   : "";
+
+// ===== Images: polaroid frames, tilt, tape ===================================
 
 // Override marked image rendered for custom insertion (specify width / caption)
 const sizeClasses = {
@@ -139,6 +146,8 @@ const polaroid = (href, alt, title, layoutSeed) => {
   );
 };
 
+// ===== Code syntax highlighting ==============================================
+
 // Syntax highlighting for ```lang code blocks; unknown languages stay default
 Object.entries({ cpp, python, javascript, bash }).forEach(([name, lang]) =>
   hljs.registerLanguage(name, lang),
@@ -151,6 +160,38 @@ marked.use(
       hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : code,
   }),
 );
+
+// ===== Math (KaTeX) ==========================================================
+
+// LaTeX math via KaTeX: $inline$ and $$display$$ (display may span lines).
+const tex = (src, displayMode) =>
+  katex.renderToString(src, { displayMode, throwOnError: false });
+const mathBlock = {
+  name: "mathBlock",
+  level: "block",
+  start: (src) => src.match(/\$\$/)?.index,
+  tokenizer(src) {
+    const m = src.match(/^\$\$([\s\S]+?)\$\$(?:\n|$)/);
+    if (m) return { type: "mathBlock", raw: m[0], text: m[1].trim() };
+  },
+  renderer: ({ text }) => `<div class="math-display">${tex(text, true)}</div>`,
+};
+const mathInline = {
+  name: "mathInline",
+  level: "inline",
+  start: (src) => src.match(/\$/)?.index,
+  tokenizer(src) {
+    const m =
+      src.match(/^\$\$([^\n]+?)\$\$/) ??
+      src.match(/^\$(?=\S)([^\n$]*?\S)\$(?!\d)/);
+    if (m)
+      return { type: "mathInline", raw: m[0], text: m[1], display: m[0].startsWith("$$") };
+  },
+  renderer: ({ text, display }) => tex(text, display),
+};
+marked.use({ extensions: [mathBlock, mathInline] });
+
+// ===== Image renderer (photos + video embeds) ================================
 
 // Drive / YouTube links in ![caption](url) become click-to-play video embeds
 const videoSrc = (url) => {
@@ -175,6 +216,8 @@ renderer.image = ({ href, title, text }) => {
   return `<figure class="${parseOpts(title ?? "").cls}">${polaroid(href, text, title ?? "")}${caption}</figure>`;
 };
 marked.use({ renderer });
+
+// ===== Image groups: {{group}} ===============================================
 
 // Side-by-side image group (max 3) sharing one caption & figure number.
 // Each image takes its own fit/pos options; w= on the group sets the row size.
@@ -222,6 +265,8 @@ const group = {
 };
 marked.use({ extensions: [group] });
 
+// ===== Hindsight notes: {{later}} ============================================
+
 // Hindsight note, written inline where the old claim is:
 //   ...should work out of the box{{later Sep 26 | It did not.}}, so...
 // Leaves a † in the text; the note is moved below its paragraph after render.
@@ -247,6 +292,8 @@ const later = {
 };
 marked.use({ extensions: [later] });
 
+// ===== ROOT/ code links ======================================================
+
 // Links into this post's code folder: [main](ROOT/fluid-sim/src/main.cpp)
 // -> https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/<slug>/fluid-sim/src/main.cpp
 const codeRoot = `https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/${slug}/`;
@@ -256,6 +303,8 @@ marked.use({
       token.href = codeRoot + token.href.slice(5);
   },
 });
+
+// ===== Raw HTML + Fusion embeds, then render =================================
 
 // Raw HTML escape hatches, pulled out before marked sees them:
 //   {{start HTML}} ...arbitrary html... {{end HTML}}
@@ -288,6 +337,8 @@ document.getElementById("post-body").innerHTML = marked
     (_, a, b) => rawBlocks[a ?? b],
   );
 
+// ===== Post-render: place {{later}} notes ====================================
+
 // Move each {{later}} note below the block it was written in, marked †, ‡, §...
 const marks = ["†", "‡", "§", "¶"];
 const laterBlocks = new Set(
@@ -312,12 +363,16 @@ laterBlocks.forEach((block) => {
   block.tagName === "LI" ? block.append(...asides) : block.after(...asides);
 });
 
+// ===== Post-render: click-to-load Fusion viewer ==============================
+
 document.querySelectorAll(".fusion-embed button").forEach((btn) =>
   btn.addEventListener("click", () => {
     const box = btn.parentElement;
     box.innerHTML = `<iframe src="${box.dataset.src}" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" frameborder="0"></iframe>`;
   }),
 );
+
+// ===== Lightbox photo enlargement ============================================
 
 // Lightbox: click a photo to view it large; any click (or Esc) closes
 const lightbox = document.createElement("dialog");
@@ -333,6 +388,8 @@ document.querySelectorAll(".polaroid img:not(.tape)").forEach((img) =>
     lightbox.showModal();
   }),
 );
+
+// ===== Table of contents =====================================================
 
 // Sticky right table of contents built from the post's h1/h2 headings.
 // Highlights the section currently being read.
@@ -387,6 +444,8 @@ if (headings.length) {
   addEventListener("scroll", spy, { passive: true });
   spy();
 }
+
+// ===== Weeks sidebar =========================================================
 
 // Weekly posts, current one highlighted : a mirror of the TOC
 const weeks = document.createElement("nav");

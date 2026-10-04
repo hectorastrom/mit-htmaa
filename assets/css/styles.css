@@ -564,3 +564,8 @@ pre {
 }
 #post-body blockquote > :first-child { margin-top: 0; }
 #post-body blockquote > :last-child { margin-bottom: 0; }
+
+/* KaTeX math. #post-body overrides katex.min.css, which loads after this file */
+#post-body .katex {
+  font-size: 1em;
+}

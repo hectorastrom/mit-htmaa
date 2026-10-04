@@ -445,9 +445,11 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
    mirrored on the left by #weeks, the list of other weekly posts */
 #toc, #weeks {
     position: fixed;
-    top: 0;
+    /* --sidebar-top (set in render.js) starts them level with the content,
+       then shrinks to 0 as you scroll so they stick at the 6rem padding */
+    top: var(--sidebar-top, 0px);
     width: min(14rem, calc(25% - 3.5rem));
-    max-height: 100vh;
+    max-height: calc(100vh - var(--sidebar-top, 0px));
     overflow-y: auto;
     box-sizing: border-box;
     padding: 6rem 0 1.5rem;

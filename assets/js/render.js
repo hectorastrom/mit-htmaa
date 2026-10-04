@@ -462,3 +462,16 @@ weeks.innerHTML =
     .join("") +
   `</ul>`;
 document.body.append(weeks);
+
+// Start both sidebars level with the first line of content, then let them
+// stick once that line scrolls up to their usual 6rem offset
+const contentStart = document.getElementById("post-body").firstElementChild;
+const placeSidebars = () => {
+  const pad = parseFloat(getComputedStyle(weeks).paddingTop);
+  const top = Math.max(0, (contentStart?.getBoundingClientRect().top ?? 0) - pad);
+  document.documentElement.style.setProperty("--sidebar-top", `${top}px`);
+};
+addEventListener("scroll", placeSidebars, { passive: true });
+addEventListener("resize", placeSidebars);
+addEventListener("load", placeSidebars); // fonts can shift the header
+placeSidebars();

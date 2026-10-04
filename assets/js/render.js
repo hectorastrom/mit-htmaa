@@ -50,18 +50,18 @@ document.getElementById("post-title").textContent =
   meta.title ?? "TITLE MISSING";
 document.getElementById("post-crumb").textContent = meta.title ?? "";
 document.querySelectorAll(".post-crumb").forEach((el) => (el.textContent = meta.title ?? ""));
-document.getElementById("post-created").textContent = meta["post-created"]
-  ? `Created: ${meta["post-created"]}`
+document.getElementById("post-created").innerHTML = meta["post-created"]
+  ? `<b>Created:</b> ${meta["post-created"]}`
   : "";
-document.getElementById("post-updated").textContent = meta["post-updated"]
-  ? `Updated: ${meta["post-updated"]}`
+document.getElementById("post-updated").innerHTML = meta["post-updated"]
+  ? `<b>Updated:</b> ${meta["post-updated"]}`
   : "";
 
 // source: comma-separated URLs; each is labeled by its HTMAA class folder name
 // (…/classes/computer_cutting/… -> "computer cutting"), else by hostname
 const sources = (meta.source ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 document.getElementById("post-source").innerHTML = sources.length
-  ? "Source: " +
+  ? "<b>Source:</b> " +
     sources
       .map((url) => {
         const label =
@@ -435,15 +435,32 @@ if (headings.length) {
     history.replaceState(null, "", a.hash);
   });
 
-  // Active = last heading scrolled past the top third of the viewport
-  const links = toc.querySelectorAll("a");
-  const spy = () => {
-    let i = 0;
-    headings.forEach((h, j) => h.getBoundingClientRect().top < innerHeight / 3 && (i = j));
-    links.forEach((a, j) => a.classList.toggle("active", j === i));
+  // Minimap: a bar beside the list covering the part of the page in view.
+  // Page y maps to list y piecewise-linearly through each (heading, entry)
+  // pair, pinned to the list's top/bottom at the page's top/bottom.
+  const list = toc.querySelector("ul");
+  const items = list.querySelectorAll("li");
+  const thumb = document.createElement("div");
+  thumb.className = "toc-thumb";
+  list.append(thumb);
+  const minimap = () => {
+    const pts = [[0, 0]];
+    headings.forEach((h, i) => pts.push([h.getBoundingClientRect().top + scrollY, items[i].offsetTop]));
+    pts.push([document.documentElement.scrollHeight, list.clientHeight]);
+    const map = (y) => {
+      let i = 1;
+      while (i < pts.length - 1 && pts[i][0] < y) i++;
+      const [[y0, t0], [y1, t1]] = [pts[i - 1], pts[i]];
+      return y1 > y0 ? t0 + ((t1 - t0) * (y - y0)) / (y1 - y0) : t1;
+    };
+    const top = map(scrollY);
+    thumb.style.top = `${top}px`;
+    thumb.style.height = `${map(scrollY + innerHeight) - top}px`;
   };
-  addEventListener("scroll", spy, { passive: true });
-  spy();
+  addEventListener("scroll", minimap, { passive: true });
+  addEventListener("resize", minimap);
+  addEventListener("load", minimap); // images above headings shift them
+  minimap();
 }
 
 // ===== Weeks sidebar =========================================================

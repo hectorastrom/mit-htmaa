@@ -173,7 +173,7 @@ a {
 
 #post-title {
     margin: 0;
-    font-size: 3rem;
+    font-size: 2.25rem;
 }
 
 #post-created,
@@ -476,8 +476,20 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
     transition: opacity 0.15s;
 }
 #toc a:hover,
-#toc a.active,
 #weeks a:hover { opacity: 1; }
+/* minimap: faint track down the list's left edge, dark thumb = what's in view */
+#toc ul {
+    position: relative;
+    padding-left: 0.9rem;
+    border-left: 2px solid rgba(0, 0, 0, 0.1);
+}
+.toc-thumb {
+    position: absolute;
+    left: -2px;
+    width: 2px;
+    background: black;
+    border-radius: 1px;
+}
 /* current post: full black, not a link; others stay grey like the TOC */
 #weeks .current { color: black; }
 
@@ -515,7 +527,7 @@ aside.later b {
         margin-right: 16px;
         padding-top: 1.5rem;
     }
-    #post-title { font-size: 2rem; }
+    #post-title { font-size: 1.75rem; }
     .page h1 { font-size: 1.6rem; }
     .page h2 { font-size: 1.3rem; }
     .page h3 { font-size: 1.1rem; }

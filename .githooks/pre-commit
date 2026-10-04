@@ -1,0 +1,18 @@
+#!/bin/zsh
+# Compress images, stage the results, then flag any large files in the commit.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+zsh compress.zsh || exit 1
+# compress.zsh replaces originals with .webp and rewrites sizes.json
+git add -A assets/img
+
+big=()
+for f in ${(f)"$(git diff --cached --name-only --diff-filter=AM)"}; do
+  size=$(git cat-file -s ":$f")
+  (( size > 1024*1024 )) && big+=("$(printf '%6.1fM  %s' $((size/1048576.0)) "$f")")
+done
+if (( ${#big} )); then
+  echo "\nFiles over 1MB in this commit:"
+  print -l -- $big
+fi
+exit 0

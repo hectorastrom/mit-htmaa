@@ -17,12 +17,12 @@ make progress toward this final project.
 
 1. **Week 1** (planning): complete before idea
 1. **Week 2** (laser cut): complete before idea
-1. **Week 3** (embedded):
-1. **Week 4** (3D scan + printing): print hexagonal structure, clips
+1. **Week 3** (embedded): side quest
+1. **Week 4** (3D scan + printing): side quest - learn 3D print and CAD better
 1. **Week 5** (electronics design): design PCB for all ultrasound transmitters
 1. **Week 6** (electronics production, PCB mill): print PCB for hex ultrasound
    transmitters
-1. **Week 7** (CNC): side quest
+1. **Week 7** (CNC): sound laser hexagonal housing 
 1. **Week 8** (input devices): camera localization/tracking system
 1. **Week 9** (output devices): motor tracking from camera tracking; drive all speakers
 1. **Week 10** (wildcard week, molding/casting): 
@@ -31,9 +31,66 @@ make progress toward this final project.
    steer? 
 1. **Week 13** (system integration)
 
-## Research
+## Week-by-week Progress
+### Week 1
+Ideate heavily. Settle on sound laser as a my 10th idea. 
+
+### Week 2
+Finished before my idea. CAD skills will definitely be transferrable.
+
+### Week 3
+Didn't see any great way to turn this embedded week into progress toward my
+final project. Hence, I spent a good bit of time on the low-level processes:
+understanding the tool chain and limits of my processor. There will certainly be
+a big embedded component to my final project, but it will mainly come in week 9
+when we control output devices.
+
+### Week 4
+This week's challenge was to make something that cannot be made subtractively.
+The hexagonal housing for the sound laser can just as well be made on the CNC as
+the 3D printer, given we have a small enough bit for the metal pin holes on the
+hexagon. Thus, I will save the manufacturing of that part for week 7. 
+
+This week I did do substantial research toward the final project electronics,
+including ordering the parts (mainly the ultrasonic transmitters) so that they arrive in time.
+
+## Background
+The goal is to build a device capable of steering an acoustic beam toward a
+single person that a person standing next to them cannot hear. The content of
+that beam should be legible, either emitting some recognizable music or even
+spoken words that can be understood. 
+
+In order to do this, we need some way to direct sound more precisely, and for
+that we'll rely on the principles of **constructive and destructive
+interference**. Sound, a mechanical wave propagating through a physical medium,
+composes additively. That is, two "pure tones" (waves of a single frequency) of
+the same frequency driven at the *same phase* (no start offset) will add together
+into a wave of the same frequency but *double* the amplitude: this is called
+constructive interference. On the other hand,
+two matched frequency pure tones offset by $180\deg$ or $\pi$ radians will 
+perfectly cancel each other out into a zero amplitude wave: called destructive
+interference.
+
+A single speaker typically produces sound in the <20kHz range, emitted radially
+out from the source. TODO: resume
+
+Human hearing ranges from 20-20000 kHz, so
+an initial idea might be to design a 
+
+ Destructive interference occurs when
+$d\sin(\theta) = \lambda$ 
+
+Why 40kHz transmitters specifically? Why not higher? lower? is there a physics
+reason or a practicality reason (e.g. what people make?)
+
 - Human speech ranges from 50-8000Hz
-- 
+
+- Non-linear acoustics
+
+A *transducer* is simply a device that converts one type of energy into another
+(e.g. electricity to mechanical vibrations on a piezoelectric). So an ultrasonic
+transducer is a general term. What we need for this project are specifically
+ultrasonic **transmitters**. 
 
 ### Relationship to other coursework
 Optics calculations in 6.2540, a Nanofabrication class I'm taking this semester,
@@ -43,10 +100,7 @@ constructive / destructive interference, which is one of the core principles of
 this prospective project.
 
 Lab 3 in 6.2050, MIT's FPGA course, revolved around SPI, UART, and processing
-audio input from a microphone. I am planning to pair the final projects of our
-two courses, baking the audio processing circuits into FPGA for its final
-project, then having physical design, electronics, and software as part of the
-HTMAA final project. 
+audio input from a microphone. 
 
 ## Resources
 ### Inspiration
@@ -55,7 +109,6 @@ HTMAA final project.
 1. [Sound laser](https://www.youtube.com/watch?v=Z8Ur3uuD610)
 
 ### Technical
-1. (TODO: haven't watched) https://www.youtube.com/watch?v=mnOBQ0l1Awo 
 1. [Explanation of ultrasonic speaker
    arrays](https://www.youtube.com/watch?v=0NwX8F1YZIc&t=2s) (parametric
    speakers)
@@ -64,6 +117,12 @@ HTMAA final project.
 
 
 ### Materials
-1. [OAK-D Lite USB Depth Camera](https://shop.luxonis.com/products/oak-d-lite-1)
+1. Murata 40kHz Transducer
+   ([digikey](https://www.digikey.com/en/products/detail/murata-electronics/MA40S4S/4358147?gad_campaignid=20509818233&gbraid=0AAAAADrbLlhKIFV4ZGpINwhg-st1rm6Iw))
+   = $6.12/unit
+1. MANORISHI 10mm 40kHz transmitter
+   ([Alibaba](https://www.alibaba.com/product-detail/MANORSHI-10mm-40kHz-Ultrasonic-Sensor-Transmitter_60757880811.html))
+   - $0.60/unit (order min unknown)
+1. 
 
 

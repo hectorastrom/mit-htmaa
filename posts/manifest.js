@@ -8,4 +8,8 @@ export const posts = [
     slug: "week-3",
     title: "Week 3: Embedded Programming",
   },
+  {
+    slug: "week-4",
+    title: "Week 4: 3D Printing",
+  },
 ];

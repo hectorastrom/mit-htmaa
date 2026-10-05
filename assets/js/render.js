@@ -11,7 +11,7 @@ import cpp from "./vendor/hljs/languages/cpp.js";
 import python from "./vendor/hljs/languages/python.js";
 import javascript from "./vendor/hljs/languages/javascript.js";
 import bash from "./vendor/hljs/languages/bash.js";
-import katex from "./vendor/katex.mjs"; // katex v0.19.0, vendored
+import katex from "./vendor/katex.js"; // katex v0.19.0, vendored
 
 // ===== Load post + parse front matter ========================================
 

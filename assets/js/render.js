@@ -321,7 +321,7 @@ const later = {
 };
 marked.use({ extensions: [later] });
 
-// ===== ROOT/ code links ======================================================
+// ===== ROOT/ code links + .md post links ====================================
 
 // Links into this post's code folder: [main](ROOT/fluid-sim/src/main.cpp)
 // -> https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/<slug>/fluid-sim/src/main.cpp
@@ -330,6 +330,11 @@ marked.use({
   walkTokens(token) {
     if (token.type === "link" && token.href.startsWith("ROOT/"))
       token.href = codeRoot + token.href.slice(5);
+    // Links to other posts: [week 1](week-1.md#cad) -> weekly.html?post=week-1#cad
+    else if (token.type === "link") {
+      const m = token.href.match(/^(?:\.\/)?(?:posts\/)?([\w-]+)\.md(#.*)?$/);
+      if (m) token.href = `weekly.html?post=${m[1]}${m[2] ?? ""}`;
+    }
   },
 });
 

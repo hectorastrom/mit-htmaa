@@ -39,6 +39,7 @@ RAW HTML
 
 CODE LINKS
   [main](ROOT/fluid-sim/src/main.cpp) links into code/<week-N>/ on the forge repo
+  [week 1](week-1.md#cad) links to that post (weekly.html?post=week-1#cad)
 
 FUSION EMBED
   {{fusion https://mymit81.autodesk360.com/shares/public/SH...}}

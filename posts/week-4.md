@@ -202,9 +202,14 @@ final design, I want to send off a print with this to test it out! I'm going to
 scale it down by 50% so the print goes quicker. This puts the base width at
 `1.5 in`. 
 
+{{group w=1 | Baby tree sliced and printed in 12m!}}
 ![Baby tree - prints in 12m!](baby-tree)
+![Baby tree print result!](baby-tree-print "pos=90% 50%")
+{{end group}}
 
-TODO: INSERT BABY TREE RESULT
+At this scale, there was some unintended bridging that emerged between the
+separate trees. I expect this problem to vanish once I scale up the print, and
+if not it can be easily cleaned. 
 
 ### The forest
 It's time to build the complete forest. Since the process is so beautifully
@@ -212,7 +217,104 @@ stochastic, I feel safe to add additional complexity and see what sort of design
 emerges. Rather than obsess over trying to create one tree repeatably, I'll add
 a bunch of disks and see what arises!
 
-As part of this design, I brought back the log cabin we laser cut in [week 1](week-1.md)
+#### The house
+
+As part of this design, I brought back the log cabin we laser cut in [week
+1](week-1.md). To import this in Fusion I clicked "Insert into Current Design",
+unlinked it to the original model, then scaled it to `0.15` its original scale.
+We were meant to keep our prints pretty small, for fast iteration and resource
+sharing, so I'm scaling the forest to a `4 in x 2 in` oval, and arbitrarily
+scaling the house so that it fits the image I have in mind. 
+
+Once I rotated and scaled correctly, I realized that my house was still a set of
+unconnected walls. Rather than manually add joints between each wall (they're
+correctly positioned by design of how the sketches were extruded), I learned
+that I could use a `Rigid Group`, placing all 11 components (walls and chimney)
+into a single moveable object. Then I simply attached one joint between the
+bottom face of a wall and the base plate to link the two together. {{later Oct 5
+| This actually didn't work: one a single face would be moved by the joint in
+spite of the rigid group. To avoid spending more time on this non-essential
+detail, I simply dragged the house into place visually.}}
+
+![House on base plate - before the forest](house-plate.png)
+
+#### The snowman
+
+Next I wanted to add my snowman. I followed [this
+guide](https://www.youtube.com/watch?v=V6i2L1LCW7o) (love this guy) on how to
+add spheres, and built up a three-sphere snowman :) 
+
+![Snowman! It's very possible this is all too small to print... I've got some
+features on here at 0.015in, which is about the size of our 3D printer
+nozzle](snowman)
+
+![Test print of house and snowman, whose features I worry are too small, using
+some balanced settings + smaller tree supports](house-snowman-print.png)
+
+![Teeny tiny house and snowman - definitely have to make this
+bigger!](tiny-house-print)
+
+Ok: no big problems thus far. Only things remaining are to scale this up, add a
+bunch of floating disks, and play with the slicer parameters until this
+resembles a forest!
+
+#### The trees
+
+While manual disk placement worked well enough in the simple tree test, I didn't
+want to bother with hand-placing so many more disks at all different heights.
+One method [another
+treehouse](https://www.printables.com/model/1510644-treehouse-bench-organic-support#preview.file.ACApI)
+I found used was simply balls that the supports would climb to. These balls can
+be easily inserted as bodies in fusion with the `Sphere` primitive, then moved
+into place with the move tool. This is MUCH faster than the sketch + disk
+construction.
+
+But can we do even better? I know Fusion supports scripting, so one idea I had
+was to write a script that *randomly* places the spheres above the base
+platform. This takes the burden off of me, and further leans into the *organic*
+design I've been going toward. Now there are two sources of randomness: the
+target placement (spheres), and the organic support generation (not actually
+random, but unpredictable enough that it *appears* random to us). 
+
+Claude Opus 5.5 one-shot this request, creating a script that will randomly
+position `N` spheres above a selected body, in this case our base plate. We can
+customize the density of these spheres (e.g. dense at bottom, sparse near top),
+the height distribution of the spheres, their size, and the count. I have never done,
+and don't ever intend to, any fusion scripting, so I was satisfied to hand this
+to Claude. The script can be found
+[here](ROOT/RandomTreeTargets/RandomTreeTargets.py).
+
+{{group w=1 | First pass of script: placing 50 spheres 20-100mm above 6in wide
+base plate}}
+![Result of placing 50 spheres 20-100mm above the base
+plate](50-sphere-result) 
+![](sliced-50-spheres)
+{{end group}}
+
+There are at least three problems with this first attempt: 
+1. Spheres intersect with pre-existing bodies, like the house and snowman
+    1. Solution: add a rule to the script that no sphere can be placed within the
+       bounds of existing bodies
+1. Branches stem from off the base plate
+    1. Solution: determine which parameter can restrict this
+1. Trees are sparse, looking like they've been hit by lightning
+    1. Solution: increase # spheres 
+
+![Script GUI: just like a fusion tool!](script-gui)
+
+![Script v2: 100 potential spheres placed, excluding 27 that intersected with the house
+and snowman](script-v2-100-spheres)
+
+![100 spheres minus 27 intersecting with house+snowman. Better trees, but still
+too thin and tall](100-sphere-slice)
+
+Problem 1 is solved, but 2 and 3 remain. The simple solution to 2 is to simply
+break off trees that didn't originate on the base plate, which works if we have
+enough trees. My proposed solution for 3 is to increase the sphere count,
+creating more points to link trees together. In this next iteration, I increase
+the sphere count to 250, 120 of which were rejected due to intersections. 
+
+![250 spheres attempt: still too thin, and too many trees!](250-spheres-slice)
 
 ---
 

@@ -102,7 +102,7 @@ class CommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
             )
             inputs.addValueInput("diam", "Sphere diameter", "mm", vi("0.4 mm"))
 
-            _dropdown(inputs, "up", "Up axis", ["Z", "Y"], "Z")
+            _dropdown(inputs, "up", "Up axis", ["Z", "Y"], "Y")
             _dropdown(inputs, "foot", "XY region", [FOOT_BBOX, FOOT_BODY], FOOT_BODY)
             inputs.addValueInput("inset", "XY inset (neg = grow)", "mm", vi("0 mm"))
             _dropdown(
@@ -116,17 +116,17 @@ class CommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
             )
             keep.addSelectionFilter("SolidBodies")
             keep.setSelectionLimits(0, 0)  # optional, unlimited
-            inputs.addValueInput("clearance", "Keep-out clearance", "mm", vi("3 mm"))
+            inputs.addValueInput("clearance", "Keep-out clearance", "mm", vi("10 mm"))
 
             _dropdown(
                 inputs,
                 "dist",
                 "Height distribution",
                 [DIST_UNIFORM, DIST_LOW, DIST_HIGH, DIST_BANDS],
-                DIST_UNIFORM,
+                DIST_LOW,
             )
-            inputs.addValueInput("hmin", "Min height", "mm", vi("5 mm"))
-            inputs.addValueInput("hmax", "Max height", "mm", vi("30 mm"))
+            inputs.addValueInput("hmin", "Min height", "mm", vi("10 mm"))
+            inputs.addValueInput("hmax", "Max height", "mm", vi("40 mm"))
             bands = inputs.addStringValueInput(
                 "bands", "Bands lo-hi:weight (mm)", "5-10:0.5, 10-20:0.3, 20-30:0.2"
             )

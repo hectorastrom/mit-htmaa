@@ -11,7 +11,8 @@ I came in with little preference over a fairly large range of final project
 ideas that I had. 
 
 ## Result
-TODO (CAD not yet complete)
+![Sound laser sketch: hexagonal structure with 5 rings of ultrasonic
+transmitters (not all drawn)](laser-sketch)
 
 # Planning
 1. Plan 1+ final project ideas, post a description

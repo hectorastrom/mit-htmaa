@@ -96,8 +96,26 @@ and the snowman is there because the balls of the snowman take advantage of the
 
 # 3D Printing
 
+## Sketch
+Here's a sketch of what I'm imagining for this "support forest" that we'll
+generate. 
+
+![My vision for "support forest", before and after slicing](forest-sketch "fit")
+
+I expect to play around with the disk locations a lot to obtain the design I'm
+imagining. 
+
 ## CAD Design
-The first step 
+The CAD is built around a durable base, with our house, terrain, and snowman.
+Floating around these durable objects are the disks, which will be carefully
+placed so the supports grow in an aesthetically pleasing way.
+
+The procedure for placing the disks midair involves creating a YZ sketch plane
+going normal to the terrain and sketching out the general shape of the tree I
+want to produce. The trees grown as supports are generally sprawling twig trees,
+not the pine trees that might reasonably fill the snowy landscape of support
+forest. I'll see if it's possible to make a pine tree first, and then revert to
+the standard branching ones. 
 
 ---
 

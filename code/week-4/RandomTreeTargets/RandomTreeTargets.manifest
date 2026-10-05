@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": { "": "Scatter small spheres above a base body as organic-support targets" },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

@@ -31,10 +31,17 @@
   "week-3/SSD1306-block": [1526, 1632],
   "week-3/XIAO-overview": [1020, 577],
   "week-3/xiao-pinout": [1020, 524],
+  "week-4/baby-tree": [3018, 1672],
   "week-4/designrules": [1852, 2792],
   "week-4/forest-sketch": [1318, 1280],
   "week-4/minecraft-island": [1920, 1080],
+  "week-4/tree-first-slice": [3014, 1686],
+  "week-4/tree-planes": [1602, 1148],
+  "week-4/tree-skeleton": [1320, 1104],
+  "week-4/tree-tuned-slice-settings": [822, 474],
+  "week-4/tree-tuned-slice": [3010, 1676],
   "week-4/treehouse-cad": [902, 1044],
+  "week-4/treehouse-settings": [512, 707],
   "week-4/treehouse-slicer": [1174, 803],
   "week-4/treehouse": [1600, 1066]
 }

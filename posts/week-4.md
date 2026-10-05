@@ -105,17 +105,114 @@ generate.
 I expect to play around with the disk locations a lot to obtain the design I'm
 imagining. 
 
-## CAD Design
+## CAD and Slicing
 The CAD is built around a durable base, with our house, terrain, and snowman.
 Floating around these durable objects are the disks, which will be carefully
 placed so the supports grow in an aesthetically pleasing way.
 
 The procedure for placing the disks midair involves creating a YZ sketch plane
 going normal to the terrain and sketching out the general shape of the tree I
-want to produce. The trees grown as supports are generally sprawling twig trees,
-not the pine trees that might reasonably fill the snowy landscape of support
-forest. I'll see if it's possible to make a pine tree first, and then revert to
-the standard branching ones. 
+want to produce. The trees grown as supports are generally sprawling twig trees.
+
+### A single tree
+As has been a lesson from prior weeks, it's better to de-risk the novel parts of
+a project and to "spiral develop", with usable products at each stage. Thus, the
+first step is to design and slice a single tree, play with the slicing
+parameters, and see how it looks!
+
+To CAD the tree, I made a base, built a skeleton sketch of the general
+vertical structure, then placed planes with disk extrusions at the vertical
+points I designated in my skeleton.
+
+{{group w=1 | Tree skeleton frame, then with the planes and extrusions}}
+![](tree-skeleton)
+![](tree-planes)
+{{end group}}
+
+I brought that CAD over to the slicer to see what sort of structures would
+generate. We need to configure the "Print Settings" of the PrusaSlicer so that
+trees are grown. This design will be printed on a stock Prusa CORE One+ with an
+HF0.4 Nozzle, using PLA. PLA is a plant-derived material so it's safe, cheap and
+easy to print. 
+
+As a starting point for the settings, I looked to the
+[treehouse](https://www.printables.com/model/485734-organic-support-treehouse)
+design above, which had attached an image with the following recommended settings. 
+
+![Settings from the
+treehouse print](treehouse-settings "fit")
+
+If you're interested, here's a Claude explanation of what each setting does.
+Reading their function should motivate the parameter selection.
+
+{{dropdown Additional support settings information}}
+- **Style:** The support geometry algorithm. Organic means tree-like branches; the alternatives are Grid and Snug.
+- **Top contact Z distance:** The vertical gap between the top of the support and the bottom of your part. **0 (soluble)** means no gap, so non-soluble supports will fuse to the part. Unless you're printing soluble support material, set this to 0.2 mm.
+- **Bottom contact Z distance:** The same gap, but where the support rests on top of the model.
+- **Pattern:** The infill pattern inside the support body (Honeycomb, Rectilinear, etc.).
+- **With sheath around the support:** Adds an outer perimeter wall around the support, making it sturdier but harder to remove.
+- **Pattern spacing:** The distance between lines of the support pattern; larger means less material and weaker support.
+- **Pattern angle:** Rotates the support pattern in the XY plane.
+- **Closing radius:** Merges support islands closer than this distance into one region (greyed out because it only applies to Snug style).
+- **Top interface layers:** The number of dense layers at the top of the support, forming a smooth surface for your part to sit on.
+- **Bottom interface layers:** The number of dense layers at the bottom of the support, where it touches the plate or the model.
+- **Interface pattern:** The fill pattern used for those dense interface layers.
+- **Interface pattern spacing:** The distance between interface lines; smaller gives a smoother underside but harder removal, and 0 is solid.
+- **Interface loops:** Adds a perimeter loop around the top interface layer.
+- **Support on build plate only:** Supports can start only on the plate, never on the model itself.
+- **XY separation between an object and its support:** The horizontal gap between the support and the part's side walls, as mm or as a percentage of extrusion width.
+- **Don't support bridges:** Skips supports under spans the printer can bridge in midair.
+- **Synchronize with object layers:** Forces support layers to match object layer heights. This is needed for soluble supports with multi-material, and you can otherwise leave it off.
+{{end dropdown}}
+
+Copying those settings and slicing, we obtain the following tree:
+
+![First tree slice, using the recommended settings above](tree-first-slice)
+
+Yikes... not exactly what I was expecting. The largest issue is that the trees
+are rooted *off* of the base plate I added. Thankfully, there was a whole other
+section to the Support Print Settings that let me control parameters of the
+organic supports. 
+
+![We can control the organic supports with these
+settings](tree-tuned-slice-settings "fit")
+
+{{dropdown Additional information on organic settings}}
+- **Maximum Branch Angle:** The steepest a branch may lean from vertical; lower means more vertical trunks.
+- **Preferred Branch Angle:** The lean branches use when they don't need the maximum to avoid the model; lower means straighter, more upright growth.
+- **Branch Diameter:** The thickness of the thinnest branch sections.
+- **Branch Diameter Angle:** How fast branches thicken going down; higher gives a more tapered, trunk-like flare toward the base.
+- **Branch Diameter with double walls:** Branches thicker than this get two perimeter walls instead of one, for strength.
+- **Tip Diameter:** The diameter where a branch touches the model, i.e., the size of each contact point.
+- **Branch Distance:** A spacing factor for how far apart branch tips sit where they contact the model; higher means fewer, more spread-out tips.
+- **Branch Density:** How densely the top of each branch is filled where it meets the model; higher gives better overhang support and a stronger bond.
+{{end dropdown}}
+
+The most important setting to get the branches back onto our base plate was the
+`Maximum Branch Angle`. This lets us design trees with less *"reach"*, so they
+originate from a central point. We lowered this maximum angle from 40 to around
+15. Let's slice again!
+
+![](tree-tuned-slice)
+
+With these new settings the tree***s*** finally grow from the base plate. Still,
+this is formating *many* trees when I had originally intended for there to be
+just one. I don't *hate* it, it just wasn't my intention. Before building my
+final design, I want to send off a print with this to test it out! I'm going to
+scale it down by 50% so the print goes quicker. This puts the base width at
+`1.5 in`. 
+
+![Baby tree - prints in 12m!](baby-tree)
+
+TODO: INSERT BABY TREE RESULT
+
+### The forest
+It's time to build the complete forest. Since the process is so beautifully
+stochastic, I feel safe to add additional complexity and see what sort of design
+emerges. Rather than obsess over trying to create one tree repeatably, I'll add
+a bunch of disks and see what arises!
+
+As part of this design, I brought back the log cabin we laser cut in [week 1](week-1.md)
 
 ---
 

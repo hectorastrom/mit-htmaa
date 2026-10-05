@@ -266,6 +266,34 @@ const group = {
 };
 marked.use({ extensions: [group] });
 
+// ===== Dropdowns: {{dropdown}} ==============================================
+
+// Collapsible section, closed by default; body is regular markdown.
+//   {{dropdown Summary text}}
+//   - anything
+//   {{end dropdown}}
+const dropdown = {
+  name: "dropdown",
+  level: "block",
+  start: (src) => src.match(/\{\{\s*dropdown/i)?.index,
+  tokenizer(src) {
+    const m = src.match(
+      /^\{\{\s*dropdown\s*([^}]*?)\s*\}\}\n([\s\S]*?)\{\{\s*end dropdown\s*\}\}\n?/i,
+    );
+    if (!m) return;
+    return {
+      type: "dropdown",
+      raw: m[0],
+      summary: m[1] || "Details",
+      tokens: this.lexer.blockTokens(m[2]),
+    };
+  },
+  renderer({ summary, tokens }) {
+    return `<details class="dropdown"><summary>${marked.parseInline(summary)}</summary>${this.parser.parse(tokens)}</details>`;
+  },
+};
+marked.use({ extensions: [dropdown] });
+
 // ===== Hindsight notes: {{later}} ============================================
 
 // Hindsight note, written inline where the old claim is:

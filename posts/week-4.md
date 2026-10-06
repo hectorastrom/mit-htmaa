@@ -300,13 +300,15 @@ There are at least three problems with this first attempt:
 1. Trees are sparse, looking like they've been hit by lightning
     1. Solution: increase # spheres 
 
-![Script GUI: just like a fusion tool!](script-gui)
+![Script GUI: just like a fusion tool!](script-gui "fit")
 
+{{group w=1 | Script v2: 100 candidate spheres generated, with 27 excluded due
+to intersections with house}}
 ![Script v2: 100 potential spheres placed, excluding 27 that intersected with the house
 and snowman](script-v2-100-spheres)
-
 ![100 spheres minus 27 intersecting with house+snowman. Better trees, but still
 too thin and tall](100-sphere-slice)
+{{end group}}
 
 Problem 1 is solved, but 2 and 3 remain. The simple solution to 2 is to simply
 break off trees that didn't originate on the base plate, which works if we have
@@ -316,6 +318,79 @@ the sphere count to 250, 120 of which were rejected due to intersections.
 
 ![250 spheres attempt: still too thin, and too many trees!](250-spheres-slice)
 
+The problem was not just sphere count: now we simply have *too many* small
+trees. One thing I want to try is to shift the vertical
+[pdf](https://en.wikipedia.org/wiki/Probability_distribution) to increase the
+likelihood of sphere placement higher up, creating thick
+[canopies](https://en.wikipedia.org/wiki/Canopy_(botany)). 
+
+![100 spheres placed with a higher density toward the top range of 40mm from
+base plate](canopy.png)
+
+The most important difference between previous result and this one was **not**
+the greater sphere density toward the top, but rather modifying the `Maximum
+Branch Angle` organic support parameter from `10->40`, allowing the supports to
+*reach* rather than grow from directly under the spheres. Problem
+
+{{group w=1 | Effect of script parameters: 200 spheres, canopy distribution, with 15mm inset from base}}
+![Parameters: ](parameters-200-spheres.png)
+![](200-spheres-inset-15)
+{{end group}}
+
+The breakthrough was a third revision for the script, calculating inset (minimal
+space from sphere XZ to base edge XZ) under the assumption that the sphere is an
+oval, defined by its width and height. That fixed the inset calculation, and
+ensured that spheres were placed at a sufficient offset from the edge so that
+branches wouldn't grow.
+
+![First big print! A decent result](first-big-print)
+
+I'm pretty happy with the first print, but there are not enough trees behind the house, and I decapitated the
+snowman ☃️💀. To fix this, we need to expand the oval base so there is a wider
+space for trees to emerge without connecting to the base plate, and to weaken
+the support attachment at the snowman and house. In the process of breaking off
+the support around the house, I also lost a few trees, so we need a wider margin
+around the house and snowman to stop trees from growing there.
+
+#### Bigger print
+
+I scaled everything up and modified my Fusion and Slicer parameters until I got
+a tree generation I was happy with. Some aesthetic upgrades were higher circles,
+thicker bases, and more cushion around the house and snowman to stop branching. 
+
+![Best print so far - scaled up with tweaked parameters. Pictured in pleasant morning sunlight.](great-print-morning)
+
+Two problems I had with this print were fragility and needless supports on the
+house and snowman.
+
+![The hollow trees broke off within 20mins of moving this
+around](broken-morning-print)
+
+![Supports start as low-contact rings, which makes them very
+fragile](first-layer-rings)
+
+#### The final print
+
+The fragility was mainly a consequence of me raising the `Top Contact Z
+Distance` from `0.0` to `0.2`, a change I made so that house supports would be
+more convenient to break off. The minimum `Bottom Contact Z Distance` (the more
+relevant parameter for tree rooting to base) is forced to `0.1` with this
+change, too.
+
+![Support parameters: best to keep these at 0.0 for rigid trees](contact-params
+"w=1/2 fit")
+
+For my final print, I lowered both of these back to `0.0`. I also used a Slicer tool
+Anthony pointed out to me called `Paint-on-Supports` which allowed me to disable
+needless support generation on my permanent structures.
+
+{{group w=1 | Using paint-on-supports; Final slice; Final parameters. Note that bottom contact Z distance is 0 and
+bottom interface layers are at 3 for rigidity}}
+![Using paint-on-supports](paint-on-supports)
+![Final slice](final-slice)
+![Final parameters. Note that bottom contact Z distance is 0 and
+bottom interface layers are at 3 for rigidity](final-slice-params)
+{{end group}}
 ---
 
 # 3D Scanning

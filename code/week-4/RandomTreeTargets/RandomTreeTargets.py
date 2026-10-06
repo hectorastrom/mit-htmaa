@@ -7,6 +7,12 @@ are drawn from a chosen probability distribution, so the spheres can act as
 the base to each sphere. Optional keep-out bodies reject any sphere that is
 inside them or closer than a clearance distance.
 
+Horizontal region modes:
+  - Bounding box:      rectangle, inset shrinks the rectangle
+  - Over the body:     inset follows the body's real outline (probe rays)
+  - Ellipse:           center + two radii + rotation, auto-filled from the
+                       base body when it is selected; inset shrinks the radii
+
 All internal Fusion lengths are in cm; the dialog takes mm.
 """
 
@@ -26,17 +32,29 @@ DIST_LOW = "Denser near bottom (linear)"
 DIST_HIGH = "Denser near top (linear)"
 DIST_BANDS = "Weighted bands"
 
-FOOT_BBOX = "Anywhere in bounding box"
-FOOT_BODY = "Only over the body"
+FOOT_BBOX = "Bounding box (rectangular inset)"
+FOOT_BODY = "Over the body (inset follows outline)"
+FOOT_ELLIPSE = "Ellipse (center + radii)"
 
 REF_TOP = "Above body top (flat)"
 REF_SURF = "Above surface directly below"
 
+PROBE_RAYS = 12  # rays around each candidate for the outline-following inset
+
 _BAND_RE = re.compile(r"^\s*([\d.]+)\s*-\s*([\d.]+)\s*:\s*([\d.]+)\s*$")
+_ELLIPSE_IDS = ("ecx", "ecz", "erx", "erz", "erot")
 
 
 def _app():
     return adsk.core.Application.get()
+
+
+def _up_index(name):
+    return 2 if name == "Z" else 1
+
+
+def _horiz(u):
+    return [i for i in range(3) if i != u]
 
 
 # --------------------------------------------------------------------------
@@ -103,8 +121,27 @@ class CommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
             inputs.addValueInput("diam", "Sphere diameter", "mm", vi("0.4 mm"))
 
             _dropdown(inputs, "up", "Up axis", ["Z", "Y"], "Y")
-            _dropdown(inputs, "foot", "XY region", [FOOT_BBOX, FOOT_BODY], FOOT_BODY)
-            inputs.addValueInput("inset", "XY inset (neg = grow)", "mm", vi("0 mm"))
+            _dropdown(
+                inputs,
+                "foot",
+                "Horizontal region",
+                [FOOT_BBOX, FOOT_BODY, FOOT_ELLIPSE],
+                FOOT_ELLIPSE,
+            )
+            inputs.addValueInput("inset", "Edge inset (neg = grow)", "mm", vi("0 mm"))
+
+            # Ellipse fields: auto-filled from the base body's bounding box when
+            # the base (or up axis) changes; edit freely afterwards.
+            inputs.addValueInput("ecx", "Ellipse center X", "mm", vi("0 mm"))
+            inputs.addValueInput(
+                "ecz", "Ellipse center Z (Y if Z-up)", "mm", vi("0 mm")
+            )
+            inputs.addValueInput("erx", "Ellipse radius X", "mm", vi("50 mm"))
+            inputs.addValueInput(
+                "erz", "Ellipse radius Z (Y if Z-up)", "mm", vi("25 mm")
+            )
+            inputs.addValueInput("erot", "Ellipse rotation", "deg", vi("0 deg"))
+
             _dropdown(
                 inputs, "ref", "Height measured from", [REF_TOP, REF_SURF], REF_TOP
             )
@@ -138,6 +175,8 @@ class CommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
             )
             inputs.addBoolValueInput("merge", "Merge into one body", True, "", True)
 
+            _update_region_visibility(inputs)
+
             for evt, h in (
                 (cmd.execute, ExecuteHandler()),
                 (cmd.inputChanged, InputChangedHandler()),
@@ -149,15 +188,42 @@ class CommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
             _app().userInterface.messageBox(traceback.format_exc())
 
 
+def _update_region_visibility(inputs):
+    is_ellipse = inputs.itemById("foot").selectedItem.name == FOOT_ELLIPSE
+    for id_ in _ELLIPSE_IDS:
+        inputs.itemById(id_).isVisible = is_ellipse
+
+
+def _fill_ellipse_from_base(inputs):
+    sel = inputs.itemById("base")
+    if sel.selectionCount != 1:
+        return
+    body = adsk.fusion.BRepBody.cast(sel.selection(0).entity)
+    lo, hi = _bbox(body)
+    h = _horiz(_up_index(inputs.itemById("up").selectedItem.name))
+    inputs.itemById("ecx").value = (lo[h[0]] + hi[h[0]]) / 2.0
+    inputs.itemById("ecz").value = (lo[h[1]] + hi[h[1]]) / 2.0
+    inputs.itemById("erx").value = (hi[h[0]] - lo[h[0]]) / 2.0
+    inputs.itemById("erz").value = (hi[h[1]] - lo[h[1]]) / 2.0
+    inputs.itemById("erot").value = 0.0
+
+
 class InputChangedHandler(adsk.core.InputChangedEventHandler):
     def notify(self, args):
-        if args.input.id != "dist":
-            return
-        inputs = args.inputs
-        bands_mode = args.input.selectedItem.name == DIST_BANDS
-        inputs.itemById("bands").isVisible = bands_mode
-        inputs.itemById("hmin").isVisible = not bands_mode
-        inputs.itemById("hmax").isVisible = not bands_mode
+        try:
+            inputs = args.inputs
+            changed = args.input.id
+            if changed == "dist":
+                bands_mode = args.input.selectedItem.name == DIST_BANDS
+                inputs.itemById("bands").isVisible = bands_mode
+                inputs.itemById("hmin").isVisible = not bands_mode
+                inputs.itemById("hmax").isVisible = not bands_mode
+            elif changed == "foot":
+                _update_region_visibility(inputs)
+            elif changed in ("base", "up"):
+                _fill_ellipse_from_base(inputs)
+        except Exception:
+            _app().userInterface.messageBox(traceback.format_exc())
 
 
 class DestroyHandler(adsk.core.CommandEventHandler):
@@ -185,7 +251,7 @@ def _read_inputs(inputs):
     if sel.selectionCount != 1:
         raise ValueError("Select one base body.")
     dd = lambda i: inputs.itemById(i).selectedItem.name
-    val = lambda i: inputs.itemById(i).value  # cm
+    val = lambda i: inputs.itemById(i).value  # cm (or rad for angles)
     return {
         "base": adsk.fusion.BRepBody.cast(sel.selection(0).entity),
         "count": inputs.itemById("count").value,
@@ -193,6 +259,11 @@ def _read_inputs(inputs):
         "up": dd("up"),
         "foot": dd("foot"),
         "inset": val("inset"),
+        "ecx": val("ecx"),
+        "ecz": val("ecz"),
+        "erx": val("erx"),
+        "erz": val("erz"),
+        "erot": val("erot"),
         "ref": dd("ref"),
         "dist": dd("dist"),
         "hmin": val("hmin"),
@@ -246,6 +317,36 @@ def sample_height(rng, p, bands):
     else:
         t = r
     return p["hmin"] + t * (p["hmax"] - p["hmin"])
+
+
+def make_xy_sampler(p, horiz, lo_xyz, hi_xyz):
+    """Returns rng -> (h0, h1), a uniformly random horizontal position."""
+    inset = p["inset"]
+
+    if p["foot"] == FOOT_ELLIPSE:
+        a, b = p["erx"] - inset, p["erz"] - inset
+        if a <= 0 or b <= 0:
+            raise ValueError("Edge inset is larger than an ellipse radius.")
+        cx, cz = p["ecx"], p["ecz"]
+        cos_r, sin_r = math.cos(p["erot"]), math.sin(p["erot"])
+
+        def sample(rng):
+            # uniform in a unit disk, stretched to the ellipse, then rotated
+            r = math.sqrt(rng.random())
+            th = 2.0 * math.pi * rng.random()
+            dx, dz = a * r * math.cos(th), b * r * math.sin(th)
+            return (cx + dx * cos_r - dz * sin_r, cz + dx * sin_r + dz * cos_r)
+
+        return sample
+
+    # rectangle: inset only applies here in bounding-box mode; in body mode
+    # the inset is enforced by probe rays instead
+    rect_inset = inset if p["foot"] == FOOT_BBOX else 0.0
+    h_lo = [lo_xyz[i] + rect_inset for i in horiz]
+    h_hi = [hi_xyz[i] - rect_inset for i in horiz]
+    if any(lo >= hi for lo, hi in zip(h_lo, h_hi)):
+        raise ValueError("Edge inset is larger than the body footprint.")
+    return lambda rng: (rng.uniform(h_lo[0], h_hi[0]), rng.uniform(h_lo[1], h_hi[1]))
 
 
 def _cell(xyz, s):
@@ -302,6 +403,18 @@ def surface_level(root, base, xyz, u, top):
     return best
 
 
+def _ring_over_body(root, base, xyz, u, top, horiz, radius):
+    """True if every probe point on a ring of `radius` around xyz is over the base."""
+    for k in range(PROBE_RAYS):
+        th = 2.0 * math.pi * k / PROBE_RAYS
+        q = list(xyz)
+        q[horiz[0]] += radius * math.cos(th)
+        q[horiz[1]] += radius * math.sin(th)
+        if surface_level(root, base, q, u, top) is None:
+            return False
+    return True
+
+
 def _bbox(body):
     bb = body.boundingBox
     return (
@@ -341,17 +454,11 @@ def scatter(p):
     root = design.rootComponent
     base = p["base"]
 
-    u = 2 if p["up"] == "Z" else 1
-    horiz = [i for i in range(3) if i != u]
-
-    bb = base.boundingBox
-    lo_xyz = (bb.minPoint.x, bb.minPoint.y, bb.minPoint.z)
-    hi_xyz = (bb.maxPoint.x, bb.maxPoint.y, bb.maxPoint.z)
-    h_lo = [lo_xyz[i] + p["inset"] for i in horiz]
-    h_hi = [hi_xyz[i] - p["inset"] for i in horiz]
-    if any(a >= b for a, b in zip(h_lo, h_hi)):
-        raise ValueError("XY inset is larger than the body footprint.")
+    u = _up_index(p["up"])
+    horiz = _horiz(u)
+    lo_xyz, hi_xyz = _bbox(base)
     top = hi_xyz[u]
+    sample_xy = make_xy_sampler(p, horiz, lo_xyz, hi_xyz)
 
     bands = parse_bands(p["bands"]) if p["dist"] == DIST_BANDS else None
     if not bands and p["hmax"] <= p["hmin"]:
@@ -361,12 +468,15 @@ def scatter(p):
     if radius <= 0:
         raise ValueError("Sphere diameter must be positive.")
     spacing = max(p["spacing"], 0.0)
-    need_ray = p["foot"] == FOOT_BODY or p["ref"] == REF_SURF
+
+    # body and ellipse modes both require the base directly underneath
+    need_ray = p["foot"] != FOOT_BBOX or p["ref"] == REF_SURF
+    use_ring = p["foot"] == FOOT_BODY and p["inset"] > 0
 
     keepouts = [(b,) + _bbox(b) for b in p["keepout"]]
     keep_need = radius + max(p["clearance"], 0.0)  # center-to-surface distance
     measure = _app().measureManager
-    rejected_keepout = 0
+    rejected_region = rejected_keepout = 0
 
     seed = p["seed"] or random.SystemRandom().randint(1, 2**31 - 1)
     rng = random.Random(seed)
@@ -376,13 +486,13 @@ def scatter(p):
     while len(centers) < p["count"] and attempts < max_attempts:
         attempts += 1
         xyz = [0.0, 0.0, 0.0]
-        for k, i in enumerate(horiz):
-            xyz[i] = rng.uniform(h_lo[k], h_hi[k])
+        xyz[horiz[0]], xyz[horiz[1]] = sample_xy(rng)
 
         level = top
         if need_ray:
             surf = surface_level(root, base, xyz, u, top)
             if surf is None:
+                rejected_region += 1
                 continue  # not over the body
             if p["ref"] == REF_SURF:
                 level = surf
@@ -395,7 +505,10 @@ def scatter(p):
             continue
         if spacing > 0 and _too_close(grid, xyz, spacing):
             continue
-        # most expensive check last
+        # expensive checks last
+        if use_ring and not _ring_over_body(root, base, xyz, u, top, horiz, p["inset"]):
+            rejected_region += 1
+            continue
         if keepouts and _violates_keepout(keepouts, xyz, keep_need, measure):
             rejected_keepout += 1
             continue
@@ -405,7 +518,7 @@ def scatter(p):
         centers.append(xyz)
 
     if not centers:
-        raise ValueError("No spheres could be placed. Check the XY region and heights.")
+        raise ValueError("No spheres could be placed. Check the region and heights.")
 
     # build spheres as temporary B-Rep (fast), optionally unioned into one body
     tmp = adsk.fusion.TemporaryBRepManager.get()
@@ -433,11 +546,12 @@ def scatter(p):
             comp.bRepBodies.add(b)
 
     msg = "Placed {} / {} spheres (seed {}).".format(len(centers), p["count"], seed)
+    msg += "\n{} candidates rejected by the region.".format(rejected_region)
     if keepouts:
         msg += "\n{} candidates rejected by keep-out bodies.".format(rejected_keepout)
     if len(centers) < p["count"]:
         msg += (
             "\n\nCould not fit the rest. Lower the min spacing, widen the "
-            "height range, or enlarge the XY region."
+            "height range, or enlarge the region."
         )
     return msg

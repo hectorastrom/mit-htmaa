@@ -97,12 +97,12 @@ and the snowman is there because the balls of the snowman take advantage of the
 Here's a sketch of what I'm imagining for this "support forest" that we'll
 generate. 
 
-![My vision for "support forest", before and after slicing](forest-sketch "fit")
+![My vision for "support forest", before and after slicing](forest-sketch "fit w=1/2")
 
 I expect to play around with the disk locations a lot to obtain the design I'm
 imagining. 
 
-## CAD and Slicing
+### CAD and Slicing
 The CAD is built around a durable base, with our house, terrain, and snowman.
 Floating around these durable objects are the disks, which will be carefully
 placed so the supports grow in an aesthetically pleasing way.
@@ -111,7 +111,7 @@ The procedure for placing the disks midair involves creating a YZ sketch plane
 going normal to the terrain and sketching out the general shape of the tree I
 want to produce. The trees grown as supports are generally sprawling twig trees.
 
-### A single tree
+## A Single Tree
 As has been a lesson from prior weeks, it's better to de-risk the novel parts of
 a project and to "spiral develop", with usable products at each stage. Thus, the
 first step is to design and slice a single tree, play with the slicing
@@ -121,8 +121,8 @@ To CAD the tree, I made a base, built a skeleton sketch of the general
 vertical structure, then placed planes with disk extrusions at the vertical
 points I designated in my skeleton.
 
-{{group w=1 | Tree skeleton frame, then with the planes and extrusions}}
-![](tree-skeleton)
+{{group w=1/2 | Tree skeleton frame, then with the planes and extrusions}}
+![](tree-skeleton "fit")
 ![](tree-planes)
 {{end group}}
 
@@ -172,7 +172,7 @@ section to the Support Print Settings that let me control parameters of the
 organic supports. 
 
 ![We can control the organic supports with these
-settings](tree-tuned-slice-settings "fit")
+settings](tree-tuned-slice-settings "fit w=1/2")
 
 {{dropdown Additional information on organic settings}}
 - **Maximum Branch Angle:** The steepest a branch may lean from vertical; lower means more vertical trunks.
@@ -208,13 +208,15 @@ At this scale, there was some unintended bridging that emerged between the
 separate trees. I expect this problem to vanish once I scale up the print, and
 if not it can be easily cleaned. 
 
-### The forest
-It's time to build the complete forest. Since the process is so beautifully
-stochastic, I feel safe to add additional complexity and see what sort of design
-emerges. Rather than obsess over trying to create one tree repeatably, I'll add
-a bunch of disks and see what arises!
+## The Structures
+It's time to scale up with more trees. But first, we have to build the
+permanent structures in our scenes, namely a house and a snowman.
 
-#### The house
+As for the trees: the process is so beautifully stochastic, I feel safe to add additional complexity and see what sort of design
+emerges. Rather than obsess over trying to create one tree repeatably, I'll add
+a bunch of random disks and see what arises!
+
+### The House
 
 As part of this design, I brought back the log cabin we laser cut in [week
 1](week-1.md). To import this in Fusion I clicked "Insert into Current Design",
@@ -233,29 +235,29 @@ bottom face of a wall and the base plate to link the two together. {{later Oct 5
 spite of the rigid group. To avoid spending more time on this non-essential
 detail, I simply dragged the house into place visually.}}
 
-![House on base plate - before the forest](house-plate.png)
+![House on base plate - before the forest](house-plate.png "w=1/2")
 
-#### The snowman
+### The Snowman
 
 Next I wanted to add my snowman. I followed [this
 guide](https://www.youtube.com/watch?v=V6i2L1LCW7o) (love this guy) on how to
 add spheres, and built up a three-sphere snowman :) 
 
-![Snowman! It's very possible this is all too small to print... I've got some
+{{group w=1 | Snowman! It's very possible this is all too small to print... I've got some
 features on here at 0.015in, which is about the size of our 3D printer
-nozzle](snowman)
-
-![Test print of house and snowman, whose features I worry are too small, using
-some balanced settings + smaller tree supports](house-snowman-print.png)
-
-![Teeny tiny house and snowman - definitely have to make this
-bigger!](tiny-house-print)
+nozzle; Test slice of house and snowman, whose features I worry are too small,
+using some balanced settings + smaller tree supports; Teeny tiny house and
+snowman - definitely have to make this bigger!}}
+![](snowman)
+![](house-snowman-print)
+![](tiny-house-print)
+{{end group}}
 
 Ok: no big problems thus far. Only things remaining are to scale this up, add a
 bunch of floating disks, and play with the slicer parameters until this
 resembles a forest!
 
-#### The trees
+## The Forest
 
 While manual disk placement worked well enough in the simple tree test, I didn't
 want to bother with hand-placing so many more disks at all different heights.
@@ -272,6 +274,8 @@ platform. This takes the burden off of me, and further leans into the *organic*
 design I've been going toward. Now there are two sources of randomness: the
 target placement (spheres), and the organic support generation (not actually
 random, but unpredictable enough that it *appears* random to us). 
+
+### The Sphere Script
 
 Claude Opus 5.5 one-shot this request, creating a script that will randomly
 position `N` spheres above a selected body, in this case our base plate. We can
@@ -340,6 +344,8 @@ oval, defined by its width and height. That fixed the inset calculation, and
 ensured that spheres were placed at a sufficient offset from the edge so that
 branches wouldn't grow.
 
+### First Print
+
 ![First big print! A decent result](first-big-print)
 
 I'm pretty happy with the first print, but there are not enough trees behind the house, and I decapitated the
@@ -349,7 +355,7 @@ the support attachment at the snowman and house. In the process of breaking off
 the support around the house, I also lost a few trees, so we need a wider margin
 around the house and snowman to stop trees from growing there.
 
-#### Bigger print
+### Bigger Print
 
 I scaled everything up and modified my Fusion and Slicer parameters until I got
 a tree generation I was happy with. Some aesthetic upgrades were higher circles,
@@ -360,13 +366,13 @@ thicker bases, and more cushion around the house and snowman to stop branching.
 Two problems I had with this print were fragility and needless supports on the
 house and snowman.
 
-![The hollow trees broke off within 20mins of moving this
-around](broken-morning-print)
+{{group w=1 | The hollow trees broke off within 20mins of moving this
+around; Supports start as low-contact rings, which makes them very fragile}}
+![](broken-morning-print)
+![](first-layer-rings)
+{{end group}}
 
-![Supports start as low-contact rings, which makes them very
-fragile](first-layer-rings)
-
-#### The final print
+### The Final Print
 
 The fragility was mainly a consequence of me raising the `Top Contact Z
 Distance` from `0.0` to `0.2`, a change I made so that house supports would be
@@ -407,6 +413,7 @@ scanner, reflects, absorbs, transmits, refracts, scatters, diffracts and
 re-emits off of an object. It can then use that information to reconstruct the
 3D structure that would lead to the light observes by the camera or sensor.
 
+## Scanning Process
 The EDS lab has access to a simple [Creality Ferret
 Pro](https://www.creality.com/products/cr-scan-ferret-pro) scanner. This
 handheld scanner is an active stereo depth camera. It has four lens holes on the
@@ -422,15 +429,18 @@ Their software lets us turn this point cloud into a mesh (made of triangles),
 fill holes that the scanner missed, and export it as an `.stl` to throw into
 CAD.
 
+## Designing a Mouse Case
+
 I chose to scan my computer mouse, which I've been bringing around a lot lately
 to CAD while I'm outside of my room. I hate carrying around the original box it
 came in, (which I do for protection) so I figured I'd design my own case for it to be lower profile (it only
 needs to be about as tall and wide as the mouse!). 
 
-![The original bulky box and mouse, which I intend to
-streamline!](bulky-mouse-box)
-
-![Mouse mesh in Fusion](mouse-mesh)
+{{group w=1 | The original bulky box and mouse, which I intend to
+streamline!; Mouse mesh in Fusion}}
+![](bulky-mouse-box)
+![](mouse-mesh)
+{{end group}}
 
 The mouse arrived as a mesh when I imported the `.stl` into fusion. It was
 positioned in some random coordinate space, so I moved it back to the origin.
@@ -439,6 +449,18 @@ Then I used the `Convert Mesh` tool to turn it into a faceted object.
 To build a case, we just need to build **a negative**. Once we had an object, I
 built the general shape of the box to transport the mouse in around the mouse
 object. 
+
+I didn't get a chance to finish this job or print it. Right now the mouse is
+frozen in a box like so:
+![Mouse inside the box it'll cut out as a negative](mouse-in-box.png)
+
+The plan moving forward is to `Combine -> Cut` the mouse from the box, selecting
+the edges and using `Offset Faces` to increase tolerance on my negative. I will
+then make a shell out of the top faces of my box, which will serve as the part
+to slide on top. Then I will make another shell with a cutout for the mouse
+base, which will serve as the base of the box. It's pretty much the same design
+as the box my mouse came in, except that it's streamlined and more precisely fit
+to the mouse. 
 
 --- 
 

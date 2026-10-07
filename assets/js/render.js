@@ -476,15 +476,19 @@ document.querySelectorAll(".polaroid img:not(.tape)").forEach((img) =>
 
 // Sticky right table of contents built from the post's h1/h2 headings.
 // Highlights the section currently being read.
-const headings = [...document.querySelectorAll("#post-body h1, #post-body h2")];
-if (headings.length) {
+// h3s get ids too (for site search), but stay out of the TOC
+const allHeadings = [...document.querySelectorAll("#post-body h1, #post-body h2, #post-body h3")];
+const headings = allHeadings.filter((h) => h.tagName !== "H3");
+{
   const seen = {};
-  headings.forEach((h) => {
+  allHeadings.forEach((h) => {
     let id = h.textContent.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     seen[id] = (seen[id] ?? 0) + 1;
     if (seen[id] > 1) id += `-${seen[id]}`;
     h.id ||= id;
   });
+}
+if (headings.length) {
   const toc = document.createElement("nav");
   toc.id = "toc";
   toc.innerHTML =
@@ -574,3 +578,10 @@ addEventListener("scroll", placeSidebars, { passive: true });
 addEventListener("resize", placeSidebars);
 addEventListener("load", placeSidebars); // fonts can shift the header
 placeSidebars();
+
+// Land on a heading linked from another page (content renders after load, so the browser can't)
+if (location.hash) {
+  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const offset = document.querySelector(".breadcrumbs")?.offsetHeight ?? 0;
+  if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - offset - 16);
+}

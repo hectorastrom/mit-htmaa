@@ -321,6 +321,55 @@ const later = {
 };
 marked.use({ extensions: [later] });
 
+// ===== Downloads: {{downloads}} =============================================
+
+// Row of rounded download buttons, one per markdown link:
+//   {{downloads}}
+//   [RandomTreeTargets.py](ROOT/RandomTreeTargets/RandomTreeTargets.py)
+//   [Support forest](https://a360.co/476DJss)
+//   {{end downloads}}
+// Repo paths (ROOT/ = code/<slug>/) are served by the published site itself,
+// so they download straight away; external links open in a new tab.
+// Icon picked from the extension / host.
+const pythonIcon =
+  `<svg viewBox="0 0 24 24"><path id="py-snake" fill="#3776ab" d="M11.9 1C6.4 1 6.7 3.4 6.7 3.4v2.5H12v.8H4.5S1 6.3 1 11.9s3.1 5.4 3.1 5.4h1.8v-2.6s-.1-3.1 3-3.1h5.2s2.9 0 2.9-2.8V4.1S17.4 1 11.9 1z"/>` +
+  `<use href="#py-snake" fill="#ffd43b" transform="rotate(180 12 12)"/>` +
+  `<circle cx="8.9" cy="3.6" r=".9" fill="#fff"/><circle cx="15.1" cy="20.4" r=".9" fill="#fff"/></svg>`;
+const fileIcon = (ext) =>
+  `<svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="#fff" stroke="#888" stroke-width="1.2"/>` +
+  `<path d="M14 2v5h5" fill="none" stroke="#888" stroke-width="1.2"/>` +
+  `<text x="12" y="17" text-anchor="middle" font-size="5" font-family="sans-serif" font-weight="bold" fill="#ff746c">${ext.slice(0, 4).toUpperCase()}</text></svg>`;
+const downloadIcon = (href) => {
+  const ext = href.split(/[?#]/)[0].match(/\.(\w+)$/)?.[1]?.toLowerCase() ?? "";
+  if (ext === "py") return pythonIcon;
+  if (/a360\.co|autodesk360\.com/.test(href) || ["f3d", "f3z"].includes(ext))
+    return `<img src="assets/img/fusion-logo.svg" alt="">`;
+  return fileIcon(ext || "link");
+};
+const downloads = {
+  name: "downloads",
+  level: "block",
+  start: (src) => src.match(/\{\{\s*downloads/i)?.index,
+  tokenizer(src) {
+    const m = src.match(/^\{\{\s*downloads\s*\}\}\n([\s\S]*?)\{\{\s*end downloads\s*\}\}\n?/i);
+    if (!m) return;
+    const items = [...m[1].matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)].map(([, label, href]) => ({
+      label,
+      href: href.startsWith("ROOT/") ? `code/${slug}/${href.slice(5)}` : href,
+    }));
+    return { type: "downloads", raw: m[0], items };
+  },
+  renderer({ items }) {
+    const buttons = items.map(({ label, href }) => {
+      const external = /^https?:\/\//.test(href);
+      const attrs = external ? `target="_blank" rel="noopener"` : `download`;
+      return `<a class="download-btn" href="${href}" ${attrs}>${downloadIcon(href)}<span>${marked.parseInline(label)}</span></a>`;
+    });
+    return `<div class="downloads">${buttons.join("")}</div>`;
+  },
+};
+marked.use({ extensions: [downloads] });
+
 // ===== ROOT/ code links + .md post links ====================================
 
 // Links into this post's code folder: [main](ROOT/fluid-sim/src/main.cpp)

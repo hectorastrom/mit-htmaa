@@ -38,9 +38,11 @@
   "week-4/baby-tree-print": [4032, 3024],
   "week-4/baby-tree": [3018, 1672],
   "week-4/broken-morning-print": [4032, 2268],
+  "week-4/bulky-mouse-box": [4739, 3090],
   "week-4/canopy": [1570, 1170],
   "week-4/contact-params": [950, 106],
   "week-4/designrules": [1852, 2792],
+  "week-4/final-result": [1686, 914],
   "week-4/final-slice-params": [1016, 1414],
   "week-4/final-slice": [2180, 1602],
   "week-4/first-big-print": [5712, 4284],
@@ -50,6 +52,9 @@
   "week-4/house-plate": [1284, 776],
   "week-4/house-snowman-print": [3008, 1584],
   "week-4/minecraft-island": [1920, 1080],
+  "week-4/mouse-mesh": [1846, 874],
+  "week-4/mouse-stl": [2018, 970],
+  "week-4/nano-print": [1628, 1122],
   "week-4/paint-on-supports": [1976, 1210],
   "week-4/parameters-200-spheres": [828, 1056],
   "week-4/script-gui": [2102, 1082],
@@ -65,5 +70,6 @@
   "week-4/treehouse-cad": [902, 1044],
   "week-4/treehouse-settings": [512, 707],
   "week-4/treehouse-slicer": [1174, 803],
-  "week-4/treehouse": [1600, 1066]
+  "week-4/treehouse": [1600, 1066],
+  "week-4/ultrasonic-blade": [1076, 986]
 }

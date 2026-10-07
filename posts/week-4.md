@@ -11,17 +11,14 @@ additively, i.e. using the unique features of the 3D printer. Secondarily, we
 were asked to use a 3D scanner to capture any object. 
 
 ## Result
-Image of result...
+![Final print of house, snowman, and a forest randomly generated using the a
+Fusion script and the PrusaSlicer organic supports.](final-result)
 
 ### Peer highlights
 This section is meant to highlight some of the projects from this week that
 other students in the class made that I found to be *astonishing*. 
 
-1. 
-
-## Learnings
-
-## Remaining todo
+1. pending...
 
 ---
 
@@ -391,6 +388,14 @@ bottom interface layers are at 3 for rigidity}}
 ![Final parameters. Note that bottom contact Z distance is 0 and
 bottom interface layers are at 3 for rigidity](final-slice-params)
 {{end group}}
+
+Fusion preview:
+
+{{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72bcb76009077ea14c1}}
+
+And here's the final result!
+![Final print](final-result.png)
+
 ---
 
 # 3D Scanning
@@ -401,6 +406,39 @@ overwhelmed my curious mind. They all operate under pretty similar principles: a
 scanner, reflects, absorbs, transmits, refracts, scatters, diffracts and
 re-emits off of an object. It can then use that information to reconstruct the
 3D structure that would lead to the light observes by the camera or sensor.
+
+The EDS lab has access to a simple [Creality Ferret
+Pro](https://www.creality.com/products/cr-scan-ferret-pro) scanner. This
+handheld scanner is an active stereo depth camera. It has four lens holes on the
+face of the scanner: two infrared cameras, a near infrared projector, and one
+2MP camera for color sensing. The near infrared projector scatters a
+pseudo-random image of infrared dots onto whatever object we're scanning. The
+two infrared cameras, offset by a known distance on the scanner, obtain
+different views of the same dots. Thus, each frame of the ~30fps sampled images
+contains information about depth. Aggregate enough frames, and you get can
+reconstruct the 3D scene the camera was pointed at into a point cloud.
+
+Their software lets us turn this point cloud into a mesh (made of triangles),
+fill holes that the scanner missed, and export it as an `.stl` to throw into
+CAD.
+
+I chose to scan my computer mouse, which I've been bringing around a lot lately
+to CAD while I'm outside of my room. I hate carrying around the original box it
+came in, (which I do for protection) so I figured I'd design my own case for it to be lower profile (it only
+needs to be about as tall and wide as the mouse!). 
+
+![The original bulky box and mouse, which I intend to
+streamline!](bulky-mouse-box)
+
+![Mouse mesh in Fusion](mouse-mesh)
+
+The mouse arrived as a mesh when I imported the `.stl` into fusion. It was
+positioned in some random coordinate space, so I moved it back to the origin.
+Then I used the `Convert Mesh` tool to turn it into a faceted object.
+
+To build a case, we just need to build **a negative**. Once we had an object, I
+built the general shape of the box to transport the mouse in around the mouse
+object. 
 
 --- 
 
@@ -426,7 +464,27 @@ This week included minor improvements to the website:
 - Added additional [background research](final-project.md#background) on the problem, and how it motivates this
   solution (STILL PENDING...)
 
+## Bonus: Nano class 3D Print
+In my nano class, we're designing handheld spectrometers. Part of the design is
+a nanofabricated grate to diffract the right wavelengths of light — cut on a 1um
+maskless etcher — and the other part is a handheld mount to be 3D printed. The
+course staff was low on printers, so I offered to print my own to test. Here's
+the result:
+
+> **Aside: I totally messed up my CAD...**
+> 
+> I CAD the mirror image of my phone mount... the print came out great though!
+
+{{group w=1 | The print result. I got to use Anthony's cool ultrasonic blade,
+which cut (melted) through a piece of the print like butter}}
+![](nano-print.png)
+![](ultrasonic-blade.png)
+{{end group}}
 ---
 
 # Artifacts
-Accumulate download links to all files here...
+
+{{downloads}}
+[RandomTreeTargets.py](ROOT/RandomTreeTargets/RandomTreeTargets.py)
+[Support forest (Fusion)](https://a360.co/476DJss)
+{{end downloads}}

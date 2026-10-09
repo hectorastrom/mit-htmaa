@@ -54,6 +54,18 @@ hexagon. Thus, I will save the manufacturing of that part for week 7.
 This week I did do substantial research toward the final project electronics,
 including ordering the parts (mainly the ultrasonic transmitters) so that they arrive in time.
 
+### Week 5
+Ordered the parts!
+![Order with the transmitters](transmitter-order.png "w=1/2")
+
+The datasheet I found on an[ Ali Express
+page](https://www.aliexpress.us/item/3256805461011910.html?src=google&src=google&albch=shopping&acnt=708-803-3821&isdl=y&slnk=&plac=&mtctp=&albbt=Google_7_shopping&aff_platform=google&aff_short_key=UneMJZVf&albagn=888888&ds_e_adid=&ds_e_matchtype=&ds_e_device=c&ds_e_network=x&ds_e_product_group_id=&ds_e_product_id=en3256805461011910&ds_e_product_merchant_id=5491425619&ds_e_product_country=US&ds_e_product_language=en&ds_e_product_channel=online&ds_e_product_store_id=&ds_url_v=2&albcp=19558607238&albag=&isSmbAutoCall=false&needSmbHouyi=false&gad_campaignid=19566915268&gbraid=0AAAAAD6I-hFIErgRPKLcN0i_C4SK-3mKJ&gatewayAdapt=glo2usa)
+with the same part (but much more expensive!)
+![Ostensible data sheet of transmitters](data-sheet "fit")
+
+Important details in this data sheet is the center frequency of 40kHz (good
+sweet spot of precision and power in air) and the size (10mm can be tightly packed).
+
 ## Background
 The goal is to build a device capable of steering an acoustic beam toward a
 single person that a person standing next to them cannot hear. The content of

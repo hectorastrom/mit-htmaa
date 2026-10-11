@@ -1,18 +1,61 @@
+---
+title: Week 5
+post-created: 10-11-2026
+post-updated: 10-11-2026
+source: https://academy.cba.mit.edu/classes/electronics_design/index.html
+---
+# Overview
+The goal of this week was to design a PCB around a microcontroller. This could
+be toward your final project (like my result below), or standalone.
+
+Coming in with electronics, but no PCB-design, experience, I was excited to
+learn KiCad and begin assembling the atomic circuit that will drive each
+ultrasonic transmitter for me [final project](final-project.md)
+
+## Result
+Image of result...
+
+### Peer highlights
+This section is meant to highlight some of the projects from this week that
+other students in the class made that I found to be *astonishing*. 
+
+1. 
+
+## Learnings
+
+## Remaining todo
+
+---
+
+# Planning
+
+## Requirements
+1. Use KiCad to design an embedded microcontroller system using parts from the
+   [inventory](https://inventory.fabcloud.io/)
+2. Check your PCB's design rules for fabrication
+    1. PCBs are fabricated on a mill with a `0.4mm` precision, so smallest distance
+       between traces must exceed `0.4mm`
+    1. Traces should be kept to above `0.4mm` as well, not because they can't be
+       thinner (bit can cut around traces) but because they'd be too fragile. At
+       minimum keep `>0.25mm`
+    1. Holes must be at least `0.8mm`, but vias come in two sizes of `0.83mm`
+       and `1.5mm`
+
+---
 
 
-Notes from Anthony: 
-- In our section we'll mostly be milling our PCBs, this means that our design rule
-for spaces (ie the smallest distance between things that should not touch) needs
-to be at least 0.016 inches or ~.4mm in order to successfully cut.
-- Most folks this week will choose to make something like a dev board. This is a
-  board where you take all the pins you aren't already using and send them out
-  to headers so that you can plug other things into your board.  This, done
-  properly, future proofs you so the board you make this week can interface with
-  boards you make later in the semester and save you some time.
-- We say keep most things above 0.016" if you can, 0.01 is still pretty robust,
-  0.006 done very carefully can survive but doing a bunch of traces at that size
-  is very likely to fail causing you much headache and I would really not
-  recommend it.  Holes should be at least 0.032" or ~0.8mm but if you have vias
-  those should really come in 2 sizes.  The small option is ~0.83mm and the
-  large option is about ~1.5mm
+# Part 1
 
+---
+
+# Other work
+## Website improvements
+
+## Final project updates
+
+---
+
+---
+
+# Artifacts
+Accumulate download links to all files here...

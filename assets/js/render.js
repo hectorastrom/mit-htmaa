@@ -585,3 +585,45 @@ if (location.hash) {
   const offset = document.querySelector(".breadcrumbs")?.offsetHeight ?? 0;
   if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - offset - 16);
 }
+
+// ===== Unit conversion tooltips ==============================================
+
+// Hovering a `1.5 in` / `0.4mm` / `cm` / `mil` value in inline code shows it in
+// the other three units
+const MM_PER = { mm: 1, cm: 10, in: 25.4, mil: 0.0254 };
+const unitRe = /(\d*\.?\d+)\s*(mm|cm|in|mil)\b/g;
+const fmt = (n, u) => String(parseFloat(n.toFixed(u === "mil" ? 2 : 4)));
+
+for (const code of document.querySelectorAll("#post-body :not(pre) > code")) {
+  if (code.children.length || !unitRe.test(code.textContent)) continue;
+  unitRe.lastIndex = 0;
+  code.innerHTML = code.textContent
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(
+      unitRe,
+      (m, num, unit) => `<span class="unit-val" data-mm="${num * MM_PER[unit]}" data-unit="${unit}">${m}</span>`,
+    );
+}
+
+const unitTip = document.createElement("div");
+unitTip.id = "unit-tip";
+document.body.append(unitTip);
+
+document.addEventListener("mouseover", (e) => {
+  const el = e.target.closest?.(".unit-val");
+  if (!el) return;
+  const mm = parseFloat(el.dataset.mm);
+  unitTip.textContent = Object.keys(MM_PER)
+    .filter((u) => u !== el.dataset.unit)
+    .map((u) => `${fmt(mm / MM_PER[u], u)} ${u}`)
+    .join(" · ");
+  const r = el.getBoundingClientRect();
+  unitTip.style.display = "block";
+  const w = unitTip.offsetWidth;
+  unitTip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
+  unitTip.style.top = `${r.top - unitTip.offsetHeight - 6}px`;
+});
+document.addEventListener("mouseout", (e) => {
+  if (e.target.closest?.(".unit-val")) unitTip.style.display = "none";
+});

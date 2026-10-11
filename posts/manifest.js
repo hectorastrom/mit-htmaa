@@ -12,4 +12,8 @@ export const posts = [
     slug: "week-4",
     title: "Week 4: 3D Printing",
   },
+  {
+    slug: "week-5",
+    title: "Week 5: PCB Design",
+  },
 ];

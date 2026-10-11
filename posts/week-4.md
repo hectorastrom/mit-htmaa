@@ -1,7 +1,7 @@
 ---
 title: Week 4 - 3D Printing & Scanning
 post-created: 2026-10-04
-post-updated: 2026-10-04
+post-updated: 2026-10-07
 source: https://academy.cba.mit.edu/classes/scanning_printing/index.html
 ---
 
@@ -18,7 +18,20 @@ Fusion script and the PrusaSlicer organic supports.](final-result)
 This section is meant to highlight some of the projects from this week that
 other students in the class made that I found to be *astonishing*. 
 
-1. pending...
+1. A spinning globe, turned by two sets of gears
+2. The finite element fabric, made in one print
+
+These works were on display during show-and-tell, but I'm not sure who the
+authors are.
+
+I realize I really like *moving* mechanisms. Especially when they're printed
+**as a single part** on a 3D printer. 
+
+### Reflections
+I wish I made something more dynamic. While the forest scene was nice, I
+absolutely could have made my original vision of the floating island *with* a
+big generated tree. That would have made for a more dynamic scene, since
+everything just felt flat at the end.
 
 ---
 
@@ -497,8 +510,8 @@ the result:
 > 
 > I CAD the mirror image of my phone mount... the print came out great though!
 
-{{group w=1 | The print result. I got to use Anthony's cool ultrasonic blade,
-which cut (melted) through a piece of the print like butter}}
+{{group w=1 | The print result. I also got to test Anthony's cool ultrasonic blade,
+which cut (melted) through a piece of the print like butter!}}
 ![](nano-print.png)
 ![](ultrasonic-blade.png)
 {{end group}}

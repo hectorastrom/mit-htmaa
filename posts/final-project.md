@@ -9,7 +9,7 @@ of tracking indivduals and directing a beam of sound to only one person out of
 two separated by <1m. There are two main parts to this project:
 
 1. Steerable acoustic phase array
-2. Computer vision 3D tracking system
+2. 3D tracking system
 
 ## Planning
 This section describes how I will use each week of the curriculum as a time to

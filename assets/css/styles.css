@@ -704,3 +704,22 @@ html { scroll-padding-top: 4rem; }
 .search-results li.sel small { color: #ffe3e0; }
 .search-results li.none { color: #888; cursor: default; }
 @media (max-width: 600px) { .search input, .search input:focus { width: 6rem; } }
+
+/* ===== Vim ":" command line ===== */
+#cmdline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.3rem 1rem;
+    background: #fff;
+    border-top: 1px solid #ccc;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.9rem;
+}
+#cmdline[hidden] { display: none; }
+#cmdline input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; }
+#cmdline.error input { color: #c0392b; }

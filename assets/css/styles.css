@@ -497,6 +497,7 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
 }
 /* current post: full black, not a link; others stay grey like the TOC */
 #weeks .current { color: black; }
+#weeks hr { border: 0; border-top: 1px solid currentColor; opacity: 0.25; margin: 0.9rem 0; }
 
 @media (max-width: 900px) {
     #toc, #weeks { display: none; }

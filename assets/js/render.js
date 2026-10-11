@@ -563,6 +563,11 @@ weeks.innerHTML =
         : `<li><a href="./weekly.html?post=${p.slug}">${p.title}</a></li>`,
     )
     .join("") +
+  `</ul><hr>` +
+  `<ul>` +
+  (slug === "final-project"
+    ? `<li class="current">Final Project</li>`
+    : `<li><a href="./weekly.html?post=final-project">Final Project</a></li>`) +
   `</ul>`;
 document.body.append(weeks);
 

@@ -37,7 +37,7 @@ if (box) {
       { text: "Home", where: "hector-astrom/", href: "index.html", level: 0 },
       { text: "Hector Astrom", where: "home", href: "index.html", level: 0 },
       { text: "Weekly", where: "home", href: "index.html", level: 1 },
-      { text: "Final Project", where: "home", href: "index.html", level: 1 },
+      { text: "Final Project", where: "home", href: "weekly.html?post=final-project", level: 1 },
     ];
     const all = [...posts, { slug: "final-project" }];
     const docs = await Promise.all(

@@ -58,13 +58,19 @@ including ordering the parts (mainly the ultrasonic transmitters) so that they a
 Ordered the parts!
 ![Order with the transmitters](transmitter-order.png "w=1/2")
 
-The datasheet I found on an[ Ali Express
-page](https://www.aliexpress.us/item/3256805461011910.html?src=google&src=google&albch=shopping&acnt=708-803-3821&isdl=y&slnk=&plac=&mtctp=&albbt=Google_7_shopping&aff_platform=google&aff_short_key=UneMJZVf&albagn=888888&ds_e_adid=&ds_e_matchtype=&ds_e_device=c&ds_e_network=x&ds_e_product_group_id=&ds_e_product_id=en3256805461011910&ds_e_product_merchant_id=5491425619&ds_e_product_country=US&ds_e_product_language=en&ds_e_product_channel=online&ds_e_product_store_id=&ds_url_v=2&albcp=19558607238&albag=&isSmbAutoCall=false&needSmbHouyi=false&gad_campaignid=19566915268&gbraid=0AAAAAD6I-hFIErgRPKLcN0i_C4SK-3mKJ&gatewayAdapt=glo2usa)
-with the same part (but much more expensive!)
-![Ostensible data sheet of transmitters](data-sheet "fit")
+I found these transmitters on
+[Alibaba](https://www.alibaba.com/product-detail/40KHZ-25khz-16mm-12mm-10mm-Ultrasonic_1601126592898.html).
+I selected them for their low price, small size, and decent bandwidth.
+
+![Transmitter data sheet](D40P10-datasheet "fit")
 
 Important details in this data sheet is the center frequency of 40kHz (good
-sweet spot of precision and power in air) and the size (10mm can be tightly packed).
+sweet spot of precision and power in air), the size (10mm can be tightly packed)
+and the bandwidth of `-6dB` (about `25%` acoustic power) at `2kHz` range, which
+isn't great but the best of the options I found. 
+
+Since this week was also PCB design, I designed a simple circuit to drive two of
+these transmitters into an array of receivers. 
 
 ## Background
 The goal is to build a device capable of steering an acoustic beam toward a
@@ -72,32 +78,88 @@ single person that a person standing next to them cannot hear. The content of
 that beam should be legible, either emitting some recognizable music or even
 spoken words that can be understood. 
 
+### Wave Interference
 In order to do this, we need some way to direct sound more precisely, and for
 that we'll rely on the principles of **constructive and destructive
 interference**. Sound, a mechanical wave propagating through a physical medium,
 composes additively. That is, two "pure tones" (waves of a single frequency) of
 the same frequency driven at the *same phase* (no start offset) will add together
 into a wave of the same frequency but *double* the amplitude: this is called
-constructive interference. On the other hand,
+**constructive interference**. On the other hand,
 two matched frequency pure tones offset by $180\deg$ or $\pi$ radians will 
-perfectly cancel each other out into a zero amplitude wave: called destructive
-interference.
+perfectly cancel each other out into a zero amplitude wave: called **destructive
+interference**.
 
 A single speaker typically produces sound in the <20kHz range, emitted radially
-out from the source. TODO: resume
+out from the source. Put two speakers side-by-side, and their individual waves
+will construct where at locations where the time to reach a point is equal for the wave from both
+speakers. This creates **nodes** and **anti-nodes**, regions of zero and maximal
+power, respectively (read that again: *nodes* are points of zero power, whilst
+*anti*-nodes are points of high amplitude, fluctuating with the wave from high to low power).
 
-Human hearing ranges from 20-20000 kHz, so
-an initial idea might be to design a 
+![Wave interference between two point sources. Red are regions of high power,
+blue are regions of low power](wave-interference)
 
- Destructive interference occurs when
-$d\sin(\theta) = \lambda$ 
+There are four knobs we can turn to achieve our desired **interference pattern**,
+which can be broken into wave properties and emitter geometry:
+**Wave properties**
+1. Frequency $f$ of each wave
+2. Phase $\phi$ of each wave
+
+**Emitter geometry**
+1. Relative position of sources
+2. Number of sources
+
+More information: [2D wave interference interactive
+animation](http://zonalandeducation.com/mstm/physics/waves/interference/twoSource/TwoSourceInterference1.html)
+
+### Phased Arrays
+
+A [phased array](https://en.wikipedia.org/wiki/Phased_array) is the application of this simple principle to its extreme,
+arranging highly dense transmitters of EM waves (though all waves work) and carefully offsetting each
+waves phase to direct a beam with extremely high precision. For example, [SpaceX's
+Starlink](https://youtu.be/qs2QcycggWU?si=4aYaz2lPTGD15vss)
+build some of the best phased arrays in the world, enabling to the Earth dish to
+aim at a Satellite whizzing past it at 7.6km/s. 
+
+![Phased array directing a wavefront by controlling the phase of each antenna
+source. Notice how the bottom source emits its wave first, followed by the 2nd
+to the bottom... all the way to the top](phased-array-animation)
+
+For this project, we'll be building an **acoustic** phased array. This is a
+simple a phased array that produces waves in the human audible range of
+20Hz-20kHz. An initial idea we might have, then, is to arrange a series of
+speakers into a phased grid. This, however, would not work due to something
+known as the [diffraction
+limit](https://en.wikipedia.org/wiki/Diffraction-limited_system) of our system.
+Sound waves travel through air at `343m/s`, so a `20Hz` sound wave would 
+
+TODO: math
+
+### Parametric Speakers
+But, it turns out, there's a *crazy* solution to this diffraction limit problem.
+We know that higher frequency sound creates a tighter beam of focus. Thus, we
+might consider raising our source frequency to above 20kHz. But then how will we
+hear it? As it turns out, if we raise the power of our wave high enough, air
+itself will actually start to *break apart*, distorting our sound to reveal the
+amplitude modulated wave beneath.
+This is the core principle behind [nonlinear
+acoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics), enabling the
+creation of tightly steerable [parametric
+speakers](https://en.wikipedia.org/wiki/Parametric_array). 
+
+TODO: what's different about ours?
+
+
+MORE THINGS TO CLARIFY: 
 
 Why 40kHz transmitters specifically? Why not higher? lower? is there a physics
 reason or a practicality reason (e.g. what people make?)
 
 - Human speech ranges from 50-8000Hz
 
-- Non-linear acoustics
+### Circuit for an Ultrasonic Transmitter
+TODO: check chats
 
 A *transducer* is simply a device that converts one type of energy into another
 (e.g. electricity to mechanical vibrations on a piezoelectric). So an ultrasonic
@@ -129,12 +191,5 @@ audio input from a microphone.
 
 
 ### Materials
-1. Murata 40kHz Transducer
-   ([digikey](https://www.digikey.com/en/products/detail/murata-electronics/MA40S4S/4358147?gad_campaignid=20509818233&gbraid=0AAAAADrbLlhKIFV4ZGpINwhg-st1rm6Iw))
-   = $6.12/unit
-1. MANORISHI 10mm 40kHz transmitter
-   ([Alibaba](https://www.alibaba.com/product-detail/MANORSHI-10mm-40kHz-Ultrasonic-Sensor-Transmitter_60757880811.html))
-   - $0.60/unit (order min unknown)
-1. 
-
+1. D40P10 40kHz, 10mm ultrasonic transducer (BoYuan Tech, Alibaba) = $0.45 * 145
 

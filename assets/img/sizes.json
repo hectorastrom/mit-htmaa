@@ -1,7 +1,12 @@
 {
   "final-project/D40P10-datasheet": [1670, 2260],
   "final-project/double-slit": [250, 256250],
+  "final-project/hexagonal-bundle-pattern": [1836, 1010],
   "final-project/phased-array-animation": [371, 400219],
+  "final-project/regular-tiling-shapes": [1850, 734],
+  "final-project/transmitter-cad-model": [610, 794],
+  "final-project/transmitter-dimensions": [2018, 774],
+  "final-project/transmitter-dims-cad": [912, 430],
   "final-project/transmitter-order": [2701, 1834],
   "final-project/wave-interference": [200, 200200],
   "week-1/cork_board": [612, 408],
@@ -77,5 +82,11 @@
   "week-4/treehouse-settings": [512, 707],
   "week-4/treehouse-slicer": [1174, 803],
   "week-4/treehouse": [1600, 1066],
-  "week-4/ultrasonic-blade": [1076, 986]
+  "week-4/ultrasonic-blade": [1076, 986],
+  "week-5/3d-tutorial-pcb": [1962, 1048],
+  "week-5/bitluni-array": [540, 1308],
+  "week-5/bulk-capacitance": [1470, 682],
+  "week-5/DRV-external": [1400, 248],
+  "week-5/DRV8251A": [1774, 1380],
+  "week-5/tutorial-pcb": [1366, 1182]
 }

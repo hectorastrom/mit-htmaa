@@ -3,6 +3,8 @@ title: Final Project - Sound Laser
 post-created: 2026-09-26
 post-updated: 2026-09-27
 ---
+# Overview
+
 ## Description
 For my HTMAA final project, I will be building a "sound laser," capable
 of tracking indivduals and directing a beam of sound to only one person out of
@@ -10,6 +12,67 @@ two separated by <1m. There are two main parts to this project:
 
 1. Steerable acoustic phase array
 2. 3D tracking system
+
+## 3D Mock
+
+### Ultrasonic Transmitter Model
+{{group w=1/2 | Ultrasonic transmitter (10mm) dimensions}}
+![Ultrasonic transmitter (10mm) dimensions](transmitter-dimensions.png)
+![](transmitter-dims-cad.png)
+{{end group}}
+
+![Complete transmitter can](transmitter-cad-model.png)
+
+### Triangular Lattice
+In 2D Cartesian Space, there are three possible [regular
+tilings](https://en.wikipedia.org/wiki/Euclidean_tilings_by_convex_regular_polygons#Regular_tilings),
+a repeated tiling of one regular face without gaps. 
+
+![The three regular shapes that form regular tilings, sized to the 10mm transmitter](regular-tiling-shapes.png)
+
+A very efficient way to pack many transducers into a small space is with a
+hexagonal bundle. This is highly space efficient and places transmitter point
+sources as close as possible to each other, with 3-fold symmetry that balances
+transmission lobes. 
+
+TODO: don't really know why hexagons are the best
+
+[Hexagon bundle](https://leancrew.com/all-this/2017/01/hexagonal-bundle-math/)s (one hexagon packed with many uniform smaller hexagons) can fit
+$3n(n-1)+1$ hexagons, where $n$ is the number of hexagons along the outer edge.
+So total counts for some common sizes are:
+| $n$ | bundle size | 
+| 2 | 7 |
+| 3 | 19 |
+| 4 | 37 |
+| 5 | 61 |
+| 6 | 91 |
+| 7 | 127 |
+| 8 | 169 |
+
+For a parametric speaker, bigger is better. We get proportionally more gains at
+lower $n$ increases than later ones, since transmitter counts grows $\approx
+n^2$ while spatial resolution grows like ??? (TODO: IS THIS TRUE?)
+
+A reasonable, but still very large, size I could build is 127. This felt
+like a strong performing size without too much excess economic or monotonous
+burden. 
+
+To design this in Fusion 360, I used this [honeycomb
+tutorial](https://www.youtube.com/watch?v=CxAtffOpu34). We use the
+`Circumscribed Polygon` tool to leave `10mm` space for our transmitters and
+create a hexagonal shell. Then, we use the `Rectangular Pattern` tool, projected
+symmetrically out across an orthogonal set of hexagon normals.
+
+![Hexagon rectangular pattern. Notice the direction of the two normals.](hexagonal-bundle-pattern "fit")
+
+A $9$ symmetric quantity ($4$ hexagons out each direction from center) produces $n=(9-1)/2 + 1$ hexagons along each face. To
+reach $n=7$, we thus need $7=(x-1)/2 \to x=15$. The distance must be scaled to
+$\texttt{tx\_rad} * (x-1)$, discounting the center hexagon. 
+
+
+
+
+
 
 ## Planning
 This section describes how I will use each week of the curriculum as a time to
@@ -100,6 +163,9 @@ power, respectively (read that again: *nodes* are points of zero power, whilst
 ![Wave interference between two point sources. Red are regions of high power,
 blue are regions of low power](wave-interference)
 
+*More amazing visuals of this using water droplets
+[here](https://youtu.be/vtPPAnvJS6c?si=yetVAMcas1arcRD0&t=163).*
+
 There are four knobs we can turn to achieve our desired **interference pattern**,
 which can be broken into wave properties and emitter geometry:
 **Wave properties**
@@ -131,10 +197,18 @@ simple a phased array that produces waves in the human audible range of
 20Hz-20kHz. An initial idea we might have, then, is to arrange a series of
 speakers into a phased grid. This, however, would not work due to something
 known as the [diffraction
-limit](https://en.wikipedia.org/wiki/Diffraction-limited_system) of our system.
-Sound waves travel through air at `343m/s`, so a `20Hz` sound wave would 
+limit](https://en.wikipedia.org/wiki/Diffraction-limited_system) of our system. 
+
+The wavelength $\lambda$ of a wave is set by its frequency and speed through the
+simple relationship $c = f \times \lambda$, where $c$ is speed and $f$ if frequency. Sound
+waves travel through the air at `343m/s` at `20°C` (faster at higher temps). At
+20KHz, this makes the wave $\lambda = \frac{c}{f} = 0.01715m = 17mm$. This isn't
+*terrible*. We could plausibly 
 
 TODO: math
+
+For more intuition on this, I recommend watching [this
+video](https://youtu.be/z4uxC7ISd-c?si=4aICyzPVT6IA5nVu&t=145) from `2:25-5:00`.
 
 ### Parametric Speakers
 But, it turns out, there's a *crazy* solution to this diffraction limit problem.
@@ -159,14 +233,31 @@ reason or a practicality reason (e.g. what people make?)
 - Human speech ranges from 50-8000Hz
 
 ### Circuit for an Ultrasonic Transmitter
-TODO: check chats
+**Parts**
+- Ultrasonic transmitters
+- H-bridge to drive high voltage
+    - One per transmitter
+    - Ceramic / transmitter + multiple bulk caps to stabilize voltage changes
+- Variable PSU or high power battery pack + boost converter (if we want it portable)
+- RP2040 / MCU (RP2040 has advantages of PIO pins for extremely fast square
+  waves)
+- 74HC595 shift registers (8 channels each) to control multiple transmitters per
+  MCU pin
 
 A *transducer* is simply a device that converts one type of energy into another
 (e.g. electricity to mechanical vibrations on a piezoelectric). So an ultrasonic
 transducer is a general term. What we need for this project are specifically
 ultrasonic **transmitters**. 
 
-### Relationship to other coursework
+In order to audio modulate across all 121 elements, we could either
+amplitude modulate each input (hard) or modulate a shared VM rail (easy). So the
+36V regulator output is driven by the audio envelope. Phase shifting is done per
+channel using PIO pins and shift registers. 
+
+
+---
+
+{{begin dropdown Relationship to other coursework}}
 Optics calculations in 6.2540, a Nanofabrication class I'm taking this semester,
 inspired the idea for a phased array. Spectroscropy, photolithography, and
 almost everything nano revolves around exploiting critical distances of
@@ -175,6 +266,7 @@ this prospective project.
 
 Lab 3 in 6.2050, MIT's FPGA course, revolved around SPI, UART, and processing
 audio input from a microphone. 
+{{end dropdown}}
 
 ## Resources
 ### Inspiration
@@ -188,8 +280,26 @@ audio input from a microphone.
    speakers)
 1. [Nonlinear accoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics)
 1. [Parametric speakers](https://en.wikipedia.org/wiki/Parametric_array)
+1. [Open source paper with
+   implementation](https://ieeexplore.ieee.org/document/8094247)
+    1. [GitHub](https://github.com/asiermarzo/Ultraino)
+    1. [Assembly video](https://www.youtube.com/watch?v=h0Mh0bIv9Fk)
+1. [Hackaday 30m presentation](https://www.youtube.com/watch?v=ytBmoL2wZLw)
+1. [(Paper) Practical Guide to Ultrasound Beam Forming](https://www.mdpi.com/2076-3417/8/9/1544)
 
+### Tools
+1. [Phased array visualizer](https://jasondurbin.github.io/PhasedArrayVisualizer/)
+
+### Cool
+1. [Live Starlink tracker](https://satellitemap.space/)
 
 ### Materials
 1. D40P10 40kHz, 10mm ultrasonic transducer (BoYuan Tech, Alibaba) = $0.45 * 145
+1. [DRV8251ADDAR](https://www.digikey.com/en/products/detail/texas-instruments/DRV8251ADDAR/16182453)
+   or
+   [TB67H451AFNG](https://www.digikey.com/en/products/detail/toshiba-semiconductor-and-storage/TB67H451AFNG-EL/16572546)
+   H-bridge drivers - $1.69 * 61 
+1. [XIAO RP2040](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) - $4
+   * 1
+1. 
 

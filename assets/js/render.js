@@ -137,7 +137,17 @@ const tape = (src, layoutSeed = src) => {
 // Known up front from sizes.json (so the frame never flips and shifts the page),
 // with the onload check as a fallback for images added since compress.zsh last ran.
 const imgSizes = await (window.imgSizes ?? {});
-const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.webp`; // force .webp
+const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.webp`; // always try .webp first
+// If the .webp isn't there yet (not compressed), fall back to the extension written
+// in the markdown, or png/jpg/jpeg when none was written
+const imgFallbacks = (href) => {
+  const base = `assets/img/${slug}/${href.split(".")[0]}`;
+  const ext = href.includes(".") ? href.split(".").pop().toLowerCase() : "";
+  return (ext && ext !== "webp" ? [ext] : ["png", "jpg", "jpeg"]).map((e) => `${base}.${e}`);
+};
+const onImgError =
+  "const f=(this.dataset.fb||'').split('|').filter(Boolean);" +
+  "if(f.length){this.src=f.shift();this.dataset.fb=f.join('|')}else this.onerror=null";
 const polaroid = (href, alt, title, layoutSeed) => {
   const { fit, pos } = parseOpts(title);
   const src = imgSrc(href);
@@ -145,7 +155,7 @@ const polaroid = (href, alt, title, layoutSeed) => {
   const [w, h] = imgSizes[`${slug}/${href.split(".")[0]}`] ?? [];
   return (
     `<div class="polaroid${fit ? " fit" : ""}${w < h ? " v" : ""}" style="--tilt: ${tilt(src)}deg">` +
-    `<img src="${src}" alt="${alt}"${style} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)">` +
+    `<img src="${src}" data-fb="${imgFallbacks(href).join("|")}" onerror="${onImgError}" alt="${alt}"${style} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)">` +
     `${tape(src, layoutSeed)}</div>`
   );
 };

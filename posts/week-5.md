@@ -29,7 +29,7 @@ other students in the class made that I found to be *astonishing*.
 
 # Planning
 
-## Requirements
+## Requirements / Constraints
 1. Use KiCad to design an embedded microcontroller system using parts from the
    [inventory](https://inventory.fabcloud.io/)
 2. Check your PCB's design rules for fabrication
@@ -72,7 +72,7 @@ KiCad.
 {{end group}}
 
 {{dropdown Below are the notes I took for the tutorial}}
-## Schematic
+### Schematic
 
 - `A` for adding new components
 - `P`  for power components
@@ -304,6 +304,18 @@ transmitters, or eight H-bridges](half-bridge-sketch.png)
 Since I'm not trying to build the best phased array possible (yet), I'll
 simplify it to just four transmitters.
 
+![Page 6 of Toshiba datasheet: TB67H451AFNG truth table](driver-truth-table.png)
+
+We'll be driving a 40kHz square wave into `IN1`, call it `SQ` and `~SQ` into
+`IN2`. The inversion will happen in software, which can add some delay (ns).
+Inspecting the truth table, we see that this isn't really a problem, though.
+Ideally, at all points `IN2 = ~IN1`, so we're `HL` or `LH`. But at times, when
+`IN1` changes before `IN2`, we could be `HH` or `LL`. At these moments of
+`IN1=IN2`, our outputs are either Hi-Z (effective 0V) or `LL` (effective 0V).
+For something ranging from `+VM` to `-VM`, these act as half-steps down, which
+has the overall effect of slowing or wave down. 
+
+
 ![Linear phased array test board: to be turned into a PCB. Optional 10Ohm
 resistors are added after OUT1 to limit current at edge spikes, though in a good
 PWM the spike is only a few nanoseconds so it's likely unnecessary](schematic-excalidraw.png)
@@ -335,10 +347,183 @@ schematic.
 ![](driver-symbol)
 ![](XIAO-symbol)
 {{end group}}
+
+The [fab library](https://gitlab.fabcloud.org/pub/libraries/electronics) had what we needed for the XIAO and drivers, but we're missing
+any symbol or footprint for the TCT40-16-T/R transmitters we'll be using for
+this project. In class we were recommended to check
+[snapeda.com](https://www.snapeda.com/) for parts, but they [only had](https://www.snapeda.com/search/?q=TCT40-16T/R&search-type=parts) the
+datasheet for them. So we're going to have to design our own symbol and
+footprint. 
+
+### Symbol creation 
+I started by creating a new global symbol library to add my transmitters to.
+Symbols are visuals for circuit diagrams and electrical connections.
+In the symbol editor, I hit `Cmd + N` to create a new symbol, named it
+`TCT40-16T`. The value is just the name (value is just a label shown on the schematic, e.g. resistor
+size), and linked to the
+[datasheet](https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/). For
+the visuals, I just copied the symbol of a generic "Speaker" from the [fablab library](https://gitlab.fabcloud.org/pub/libraries/electronics). 
+
+We'll later link to the footprint we design using the `footprint` field, and we
+could specify fabrication details by linking to a part number, manufacturer, and
+distributor (will omit those for now, since I'm building this). 
+![TCT40 symbol](TCT40-symbol)
+
+### Footprint creation
+
+Footprints are made in the footprint editor. We want our footprints to match the
+physical dimensions of our TCT40-16's, which are through-hole components 16mm in diameter with 10mm
+pins sticking through. 
+
+![TCT40-16 dimensions](tct-dims)
+
+![Creating an electrical pad for pin 1. We make the pad diameter 1mm wider than
+the pin itself for ease of soldering.](pad-creation)
+
+As stated in [our constraints](#requirements--constraints), holes should be kept
+to either `0.83mm` or `1.5mm` in size, so we choose `1.5mm` for these.
+
+I added the following objects to the footprint:
+1. `F.Cu` - 2x `2mm` pads
+2. `F.Silkscreen` - `8mm` radius circle, centered at `(0,0)`
+3. `F.Fab` - `8mm` radius circle, centered at `(0,0)`, for cutting out
+4. `F.Courtyard` - `8.25` radius circle, to prevent overlap with a little margin
+   (for placement checks)
+
+![TCT40-16T footprint](tct-footprint)
+
+`${REFERENCE}` is a text variable (software label) that changes to the actual symbol reference it
+refers to (e.g. `LS1` for loudspeaker component 1). `REF**` is the same, but
+printed on the silkscreen. 
+
+Later in the schematic editor I linked the footprint to the symbol. First I
+pressed `E` to open properties, then I pressed "Edit Library Symbol" to open the
+symbol editor. Finally, I adjusted the footprint property to reference the
+footprint we just built.
+
+![Updating TCT footprint reference](tct-footprint-ref.png)
+
+## Full Schematic
+With all symbols + footprints complete, let's begin creating our schematic.
+
+### Components and sheets
+The first thing I did was just to lay out all the components (-capacitors):
+![Components laid out on schematic](comps-on-schematic.png)
+
+I could begin wiring things together now (still not quite sure how I'll set up
+references to power), but my good friend (and great EE) James recommended that I
+use something called *sheets* to organize repeated functional blocks ([guide](https://docs.kicad.org/7.0/en/eeschema/eeschema.html#hierarchical-schematics)). This
+appeals to my object-oriented programming brain, because it makes our design
+modular. Instead of copying the same wiring to each TB67 + TCT40, I can design a
+sheet that encapsulates that logic. 
+
+Sheet creation:
+1. I pressed `S` to create a new sheet called "driver-speaker"
+1. In that sheet, I copied the TB67 and TCT40 components
+1. I pressed `H` to add a "Hierarchical Label", one of the three label types in
+   KiCad
+    1. Hierarchical Labels make connections across a hierarchy of sheets
+    1. These are separate from Local Labels (within-sheet) or Global Labels
+       (across all sheets)
+
+Sheet instances become new pages, but are automatically synced across instances.
+
+### Wiring
+
+Wiring in a schematic is done with wires or labels. Giving two pins the same
+label has the same effect as creating a wire in between them. For most
+connections I'll use wires (explicit, easy to see), while for connections that
+are widely shared (e.g. PWR and GND) I'll use labels. Label names are case sensitive Just press `L` to add a
+label.  
+
+**TB67**:
+- `RS` enables current control. If we don't want current control (we don't),
+  `RS` should be tied to GND
+- `PAD` is an extra pin in the symbol that doesn't exist in the datasheet. I
+  understand it as the physical pad we'll see in the footprint, so I'll just tie
+  to GND (but no: I don't really know what it is)
+
+**Caps**
+For this project, voltage will be `+-12V`, with the final project potentially
+reaching `+-24V`. These capacitors should be rated for this voltage. 
+- For the bypass / decoupling caps, we have 500
+  [C3216X7R2A104K160AA](https://www.digikey.com/en/products/detail/tdk-corporation/C3216X7R2A104K160AA/513967)'s
+  in stock, which are `0.1uF` 1206 caps, tolerating up to 100V
+- For the bulk cap, we had a bunch of these 100uF
+  [EEE-FN1E101UL](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EEE-FN1E101UL/12459663) electrolytic's
+  in stock. 
+    - These have a V-chip package, so the pads are on the underside. To solder
+      we'll tin underneath then place the part on top.
+
+!["driver-speaker" sheet wiring](driver-speaker-sheet-wires)
+
+With the sheet complete, we'll wire up four of these units to each of the
+digital IOs of our RP2040. 
+
+> **On the RP2040**
+> 
+> While it seems like I've already committed to the RP2040, that's definitely
+> not the case. I'm open to using any microcontroller (or multiple) for the
+> final project. It's just that for this week-long project I've already worked
+> with the RP2040 for the [embedded week](week-3.md), and I know it'll work.
+
+Done! Or... not. After running the ERC, we found nearly 20 errors 😵‍💫
+{{group | Schematic with errors + ERC results}}
+![alt text](error-schematic)
+![alt text](erc-results-1)
+{{end group}}
+
+Nothing to do but to take these one by one.
+
+## ERC Cleanup
+
+![Reminder about XIAO RP2040's pinout](rp2040-pinout.png "w=1/2")
+
+| Error #'s | Error | Fix |
+|----|------------------|-------------------|
+|1-8|`Pin_X` not connected | Turns out that all pins need connections, even if you're not using them (like the 3.3V power on the XIAO). To fix this, we use `Q` to add "No Connect Flags" at all the empty pins. We're leaving `SW-` pins unconnected, as those are used for Serial Wire Debugging (with e.g. a J-Link) and flashing over USB instead, which also gives `5V` power. |
+| 9-12 | Duplicate items (e.g. `C1` and `PWR`) | Forgot to re-annotate after duplicating symbols, so multiple symbols shared the same reference. Running Tools > Annotate Schematic (Entire Schematic, Reset existing annotations) > Annotate re-annotated everything. See the full report [here](ROOT/reannotate-report.txt). |
+| 13 | Power pin not driven by any output power pins| Was using `GND` on driver-speaker sheet, but `PWR-GND` (fablab library version) on main sheet. This means *the XIAO and driver were on different grounds*, which would have been a big issue. To fix: edit all symbols using Find & Replace to turn `GND` -> `PWR-GND` |
+| Warning | Don't know what library 'PCM_fab' is | I imported the fablab footprint library nickname as 'fab', but all fablab symbol expect a reference to a footprint library nicknamed 'PCM_fab'. So in Manage Footprint Libraries I just renamed the footprint library 'fab'->'PCM_fab' |
+
+{{group | No ERC errors! }}
+![](no-errors.png)
+![](final-schematic.png)
+![](wow-cat)
+{{end group}}
+
 ---
 # PCB Layout
 
-## On Fabrication
+Time to lay this out as a PCB. Four important constraints to bear in mind:
+1. PCB mill cuts boards that are `4in x 5in` copper-FR4-copper
+1. Boards *can* be double sided, but it's a pain: best to keep single sided
+1. Mill bit is `0.4mm`, and trace width should generally keep above `0.4mm`
+1. Holes come in two sizes: `0.83mm` and `1.5mm`
+
+With those design constraints in mind, we can set these up in KiCad with File >
+Board Setup > Design Rules. 
+
+![Design Constraints](design-constraints.png)
+
+Starting to route:
+
+![Ratsnest](ratsnest.png)
+
+Forgot a 0 Ohm current-limiting resistor (can change to 10+ Ohm later, just to
+leave room) in front of transmitter
+![0-10 Ohm resistor for later flexibility](extra-resistor "w=1/2")
+
+I also totally forgot to add a header to actually *supply* the `VM` (`12V`)
+power from, so I added a THT `2.54mm` male pin header
+![Pin header for power](header.png)
+
+I moved places around until the matched how I saw this circuit looking
+conceptually in my head. The ratsnest is *better*, but it's still *kinda
+tangled*. I have never done this before, so I'm curious what will happen when I
+just start routing wires: is there a single-layer solution here? 
+
+![Disentangled, unrouted board](disentangled.png)
 
 ---
 

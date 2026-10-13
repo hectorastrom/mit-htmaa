@@ -148,14 +148,29 @@ const imgFallbacks = (href) => {
 const onImgError =
   "const f=(this.dataset.fb||'').split('|').filter(Boolean);" +
   "if(f.length){this.src=f.shift();this.dataset.fb=f.join('|')}else this.onerror=null";
+// Aspect (w/h) of the photo window in the horizontal and vertical frames
+const WINDOW_ASPECT = { h: 1.521, v: 0.9005 };
+// "fit" bars: paint each bar the average color of the photo edge it borders.
+// sizes.json holds [w, h, left, right, top, bottom]; a hard 50% split puts one
+// color behind each bar and the centered photo covers the rest.
+const barFill = (w, h, [left, right, top, bottom] = []) => {
+  if (!bottom) return "";
+  const win = WINDOW_ASPECT[w < h ? "v" : "h"];
+  return w / h > win
+    ? `linear-gradient(to bottom, #${top} 50%, #${bottom} 50%)`
+    : `linear-gradient(to right, #${left} 50%, #${right} 50%)`;
+};
 const polaroid = (href, alt, title, layoutSeed) => {
   const { fit, pos } = parseOpts(title);
   const src = imgSrc(href);
-  const style = pos ? ` style="object-position: ${pos}"` : "";
-  const [w, h] = imgSizes[`${slug}/${href.split(".")[0]}`] ?? [];
+  const [w, h, ...edges] = imgSizes[`${slug}/${href.split(".")[0]}`] ?? [];
+  const style = [
+    pos && `object-position: ${pos}`,
+    fit && barFill(w, h, edges) && `background: ${barFill(w, h, edges)}`,
+  ].filter(Boolean);
   return (
     `<div class="polaroid${fit ? " fit" : ""}${w < h ? " v" : ""}" style="--tilt: ${tilt(src)}deg">` +
-    `<img src="${src}" data-fb="${imgFallbacks(href).join("|")}" onerror="${onImgError}" alt="${alt}"${style} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)">` +
+    `<img src="${src}" data-fb="${imgFallbacks(href).join("|")}" onerror="${onImgError}" alt="${alt}"${style.length ? ` style="${style.join("; ")}"` : ""} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)">` +
     `${tape(src, layoutSeed)}</div>`
   );
 };

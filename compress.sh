@@ -70,14 +70,21 @@ done
 (( before )) && printf "\nTotal: %dK -> %dK (%d%% smaller)\n" \
   $((before/1024)) $((after/1024)) $(( 100 - after*100/before ))
 
-# Record every post image's size
+# Record every post image's size, plus the average color of its left, right,
+# top and bottom edges (hex) to paint the "fit" bars.
+# Entries look like "week-1/photo": [w, h, "left", "right", "top", "bottom"].
+edge_color() {  # file gravity crop-geometry -> rrggbb of that 2% edge strip
+  magick "${1}[0]" -auto-orient -background '#2b2b2b' -alpha remove -alpha off -depth 8 \
+    -gravity "$2" -crop "$3+0+0" +repage -scale 1x1! -format '%[hex:p{0,0}]' info:
+}
+
 declare -A known
-size_regex='"([^"]+)": \[([0-9]+), ([0-9]+)\]'
+size_regex='"([^"]+)": \[(.+)\]'
 
 if [[ -f assets/img/sizes.json ]]; then
   while IFS= read -r line; do
     if [[ "$line" =~ $size_regex ]]; then
-      known["${BASH_REMATCH[1]}"]="${BASH_REMATCH[2]}, ${BASH_REMATCH[3]}"
+      known["${BASH_REMATCH[1]}"]="${BASH_REMATCH[2]}"
     fi
   done < assets/img/sizes.json
 fi
@@ -90,10 +97,10 @@ for f in assets/img/*/*.webp; do
   key="${f#assets/img/}"
   key="${key%.*}"
 
-  if [[ -z "${known[$key]}" || -n "${changed_map[$f]}" ]]; then
+  if [[ "${known[$key]}" != *\"* || -n "${changed_map[$f]}" ]]; then
     # Use read to split the width and height safely from magick
-    read -r w h < <(magick "$f" -auto-orient -format '%w %h' info:)
-    known["$key"]="$w, $h"
+    read -r w h < <(magick "${f}[0]" -auto-orient -format '%w %h' info:)
+    known["$key"]="$w, $h, \"$(edge_color "$f" West 2%x100%)\", \"$(edge_color "$f" East 2%x100%)\", \"$(edge_color "$f" North 100%x2%)\", \"$(edge_color "$f" South 100%x2%)\""
     (( measured++ ))
   fi
   sizes+=("  \"$key\": [${known[$key]}]")

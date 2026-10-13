@@ -50,5 +50,6 @@ FUSION EMBED
 
 IMAGE COMPRESSION
   Run ./compress.zsh before committing (converts images to .webp, and records
-  their sizes in assets/img/sizes.json so frames don't jump while loading).
+  their sizes and edge colors in assets/img/sizes.json, so frames don't jump while
+  loading and "fit" bars take on the color of the photo edge they border).
   Skip files by listing glob patterns in compress-ignore.txt.

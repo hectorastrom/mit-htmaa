@@ -34,12 +34,18 @@ done
   $((before/1024)) $((after/1024)) $(( 100 - after*100/before ))
 
 # Record every post image's size so frames get the right orientation before
-# the photo loads (no layout jump). Read by render.js.
-# Reuses existing entries; only new/edited images are measured with magick.
+# the photo loads (no layout jump), plus the average color of its left, right,
+# top and bottom edges (hex) to paint the "fit" bars. Read by render.js.
+# Entries look like "week-1/photo": [w, h, "left", "right", "top", "bottom"].
+# Reuses existing entries; only new/edited (or color-less) images are measured.
+edge_color() {  # file gravity crop-geometry -> rrggbb of that 2% edge strip
+  magick "${1}[0]" -auto-orient -background '#2b2b2b' -alpha remove -alpha off -depth 8 \
+    -gravity $2 -crop "$3+0+0" +repage -scale 1x1! -format '%[hex:p{0,0}]' info:
+}
 typeset -A known
 if [[ -f assets/img/sizes.json ]]; then
   for line in ${(f)"$(<assets/img/sizes.json)"}; do
-    [[ $line =~ '"(.+)": \[([0-9]+), ([0-9]+)\]' ]] && known[$match[1]]="$match[2], $match[3]"
+    [[ $line =~ '"(.+)": \[(.+)\]' ]] && known[$match[1]]="$match[2]"
   done
 fi
 
@@ -47,9 +53,9 @@ sizes=() measured=0
 for f in assets/img/*/*.webp(N); do
   [[ $f == assets/img/frames/* ]] && continue
   key=${${f#assets/img/}:r}
-  if [[ -z ${known[$key]} || ${changed[(Ie)$f]} -gt 0 ]]; then
-    wh=(${(s: :)"$(magick "$f" -auto-orient -format '%w %h' info:)"})
-    known[$key]="${wh[1]}, ${wh[2]}"
+  if [[ ${known[$key]} != *\"* || ${changed[(Ie)$f]} -gt 0 ]]; then
+    wh=(${(s: :)"$(magick "${f}[0]" -auto-orient -format '%w %h' info:)"})
+    known[$key]="${wh[1]}, ${wh[2]}, \"$(edge_color $f West 2%x100%)\", \"$(edge_color $f East 2%x100%)\", \"$(edge_color $f North 100%x2%)\", \"$(edge_color $f South 100%x2%)\""
     (( measured++ ))
   fi
   sizes+=("  \"$key\": [${known[$key]}]")

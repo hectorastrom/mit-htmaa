@@ -13,7 +13,8 @@ HEADER
 IMAGE  (file in assets/img/<post-slug>/, any extension -> loads .webp)
   ![Caption text](photo "w=1/2 fit pos=top")
     w=    frame size: 1/4, 1/2, 1 (default 1)
-    fit   show whole photo with dark bars (default: crop to fill)
+    fit   show whole photo with dark bars (default)
+    fill  crop to fill the frame instead (implied by pos=)
     pos=  crop focus: top, left, bottom right, 30% 20% (default center)
   Empty caption ![](photo) = no caption, no figure number.
 

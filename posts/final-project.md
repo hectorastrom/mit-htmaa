@@ -7,7 +7,7 @@ post-updated: 2026-09-27
 
 ## Description
 For my HTMAA final project, I will be building a "sound laser," capable
-of tracking indivduals and directing a beam of sound to only one person out of
+of tracking individuals and directing a beam of sound to only one person out of
 two separated by <1m. There are two main parts to this project:
 
 1. Steerable acoustic phase array
@@ -28,7 +28,8 @@ In 2D Cartesian Space, there are three possible [regular
 tilings](https://en.wikipedia.org/wiki/Euclidean_tilings_by_convex_regular_polygons#Regular_tilings),
 a repeated tiling of one regular face without gaps. 
 
-![The three regular shapes that form regular tilings, sized to the 10mm transmitter](regular-tiling-shapes.png)
+![The three regular shapes that form regular tilings, sized to the 10mm
+transmitter](regular-tiling-shapes.png "fit")
 
 A very efficient way to pack many transducers into a small space is with a
 hexagonal bundle. This is highly space efficient and places transmitter point
@@ -37,10 +38,12 @@ transmission lobes.
 
 TODO: don't really know why hexagons are the best
 
-[Hexagon bundle](https://leancrew.com/all-this/2017/01/hexagonal-bundle-math/)s (one hexagon packed with many uniform smaller hexagons) can fit
+[Hexagon bundles](https://leancrew.com/all-this/2017/01/hexagonal-bundle-math/) (one hexagon packed with many uniform smaller hexagons) can fit
 $3n(n-1)+1$ hexagons, where $n$ is the number of hexagons along the outer edge.
 So total counts for some common sizes are:
-| $n$ | bundle size | 
+
+| $n$ | bundle size |
+|---|---|
 | 2 | 7 |
 | 3 | 19 |
 | 4 | 37 |
@@ -50,8 +53,7 @@ So total counts for some common sizes are:
 | 8 | 169 |
 
 For a parametric speaker, bigger is better. We get proportionally more gains at
-lower $n$ increases than later ones, since transmitter counts grows $\approx
-n^2$ while spatial resolution grows like ??? (TODO: IS THIS TRUE?)
+lower $n$ increases than later ones, since transmitter count grows $\approx n^2$ while spatial resolution grows like ??? (TODO: IS THIS TRUE?)
 
 A reasonable, but still very large, size I could build is 127. This felt
 like a strong performing size without too much excess economic or monotonous
@@ -63,16 +65,11 @@ tutorial](https://www.youtube.com/watch?v=CxAtffOpu34). We use the
 create a hexagonal shell. Then, we use the `Rectangular Pattern` tool, projected
 symmetrically out across an orthogonal set of hexagon normals.
 
-![Hexagon rectangular pattern. Notice the direction of the two normals.](hexagonal-bundle-pattern "fit")
+![7-wide hexagonal pattern](hexagonal-pattern)
 
 A $9$ symmetric quantity ($4$ hexagons out each direction from center) produces $n=(9-1)/2 + 1$ hexagons along each face. To
 reach $n=7$, we thus need $7=(x-1)/2 \to x=15$. The distance must be scaled to
-$\texttt{tx\_rad} * (x-1)$, discounting the center hexagon. 
-
-
-
-
-
+$\texttt{tx\_rad} * (x-1)$, discounting the center hexagon.
 
 ## Planning
 This section describes how I will use each week of the curriculum as a time to
@@ -96,10 +93,10 @@ make progress toward this final project.
 
 ## Week-by-week Progress
 ### Week 1
-Ideate heavily. Settle on sound laser as a my 10th idea. 
+Ideate heavily. Settle on sound laser as my 10th idea. 
 
 ### Week 2
-Finished before my idea. CAD skills will definitely be transferrable.
+Finished before my idea. CAD skills will definitely be transferable.
 
 ### Week 3
 Didn't see any great way to turn this embedded week into progress toward my
@@ -119,6 +116,7 @@ including ordering the parts (mainly the ultrasonic transmitters) so that they a
 
 ### Week 5
 Ordered the parts!
+
 ![Order with the transmitters](transmitter-order.png "w=1/2")
 
 I found these transmitters on
@@ -127,7 +125,7 @@ I selected them for their low price, small size, and decent bandwidth.
 
 ![Transmitter data sheet](D40P10-datasheet "fit")
 
-Important details in this data sheet is the center frequency of 40kHz (good
+Important details in this data sheet are the center frequency of 40kHz (good
 sweet spot of precision and power in air), the size (10mm can be tightly packed)
 and the bandwidth of `-6dB` (about `25%` acoustic power) at `2kHz` range, which
 isn't great but the best of the options I found. 
@@ -149,13 +147,13 @@ composes additively. That is, two "pure tones" (waves of a single frequency) of
 the same frequency driven at the *same phase* (no start offset) will add together
 into a wave of the same frequency but *double* the amplitude: this is called
 **constructive interference**. On the other hand,
-two matched frequency pure tones offset by $180\deg$ or $\pi$ radians will 
+two matched frequency pure tones offset by $180^\circ$ or $\pi$ radians will 
 perfectly cancel each other out into a zero amplitude wave: called **destructive
 interference**.
 
 A single speaker typically produces sound in the <20kHz range, emitted radially
 out from the source. Put two speakers side-by-side, and their individual waves
-will construct where at locations where the time to reach a point is equal for the wave from both
+will constructively interfere at locations where the time to reach a point is equal for the waves from both
 speakers. This creates **nodes** and **anti-nodes**, regions of zero and maximal
 power, respectively (read that again: *nodes* are points of zero power, whilst
 *anti*-nodes are points of high amplitude, fluctuating with the wave from high to low power).
@@ -168,11 +166,14 @@ blue are regions of low power](wave-interference)
 
 There are four knobs we can turn to achieve our desired **interference pattern**,
 which can be broken into wave properties and emitter geometry:
+
 **Wave properties**
+
 1. Frequency $f$ of each wave
 2. Phase $\phi$ of each wave
 
 **Emitter geometry**
+
 1. Relative position of sources
 2. Number of sources
 
@@ -183,9 +184,9 @@ animation](http://zonalandeducation.com/mstm/physics/waves/interference/twoSourc
 
 A [phased array](https://en.wikipedia.org/wiki/Phased_array) is the application of this simple principle to its extreme,
 arranging highly dense transmitters of EM waves (though all waves work) and carefully offsetting each
-waves phase to direct a beam with extremely high precision. For example, [SpaceX's
+wave's phase to direct a beam with extremely high precision. For example, [SpaceX's
 Starlink](https://youtu.be/qs2QcycggWU?si=4aYaz2lPTGD15vss)
-build some of the best phased arrays in the world, enabling to the Earth dish to
+builds some of the best phased arrays in the world, enabling the Earth dish to
 aim at a Satellite whizzing past it at 7.6km/s. 
 
 ![Phased array directing a wavefront by controlling the phase of each antenna
@@ -193,16 +194,16 @@ source. Notice how the bottom source emits its wave first, followed by the 2nd
 to the bottom... all the way to the top](phased-array-animation)
 
 For this project, we'll be building an **acoustic** phased array. This is a
-simple a phased array that produces waves in the human audible range of
+phased array that produces waves in the human audible range of
 20Hz-20kHz. An initial idea we might have, then, is to arrange a series of
 speakers into a phased grid. This, however, would not work due to something
 known as the [diffraction
 limit](https://en.wikipedia.org/wiki/Diffraction-limited_system) of our system. 
 
 The wavelength $\lambda$ of a wave is set by its frequency and speed through the
-simple relationship $c = f \times \lambda$, where $c$ is speed and $f$ if frequency. Sound
+simple relationship $c = f \times \lambda$, where $c$ is speed and $f$ is frequency. Sound
 waves travel through the air at `343m/s` at `20°C` (faster at higher temps). At
-20KHz, this makes the wave $\lambda = \frac{c}{f} = 0.01715m = 17mm$. This isn't
+20kHz, this makes the wave $\lambda = \frac{c}{f} = 0.01715m = 17mm$. This isn't
 *terrible*. We could plausibly 
 
 TODO: math
@@ -259,7 +260,7 @@ channel using PIO pins and shift registers.
 
 {{begin dropdown Relationship to other coursework}}
 Optics calculations in 6.2540, a Nanofabrication class I'm taking this semester,
-inspired the idea for a phased array. Spectroscropy, photolithography, and
+inspired the idea for a phased array. Spectroscopy, photolithography, and
 almost everything nano revolves around exploiting critical distances of
 constructive / destructive interference, which is one of the core principles of
 this prospective project.
@@ -278,7 +279,7 @@ audio input from a microphone.
 1. [Explanation of ultrasonic speaker
    arrays](https://www.youtube.com/watch?v=0NwX8F1YZIc&t=2s) (parametric
    speakers)
-1. [Nonlinear accoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics)
+1. [Nonlinear acoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics)
 1. [Parametric speakers](https://en.wikipedia.org/wiki/Parametric_array)
 1. [Open source paper with
    implementation](https://ieeexplore.ieee.org/document/8094247)
@@ -299,7 +300,5 @@ audio input from a microphone.
    or
    [TB67H451AFNG](https://www.digikey.com/en/products/detail/toshiba-semiconductor-and-storage/TB67H451AFNG-EL/16572546)
    H-bridge drivers - $1.69 * 61 
-1. [XIAO RP2040](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) - $4
-   * 1
-1. 
+1. [XIAO RP2040](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) - $4 × 1
 

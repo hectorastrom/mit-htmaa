@@ -84,14 +84,17 @@ const sizeClasses = {
 // Insert images with ![caption](img_path "w=1/2 fit pos=top")
 // -> {href=img_path, title="w=1/2 fit pos=top", text="caption"}
 //   w=    overall frame size (1/4, 1/2, 1)
-//   fit   show the whole photo, bars fill the rest of the window (default: crop to fill)
+//   fit   show the whole photo, bars fill the rest of the window (default)
+//   fill  crop to fill the frame instead (also implied by pos=)
 //   pos=  which part of a cropped photo shows: top, left, "30% 20%", ... (default: center)
-const parseOpts = (title = "") => ({
-  // regex matching
-  cls: sizeClasses[title.match(/\bw=(\S+)/)?.[1] ?? "1"],
-  fit: /(^|\s)fit(\s|$)/.test(title),
-  pos: title.match(/\bpos=(.+?)(?=\s+(?:w=|fit\b)|$)/)?.[1],
-});
+const parseOpts = (title = "") => {
+  const pos = title.match(/\bpos=(.+?)(?=\s+(?:w=|fit\b|fill\b)|$)/)?.[1];
+  return {
+    cls: sizeClasses[title.match(/\bw=(\S+)/)?.[1] ?? "1"],
+    pos,
+    fit: !pos && !/(^|\s)fill(\s|$)/.test(title),
+  };
+};
 
 // Stable pseudo-random tilt in [-2, 2] degrees, seeded by the image path
 // Works by hashing path to image char by char with a polynomial rolling hash:

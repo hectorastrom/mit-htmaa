@@ -1,16 +1,16 @@
 ---
 title: Week 5
-post-created: 10-11-2026
-post-updated: 10-11-2026
+post-created: 2026-10-11
+post-updated: 2026-10-11
 source: https://academy.cba.mit.edu/classes/electronics_design/index.html
 ---
 # Overview
 The goal of this week was to design a PCB around a microcontroller. This could
 be toward your final project (like my result below), or standalone.
 
-Coming in with electronics, but no PCB-design, experience, I was excited to
+Coming in with electronics, but no PCB-design experience, I was excited to
 learn KiCad and begin assembling the atomic circuit that will drive each
-ultrasonic transmitter for me [final project](final-project.md)
+ultrasonic transmitter for my [final project](final-project.md).
 
 ## Result
 Image of result...
@@ -36,7 +36,7 @@ other students in the class made that I found to be *astonishing*.
     1. PCBs are fabricated on a mill with a `0.4mm` precision, so smallest distance
        between traces must exceed `0.4mm`
     1. Traces should be kept to above `0.4mm` as well, not because they can't be
-       thinner (bit can cut around traces) but because they'd be too fragile. At
+       thinner (the bit can cut around traces) but because they'd be too fragile. At
        minimum keep `>0.25mm`
     1. Holes must be at least `0.8mm`, but vias come in two sizes of `0.83mm`
        and `1.5mm`
@@ -68,8 +68,8 @@ need to drive one hundred transmitters at once.
 As a first step for this week, I completed the Getting Started tutorial in
 KiCad. 
 {{group w=1 | Tutorial PCB: a battery powered LED!}}
-![tutorial-pcb](tutorial-pcb "fit")
-![alt text](3d-tutorial-pcb.png)
+![](tutorial-pcb "fit")
+![](3d-tutorial-pcb.png)
 {{end group}}
 
 {{dropdown Below are the notes I took for the tutorial}}
@@ -122,12 +122,12 @@ account to download the PCB). It looked like this when I imported it into KiCad:
 
 ![bitluni ultrasonic phased array (not mine)](bitluni-array "fit")
 
-This array notably drove each transmitters with a
+This array notably drove each transmitter with a
 [TC78H621FNG](https://www.mouser.com/en/ProductDetail/Toshiba/TC78H621FNGEL?qs=MLItCLRbWsx0NkUdPMzKsw%3D%3D&gad_campaignid=22029640942&gbraid=0AAAAADn_wf14kbLDWkagQZ8sR8bLJcgLB),
 a dual-bridge motor driver up to `18V`. Power on each transmitter scales with the
 square of voltage, so there's a lot to gain by driving them at high voltage. So
 we need something to kick up the voltage from digital (3.3V) to something as
-close to the `Vpp` tolerance of my transmitters: that part is known as a
+close to the `Vpp` tolerance of my transmitters: that part is known as an
 H-bridge driver IC. These ICs toggle between `0V` and `V_supply`, and must be
 supplied with the high end voltage from some external source. For now, and
 perhaps for my final project, I will use a variable power supply (fixed) to
@@ -159,12 +159,12 @@ work great!
 > [hello.TB67H451.RP2040](https://academy.cba.mit.edu/classes/output_devices/H-bridge/hello.TB67H451.RP2040)
 > board in the Output Devices week around this driver.
 > 
->  Whatever the driver we choose, it's important we select all the
+> Whatever the driver we choose, it's important we select all the
 > same driver to keep a consistent $t_{pd}$ across all transmitters.
 
 ![DRV8251A Pinout](DRV8251A)
 
-Each DRV is 8-pin, with two inputs signals (40kHz waves, phase shifted) and
+Each DRV is 8-pin, with two input signals (40kHz waves, phase shifted) and
 outputs, up to 45V. They recommend placing a `0.1uF` ceramic capacitor
 (recommended X5R and X7R types) between
 power and ground per H-bridge, there to supply the fast current spikes on rising

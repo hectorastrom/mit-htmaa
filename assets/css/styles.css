@@ -585,6 +585,18 @@ pre {
 #post-body blockquote > :first-child { margin-top: 0; }
 #post-body blockquote > :last-child { margin-bottom: 0; }
 
+/* Tables (GFM): centered, light rules, accent header underline */
+#post-body table {
+    margin: 1.2rem auto;
+    border-collapse: collapse;
+    text-align: center;
+}
+#post-body th, #post-body td {
+    padding: 0.4rem 1.2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+#post-body th { border-bottom: 2px solid #ff746c; }
+
 /* Dropdowns ({{dropdown}}): native <details>, same accent as callouts */
 #post-body details.dropdown {
     margin: 1.2rem 0;

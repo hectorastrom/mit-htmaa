@@ -29,6 +29,9 @@ DROPDOWN  (collapsible, closed by default; body is full markdown)
   - anything
   {{end dropdown}}
 
+STRIKETHROUGH
+  --crossed out text--  (~~text~~ also works)
+
 HINDSIGHT NOTE  (inline, where the old claim is; shows a † and moves the note below its paragraph)
   ...should just work{{later Sep 26 | It did not. Needed a 1MΩ pull.}}, so...
   Date optional: {{later | ...}} uses post-updated. Markdown works inside.

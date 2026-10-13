@@ -195,6 +195,24 @@ const mathInline = {
 };
 marked.use({ extensions: [mathBlock, mathInline] });
 
+// ===== Strikethrough =========================================================
+
+// --text-- renders as <del>. Needs non-space just inside both pairs, so a
+// spaced " -- " dash or a lone --flag is left alone
+const strike = {
+  name: "strike",
+  level: "inline",
+  start: (src) => src.indexOf("--"),
+  tokenizer(src) {
+    const m = src.match(/^--(?=[^\s-])([^\n]*?[^\s-])--(?!-)/);
+    if (m) return { type: "strike", raw: m[0], text: m[1], tokens: this.lexer.inlineTokens(m[1]) };
+  },
+  renderer({ tokens }) {
+    return `<del>${this.parser.parseInline(tokens)}</del>`;
+  },
+};
+marked.use({ extensions: [strike] });
+
 // ===== Image renderer (photos + video embeds) ================================
 
 // Drive / YouTube links in ![caption](url) become click-to-play video embeds

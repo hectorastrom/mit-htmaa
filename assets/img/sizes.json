@@ -87,7 +87,16 @@
   "week-5/3d-tutorial-pcb": [1962, 1048],
   "week-5/bitluni-array": [540, 1308],
   "week-5/bulk-capacitance": [1470, 682],
+  "week-5/double-vpp-hbridge": [1690, 578],
+  "week-5/driver-symbol": [1194, 730],
   "week-5/DRV-external": [1400, 248],
-  "week-5/DRV8251A": [1774, 1380],
-  "week-5/tutorial-pcb": [1366, 1182]
+  "week-5/half-bridge-sketch": [2040, 2120],
+  "week-5/n12v-full-bridge": [1190, 870],
+  "week-5/neil-demo-TB67": [1049, 1529],
+  "week-5/p12v-full-bridge": [1270, 878],
+  "week-5/schematic-excalidraw": [2080, 2120],
+  "week-5/single-tx-circuit": [1050, 898],
+  "week-5/TB67H451AFNG": [892, 620],
+  "week-5/tutorial-pcb": [1366, 1182],
+  "week-5/XIAO-symbol": [1022, 1032]
 }

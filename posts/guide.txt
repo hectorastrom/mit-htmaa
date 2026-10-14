@@ -29,6 +29,12 @@ DROPDOWN  (collapsible, closed by default; body is full markdown)
   - anything
   {{end dropdown}}
 
+HIDE  (section is skipped when rendering, but stays in the .md)
+  {{hide}}
+  ### Peer highlights
+  ...
+  {{end hide}}
+
 STRIKETHROUGH
   --crossed out text--  (~~text~~ also works)
 

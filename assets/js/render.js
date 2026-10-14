@@ -472,7 +472,10 @@ const joinWrappedRows = (src) => {
   return out.join("\n");
 };
 
-const preprocessed = joinWrappedRows(body)
+// {{hide}} ... {{end hide}}: drop a section entirely (kept in the .md for later)
+const preprocessed = joinWrappedRows(
+  body.replace(/\{\{\s*hide\s*\}\}[\s\S]*?\{\{\s*end hide\s*\}\}/gi, ""),
+)
   .replace(
     /\{\{\s*start HTML\s*\}\}([\s\S]*?)\{\{\s*end HTML\s*\}\}/gi,
     (_, html) => stash(html),

@@ -1,7 +1,7 @@
 ---
 title: Week 5
 post-created: 2026-10-11
-post-updated: 2026-10-11
+post-updated: 2026-10-14
 source: https://academy.cba.mit.edu/classes/electronics_design/index.html
 ---
 # Overview
@@ -18,11 +18,12 @@ transmitter is driven by a motor driver at 12V. The XIAO produces differential
 square waves to feed to each input of the driver, doubling the effective
 Vpp.](2d-complete)
 
+{{hide}}
 ### Peer highlights
 This section is meant to highlight some of the projects from this week that
 other students in the class made that I found to be *astonishing*. 
-
 1. 
+{{end hide}}
 
 ## Learnings
 - PCB design is iterative
@@ -547,7 +548,30 @@ to use.
 
 ![3.3V pulled from XIAO to VREF on TB67s](3p3V "w=1/2")
 
-While I don't see a clear solution to this board, I think with enough 0 Ohm
+One more thing: the `3V3` pin on the `XIAO` symbol was designated as a "Power Input"
+pin, meaning KiCad expects that XIAO is *sourcing* `3.3V` from elsewhere. This
+is *not* correct. The [XIAO RP2040
+schematic](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/Seeed-Studio-XIAO-RP2040-v1.3.pdf)
+and [XIAO SOM package
+datasheet](https://files.seeedstudio.com/wiki/XIAO/Seeed-Studio-XIAO-Series-SOM-Datasheet.pdf)
+show this not to be the case. This figure on page 26 of the XIAO SOM datasheet
+shows a [XC6206](https://product.torexsemi.com/system/files/series/xc6206.pdf)
+sitting between the `5V` USB and `3.3V` pin. The XC6206's job is to be a
+controllable voltage regulator, outputting anything from `1.2V-5.0V` in `0.1V`
+increments. In this case, we know that output to be `3.3V`. One
+[forum](https://forum.seeedstudio.com/t/xiao-esp32c3-powering-with-3-3v-pin/276886)
+discussed using this `3V3` pin as an input, but this is a special configuration. 
+
+![XIAO outputs (not inputs!!) 3.3V on its 3.3V pin. In specific configurations (e.g. no other
+power), it can output 3.3V, but this is atypical.](xiao-3v3-output.png)
+
+This disagrees with the symbol pin assignment we were given in the fablab
+libraries, and should be corrected. 
+
+![Must change XIAO symbol so that 3V3 is a Power Output pin for this to be a
+driven net](XIAO-power-input). 
+
+I don't see a clear solution to wiring this board, but *maybe* with enough 0 Ohm
 resistors jumping over traces, it might just be possible to do this...{{later | No... there's no way}}
 
 > 2. Informed Pessimism
@@ -746,7 +770,17 @@ We'll try this now.
 ![Making a new footprint called R_1206_Jumper. Started by duplicating R_1206. Set explicit jumper between pads
 1 and 2 in the Footprint Properties > Jumpers](jumper-footprint.png)
 
-I then updated all footprints in my PCB editor by value = 0
+I then updated all footprints in my PCB editor by value = 0. One disadvantage of
+editing solely the footprints, and not the underlying symbol, is that each time
+I try to "Update PCB from Schematic" it'll try to replace those symbols. To
+resolve this, we Find and Replace on `Value = 0` in the schematic to the new
+jumper footprints. {{later Oct 14 | Later on I found that PCM_fab library
+actually had a component called `Jumper_1206` made, so I updated the schematic
+and layout references to that one instead.}}{{later Oct 14 | NVM: I reverted
+that. The `Jumper_1206` fablab-provided footprint didn't add the jumper group,
+so our missing connection errors returned. I fixed this by adding the jumper
+group to that one as well, but also by reverting back to the `R_1206_Jumper`:
+the one I made}}
 ![Updating all R_1206 footprints to new jumper](updating-all-jumpers.png)
 
 Beautiful! That brought all Unconnected Items to 0: so it was just that my

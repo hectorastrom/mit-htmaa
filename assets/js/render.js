@@ -449,7 +449,30 @@ const fusionEmbed = (url) => {
   return `<div class="fusion-embed" data-src="${src}"><button type="button" aria-label="View CAD" title="View CAD"><img src="assets/img/fusion-logo.svg" alt=""></button></div>`;
 };
 
-const preprocessed = body
+// Fix: md tables sensitive to auto-wrapping
+// Table rows hard-wrapped by an editor (e.g. at 80 chars): a row starts with `|`
+// and isn't finished until a line ends in an unescaped `|`, so glue the
+// continuation lines back on. Fenced code is left alone.
+const joinWrappedRows = (src) => {
+  const out = [];
+  let fence = false;
+  let row = null; // table row being accumulated
+  for (const line of src.split("\n")) {
+    if (row === null && /^\s*(```|~~~)/.test(line)) fence = !fence;
+    if (fence) { out.push(line); continue; }
+    if (row !== null) {
+      // a blank line ends the table: give up on the unterminated row
+      if (!line.trim()) { out.push(row, line); row = null; continue; }
+      row += " " + line.trim();
+    } else if (/^\s*\|/.test(line)) row = line.trimEnd();
+    else { out.push(line); continue; }
+    if (/(^|[^\\])\|$/.test(row)) { out.push(row); row = null; }
+  }
+  if (row !== null) out.push(row);
+  return out.join("\n");
+};
+
+const preprocessed = joinWrappedRows(body)
   .replace(
     /\{\{\s*start HTML\s*\}\}([\s\S]*?)\{\{\s*end HTML\s*\}\}/gi,
     (_, html) => stash(html),

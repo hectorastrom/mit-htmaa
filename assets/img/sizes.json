@@ -145,5 +145,7 @@
   "week-5/vm-jumper-problem": [1212, 1232, "0C1425", "1B1624", "191625", "041326"],
   "week-5/vm-jumper-schematic": [600, 540, "F2F0EC", "EFEFEB", "F2F0EC", "F2F2CE"],
   "week-5/wow-cat": [220, 223, "4F3D2C", "493723", "5C564D", "8B6E4A"],
+  "week-5/xiao-3v3-output": [1346, 1134, "FFFFFF", "FFFFFF", "FFFFFF", "FDFDFD"],
+  "week-5/XIAO-power-input": [2018, 1076, "393838", "3D3C3B", "737271", "363636"],
   "week-5/XIAO-symbol": [1022, 1032, "F3F1EE", "F4F2EE", "F3F1EE", "F4F2EE"]
 }

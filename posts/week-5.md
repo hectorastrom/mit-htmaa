@@ -13,7 +13,10 @@ learn KiCad and begin assembling the atomic circuit that will drive each
 ultrasonic transmitter for my [final project](final-project.md).
 
 ## Result
-Image of result...
+![Final result: a 4-source linear ultrasonic phased array. Each 40kHz
+transmitter is driven by a motor driver at 12V. The XIAO produces differential
+square waves to feed to each input of the driver, doubling the effective
+Vpp.](2d-complete)
 
 ### Peer highlights
 This section is meant to highlight some of the projects from this week that
@@ -22,8 +25,9 @@ other students in the class made that I found to be *astonishing*.
 1. 
 
 ## Learnings
-
-## Remaining todo
+- PCB design is iterative
+- You must be very persistent: it's a puzzle, and there *is* a solution
+- Excalidrawing a block diagram beforehand is a good first step
 
 ---
 
@@ -502,13 +506,12 @@ Time to lay this out as a PCB. Four important constraints to bear in mind:
 1. Holes come in two sizes: `0.83mm` and `1.5mm`
 
 With those design constraints in mind, we can set these up in KiCad with File >
-Board Setup > Design Rules. 
+Board Setup > Design Rules. {{later | I actually want to play on the safe side and make traces a bit wider,
+so I later raised the minimum track width to `0.4mm`. I also had to update the
+track width in the Net Class settings from the default `0.25mm`}}
 
 ![Design Constraints](design-constraints.png)
 
-{{later | I actually want to play on the safe side and make traces a bit wider,
-so I later raised the minimum track width to `0.4mm`. I also had to update the
-track width in the Net Class settings from the default `0.25mm`}}
 
 ![Net class settings](net-classes.png)
 
@@ -650,7 +653,8 @@ I repeated the same schematic change as for the GND jumpers, but this time on
 `VM` in the sheet. 
 
 ![](vm-jumper-schematic "w=1/2")
-{{later | Look closely at the above photo: I thought I tied both ends to `VM`,
+
+Schematic done.{{later | Look closely at the above photo: I thought I tied both ends to `VM`,
 but the green square on the wire indicates a dangling connection, so I forget to
 link the two together! Make sure we get green circles next time.}}
 
@@ -661,7 +665,7 @@ underlying schematic component when you try to Update PCB From Schematic*
 ![New set of jumpers to connect VM->PWR_VM across drivers. Turns out the 0-10
 Ohm optional resistors (there to limit current spikes on the transducers and drivers, a small
 problem) became indispensable in this design, since it gave me little "tunnels"
-to cut through with my traces where I would otherwise need more jumpers](vm-jumpers)
+to cut through with my traces where I would otherwise need more jumpers](vm_jumpers)
 
 > **NOTE:** Had to ensure Zone > Remove Islands was set to "Area Limit" (`10mm^2`) instead
 > of "Everywhere" so that zone filled in correctly. 
@@ -688,13 +692,108 @@ which changes our circuit dynamics. The only solution, it seems, is to force
 each jumper to cross at most one trace, by doubling our jumper count... I don't
 look forward to this. 
 
-TODO: come back tmr
+...next day
+
+I see the fix...
+
+![If I move each of these jumpers from the two wire sections to the single wire
+sections BEHIND each transmitter, it's possible we could solve a lot of these
+without any additional jumpers](clearance-fix)
+
+We cannot, however, place resistors UNDER the transmitters, since those are
+physical parts. This would be caught by the "Courtyards Overlap" DRC.
+
+![Rerouting VM jumpers complete](reroute-vm-jumpers)
+
+We have more separation violations for the `GND->PWR_GND` jumpers as well, which
+try to span two traces (the differential pair signals out of the XIAO). 
+
+![More separation violations](gnd-separation-violation)
+
+I don't see a clever way to go "around the back" anywhere here to avoid using
+two sets of resistors. God... if only we had wider resistors. 
+
+I take that back! What if we ran across the central `PWR_GND` `9` pad, then
+jumped over that single `3.3V` trace for each of them 
+
+{{group w=1/2 | All set with separation violations!}}
+![](done-separation-violation)
+![](mischevious)
+{{end group}}
+
+Since we previously put both sides of a `PWR_VM` jumper to `PWR_VM` in the
+schematic, KiCad expects us to make that connection explicit. But the *whole
+reason* we added that jumper was so that we could bridge `PWR_VM` across
+`PWR_GND` which got in the way! So I have no way to bring `PWR_VM` source to the
+other side as well, otherwise I would have done that from the start
+
+![KiCad complains of a "Missing Connection" between PWR_VM on two sides of a 0
+Ohm jumper](broken-net-jumper.png)
+
+This is a problem stemming from KiCad not understanding that *this resistor
+doesn't change the net*. It doesn't know that this resistor is 0 Ohm, so it
+expects explicit connections to the same net on both sides. This has worked for
+other jumpers because we have a net originating from two opposite sides of the
+board and bridging together, but it won't work here.
+
+One solution is to build a custom footprint called
+R_1206_Jumper that adds an explicit jumper pad group to tie pads 1 and 2
+together. Then we can manually replace all jumpers with this new footprint in
+the PCB editor. 
+
+We'll try this now. 
+
+![Making a new footprint called R_1206_Jumper. Started by duplicating R_1206. Set explicit jumper between pads
+1 and 2 in the Footprint Properties > Jumpers](jumper-footprint.png)
+
+I then updated all footprints in my PCB editor by value = 0
+![Updating all R_1206 footprints to new jumper](updating-all-jumpers.png)
+
+Beautiful! That brought all Unconnected Items to 0: so it was just that my
+jumpers had ostensibly different nets on either side, when in reality we knew we
+were using them as jumpers.
+
+> 5. Success and Fulfillment
+
 
 | Error | Fix |
 |------------------|-------------------|
 | Missing Connections |  Add connections... |
-| Min separation violation | --We had set our min separation for `0.4mm`, between traces and components. Each time we have a resistor bridge 2 sets of traces (which happens 8 times) we get a violation of going under this distance, down to around `0.2mm`. This makes sense: each 1206 resistor is `0.12in` long, spanning `2 * 0.4mm` traces, separated by an additional `0.4mm`-- |
+| Min separation violation | `1206` resistors, which are `0.12in` long, cannot span two `0.4mm` traces separated by `0.4mm` without their copper pads being `<0.4mm` to the traces, which violates a design constraint. Above, we found clever paths that only jumped a single wire. |
+| Unconnected items | Created a new `R_1206_Jumper` component with jumper group on pad pins, then replaced all 0 Ohm `R_1206` footprints with these |
 
+## Finishing touches
+0 errors, but 22 warnings remain. These warnings concern unconnected traces and
+clipped text. 
+
+| Warning | Fix |
+| Track has unconnected end | These happened mainly along the long traces running behind the transmitters. Some of these could be solved by inspecting with `U` where the connections end, then just redrawing the trace. However, a lot just remained even though traces were visibly connected? |
+| Isolated copper fill | No idea what causes this - **unresolved** |
+| Silkscreen clearance | Manually drag around silkscreen until they're not under traces |
+
+Warnings are... warnings. So I left most of them be for now. I want to complete
+this design. Final touch I'll add are some mounting holes around the exterior.
+We've already got the `GND` zone throughout.
+
+![M3 mounting holes. I used the "Draw Orthogonal Dimensions" tool to match the
+distance from each hole to the edges, on a `0.5mm` coarse grid](m3-holes)
+
+I rounded up the `Edge.Cuts` rectangle size to a clean `80mm x 80mm`, then
+rounded each corner with a `2mm` filet.  
+
+## Conclusion
+And that's it!!! I'm sure there will be plenty more to iterate on this board.
+After all, I've yet to write any software, measure the ICs current and power
+demands, think through the phased array math, mill and see where failure modes
+lie, tried to solder more than 1 of these `R_1206`'s, etc. This won't be the
+last time I see this board.
+
+{{group w=1 | Completed PCB design!}}
+![](2d-complete.png)
+![](3d-complete.png)
+{{end group}}
+
+This was at least 25 hours of work... but it was a ton of fun!
 
 ---
 
@@ -715,4 +814,4 @@ TODO: come back tmr
 ---
 
 # Artifacts
-Accumulate download links to all files here...
+

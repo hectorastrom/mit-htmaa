@@ -16,7 +16,7 @@ ultrasonic transmitter for my [final project](final-project.md).
 ![Final result: a 4-source linear ultrasonic phased array. Each 40kHz
 transmitter is driven by a motor driver at 12V. The XIAO produces differential
 square waves to feed to each input of the driver, doubling the effective
-Vpp.](2d-complete)
+Vpp.](linear-phased-array-final.svg)
 
 {{hide}}
 ### Peer highlights

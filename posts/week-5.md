@@ -506,6 +506,12 @@ Board Setup > Design Rules.
 
 ![Design Constraints](design-constraints.png)
 
+{{later | I actually want to play on the safe side and make traces a bit wider,
+so I later raised the minimum track width to `0.4mm`. I also had to update the
+track width in the Net Class settings from the default `0.25mm`}}
+
+![Net class settings](net-classes.png)
+
 Starting to route:
 
 ![Ratsnest](ratsnest.png)
@@ -523,7 +529,172 @@ conceptually in my head. The ratsnest is *better*, but it's still *kinda
 tangled*. I have never done this before, so I'm curious what will happen when I
 just start routing wires: is there a single-layer solution here? 
 
+> 1. Uninformed Optimism
+
 ![Disentangled, unrouted board](disentangled.png)
+
+## Iteration Cycles
+
+Another problem with the schematic: I set VREF as 5V on the H-bridges, thinking
+that the GPIO pins operated at the same voltage as the XIAO USB voltage.
+However, the GPIO pins operate at 3.3V! Thankfully, the XIAO exposes a 3.3V connection that
+we can pull out to use as `VREF`. This kills two birds with one stone, since I
+have no idea how we'd get the 5V from USB out of the XIAO if that's what we had
+to use. 
+
+![3.3V pulled from XIAO to VREF on TB67s](3p3V "w=1/2")
+
+While I don't see a clear solution to this board, I think with enough 0 Ohm
+resistors jumping over traces, it might just be possible to do this...{{later | No... there's no way}}
+
+> 2. Informed Pessimism
+
+![The easy routing done](easy-routing.png)
+
+I no longer believe this is possible with just 1 layer. Neil *did* say that
+two-sided is fine, I just know I'm making my life harder next week when I
+actually have to *make* this thing. Easy to play around now in KiCad when I have
+no intuition for how difficult this thing will be to solder. 
+
+> 3. Valley of Despair
+
+... but I have to try a little longer. I haven't even employed my 0 Ohm jumpers
+yet, which however "hacky" they feel will be *much* easier than cutting vias or
+dealing with a 2 layer mill job. Just watch how [this
+pro](https://www.youtube.com/watch?v=2MVelC0jOSw) does it... there's a lot to 2
+layer boards. 
+
+One big change that will help this routing is flipping the order of the
+transducers so that U1 + LS1 (first pair driver + speaker) is at the
+bottom—where D0 and D1 GPIOs are—and U4 + LS4 are at the top.
+
+> Tidiness in KiCad: I feel like there are a lot of operations that can
+> introduce small sloppy errors, like teeny floating traces I forgot to delete
+> or relative spacing differences between a repeating module (like my U + LS
+> pair here). I wonder what ways professionals mitigate these tiny errors?
+
+![Testing a single 0 Ohm jumper: it looks like we can cross two 0.4 spaced
+traces, which is really good](jumper.png "w=1/2")
+
+*a little while later...*
+
+This is turning out to be a lesson in persistence: you just *gotta want it* and
+all the sudden the solution is revealing itself, from feeling completely
+hopeless a couple hours ago.
+
+![Traces can always take the long-way-round, too](long-way-round "w=1/2")
+
+> 4. Informed Optimism
+
+I'm noticing that a lot of tidying can be done ex post facto. This certainly is
+an iterative process.
+
+*TIP: if you click a pin in the schematic it zooms to it in the layout,
+and vice-versa*
+
+Here was my first instance of using a jumper: I needed a way to connect
+`PWR_GND` and `GND` on the XIAO, but both the internal path (traveling under the
+XIAO) and the external path (going around the XIAO) were blocked. Thus, we
+needed a jumper from 13-15
+{{group | Pins 13 and 15 needed to connect, but there was no way to bring a trace
+between them. Left = schematic. Right = layout}}
+![](jumper-1-schematic)
+![](jumper-1.png)
+{{end group}}
+
+This works because a 0 Ohm resistor acts just like a wire, but has some
+insulated space in the middle that can span a trace without touching it. 
+
+I need to connect the remaining grounds. One issue is that KiCad treats
+resistors as building new nets, because it doesn't *actually know* that the
+resistor is 0 Ohm. Therefore, the `PWR_GND` and `GND` I just connected are
+considered separate nets, and KiCad won't suggest us to build traces from
+`PWR_GND` on each driver to the more-accessible `GND` pad we just jumped to.
+
+![Remaining pads to connect: all the GNDs need to be tied together, so I'll need
+three more jumpers](gnd-net)
+
+The solution is to tell KiCad that the jumper is part of the same net by
+**setting both sides of the resistor to PWR_GND** in the schematic. 
+
+{{group | Before and after: telling KiCad that this is a jumper part of the same
+net, not a resistor}}
+![](jumper-1-schematic)
+![](jumper-1-fixed-schematic)
+{{end group}}
+
+Now everything appears as part of the same net :D
+
+![Shared net between PWR_GND and GND](shared-net-gnd.png)
+
+*TIP: `Cmd + 4` in schematic editor does the same thing as `U` in layout editor,
+expanding a selection to all its connections*
+
+Just have to add some more jumpers between each drivers `GND` pad and `PWR_GND` connection.
+
+![Jumpers for drivers](driver-jumpers.png)
+
+Since we have four copies of this sheet, this created 4 new jumpers for our
+layout. I only expect to need three.
+
+![Getting much closer: GND jumpers complete for drivers](gnd-jumpers-done.png)
+
+
+I forgot about `VM` power to all the drivers, so we need another set of 4
+jumpers to make this happen. There should be a jumper connection between driver
+`VM` -> `PWR_VM`
+
+![Need VM jumpers](vm-jumper-problem.png)
+
+I repeated the same schematic change as for the GND jumpers, but this time on
+`VM` in the sheet. 
+
+![](vm-jumper-schematic "w=1/2")
+{{later | Look closely at the above photo: I thought I tied both ends to `VM`,
+but the green square on the wire indicates a dangling connection, so I forget to
+link the two together! Make sure we get green circles next time.}}
+
+*TIP: don't rename silk screen references until the end, because changing the
+reference (which I thought was just a visible label) breaks the link to the
+underlying schematic component when you try to Update PCB From Schematic*
+
+![New set of jumpers to connect VM->PWR_VM across drivers. Turns out the 0-10
+Ohm optional resistors (there to limit current spikes on the transducers and drivers, a small
+problem) became indispensable in this design, since it gave me little "tunnels"
+to cut through with my traces where I would otherwise need more jumpers](vm-jumpers)
+
+> **NOTE:** Had to ensure Zone > Remove Islands was set to "Area Limit" (`10mm^2`) instead
+> of "Everywhere" so that zone filled in correctly. 
+
+## DRC
+
+Things are ostensibly routed. At the status at the bottom it says "Unrouted:
+10", so I'm definitely missing something. I figured I'd use the DRC as a tool to
+reveal what those are.
+
+![DRC results after initial routing - not awesome](drc-results-1)
+
+Our first DRC results were not kind to us. We know that these are solvable
+constraints, however, and we'll take them one by one.
+
+There's also an "Unconnected Items" tab that reveals what's left to connect.
+
+The biggest problem was a min separation violation. Our min separation is
+necessarily `0.4mm`, since any two pieces of copper must be separated by at
+least the size of the mill bit. I got 8 min separation violations: one each time
+a R1206 tries to jump over 2 `0.4mm` traces side-by-side. While there are bigger
+resistor sizes, such as R2010, the lab only stocks those at 0.25 Ohm (not 0 Ohm)
+which changes our circuit dynamics. The only solution, it seems, is to force
+each jumper to cross at most one trace, by doubling our jumper count... I don't
+look forward to this. 
+
+TODO: come back tmr
+
+| Error | Fix |
+|------------------|-------------------|
+| Missing Connections |  Add connections... |
+| Min separation violation | --We had set our min separation for `0.4mm`, between traces and components. Each time we have a resistor bridge 2 sets of traces (which happens 8 times) we get a violation of going under this distance, down to around `0.2mm`. This makes sense: each 1206 resistor is `0.12in` long, spanning `2 * 0.4mm` traces, separated by an additional `0.4mm`-- |
+
 
 ---
 
@@ -537,9 +708,9 @@ just start routing wires: is there a single-layer solution here?
 - All ultrasonic transmitters are ordered (the most specialized part), slated to
   arrive by November 20th. 
 - More theory added on the physics principles underlying the project
-- The work above will be big ^^
-
----
+- CAD: 3D model of ultrasonic transmitters
+- CAD: 2D hexagonal bundle 
+- This week's work will also massively contribute
 
 ---
 

@@ -22,3 +22,27 @@ venv/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# KiCad temporary and backup files
+*.bak
+*.bck
+*.000
+*-backups/
+*-cache
+*.lck
+~*.lck
+fp-info-cache
+_autosave-*
+\#auto_saved_files#
+*-save.kicad_pcb
+*.kicad_pcb-bak
+*.kicad_sch-bak
+# Big history file
+**/.history/
+
+
+# Local user settings (window layout, view state)
+*.kicad_prl
+
+# Generated netlists
+*.net

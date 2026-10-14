@@ -13,6 +13,203 @@ two separated by <1m. There are two main parts to this project:
 1. Steerable acoustic phase array
 2. 3D tracking system
 
+![7-wide hexagonal bundle: each will contain a ultrasonic transmitter to make up
+the phased array](hexagonal-pattern)
+
+
+> **NOTE**: This is the final project tracking page. This is *not* a completed
+> final project, and is continuously a work in progress. Check back over the
+> semester to see how the page fleshes out.
+
+## Planning
+This section describes how I will use each week of the curriculum as a time to
+make progress toward this final project. 
+
+1. **Week 1** (planning): complete before idea
+1. **Week 2** (laser cut): complete before idea
+1. **Week 3** (embedded): side quest
+1. **Week 4** (3D scan + printing): side quest - learn 3D print and CAD better
+1. **Week 5** (electronics design): design PCB for all ultrasound transmitters
+1. **Week 6** (electronics production, PCB mill): print PCB for hex ultrasound
+   transmitters
+1. **Week 7** (CNC): sound laser hexagonal housing 
+1. **Week 8** (input devices): camera localization/tracking system
+1. **Week 9** (output devices): motor tracking from camera tracking; drive all speakers
+1. **Week 10** (wildcard week, molding/casting): 
+1. **Week 11** (mechanical, machine design): tracking mechanism, machine tilt
+1. **Week 12** (networking, communications): wireless microphone / RC controller to
+   steer? 
+1. **Week 13** (system integration)
+
+## Week-by-week Progress
+### Week 1
+Ideate heavily. Settle on sound laser as my 10th idea. 
+
+### Week 2
+Finished before my idea. CAD skills will definitely be transferable.
+
+### Week 3
+Didn't see any great way to turn this embedded week into progress toward my
+final project. Hence, I spent a good bit of time on the low-level processes:
+understanding the tool chain and limits of my processor. There will certainly be
+a big embedded component to my final project, but it will mainly come in week 9
+when we control output devices.
+
+### Week 4
+This week's challenge was to make something that cannot be made subtractively.
+The hexagonal housing for the sound laser can just as well be made on the CNC as
+the 3D printer, given we have a small enough bit for the metal pin holes on the
+hexagon. Thus, I will save the manufacturing of that part for week 7. 
+
+This week I did do substantial research toward the final project electronics,
+including ordering the parts (mainly the ultrasonic transmitters) so that they arrive in time.
+
+### Week 5
+Ordered the parts!
+
+![Order with the transmitters](transmitter-order.png "w=1/4")
+
+I found these transmitters on
+[Alibaba](https://www.alibaba.com/product-detail/40KHZ-25khz-16mm-12mm-10mm-Ultrasonic_1601126592898.html).
+I selected them for their low price, small size, and decent bandwidth.
+
+![Transmitter data sheet](D40P10-datasheet "fit" "w=1/4")
+
+Important details in this data sheet are the center frequency of 40kHz (good
+sweet spot of precision and power in air), the size (10mm can be tightly packed)
+and the bandwidth of `-6dB` (about `25%` acoustic power) at `2kHz` range, which
+isn't great but the best of the options I found. 
+
+Since this week was also PCB design, I designed a simple circuit to drive two of
+these transmitters into an array of receivers. 
+
+---
+# Theory
+
+The goal is to build a device capable of steering an acoustic beam toward a
+single person that a person standing next to them cannot hear. The content of
+that beam should be legible, either emitting some recognizable music or even
+spoken words that can be understood. 
+
+## Wave Interference
+In order to do this, we need some way to direct sound more precisely, and for
+that we'll rely on the principles of **constructive and destructive
+interference**. Sound, a mechanical wave propagating through a physical medium,
+composes additively. That is, two "pure tones" (waves of a single frequency) of
+the same frequency driven at the *same phase* (no start offset) will add together
+into a wave of the same frequency but *double* the amplitude: this is called
+**constructive interference**. On the other hand,
+two matched frequency pure tones offset by $180^\circ$ or $\pi$ radians will 
+perfectly cancel each other out into a zero amplitude wave: called **destructive
+interference**.
+
+A single speaker typically produces sound in the <20kHz range, emitted radially
+out from the source. Put two speakers side-by-side, and their individual waves
+will constructively interfere at locations where the time to reach a point is equal for the waves from both
+speakers. This creates **nodes** and **anti-nodes**, regions of zero and maximal
+power, respectively (read that again: *nodes* are points of zero power, whilst
+*anti*-nodes are points of high amplitude, fluctuating with the wave from high to low power).
+
+![Wave interference between two point sources. Red are regions of high power,
+blue are regions of low power](wave-interference)
+
+*More amazing visuals of this using water droplets
+[here](https://youtu.be/vtPPAnvJS6c?si=yetVAMcas1arcRD0&t=163).*
+
+There are four knobs we can turn to achieve our desired **interference pattern**,
+which can be broken into wave properties and emitter geometry:
+
+**Wave properties**
+
+1. Frequency $f$ of each wave
+2. Phase $\phi$ of each wave
+
+**Emitter geometry**
+
+1. Relative position of sources
+2. Number of sources
+
+More information: [2D wave interference interactive
+animation](http://zonalandeducation.com/mstm/physics/waves/interference/twoSource/TwoSourceInterference1.html)
+
+## Phased Arrays
+
+A [phased array](https://en.wikipedia.org/wiki/Phased_array) is the application of this simple principle to its extreme,
+arranging highly dense transmitters of EM waves (though all waves work) and carefully offsetting each
+wave's phase to direct a beam with extremely high precision. For example, [SpaceX's
+Starlink](https://youtu.be/qs2QcycggWU?si=4aYaz2lPTGD15vss)
+builds some of the best phased arrays in the world, enabling the Earth dish to
+aim at a Satellite whizzing past it at 7.6km/s. 
+
+![Phased array directing a wavefront by controlling the phase of each antenna
+source. Notice how the bottom source emits its wave first, followed by the 2nd
+to the bottom... all the way to the top](phased-array-animation)
+
+For this project, we'll be building an **acoustic** phased array. This is a
+phased array that produces waves in the human audible range of
+20Hz-20kHz. An initial idea we might have, then, is to arrange a series of
+speakers into a phased grid. This, however, would not work due to something
+known as the [diffraction
+limit](https://en.wikipedia.org/wiki/Diffraction-limited_system) of our system. 
+
+The wavelength $\lambda$ of a wave is set by its frequency and speed through the
+simple relationship $c = f \times \lambda$, where $c$ is speed and $f$ is frequency. Sound
+waves travel through the air at `343m/s` at `20°C` (faster at higher temps). At
+20kHz, this makes the wave $\lambda = \frac{c}{f} = 0.01715m = 17mm$. This isn't
+*terrible*. We could plausibly 
+
+TODO: math
+
+For more intuition on this, I recommend watching [this
+video](https://youtu.be/z4uxC7ISd-c?si=4aICyzPVT6IA5nVu&t=145) from `2:25-5:00`.
+
+## Parametric Speakers
+But, it turns out, there's a *crazy* solution to this diffraction limit problem.
+We know that higher frequency sound creates a tighter beam of focus. Thus, we
+might consider raising our source frequency to above 20kHz. But then how will we
+hear it? As it turns out, if we raise the power of our wave high enough, air
+itself will actually start to *break apart*, distorting our sound to reveal the
+amplitude modulated wave beneath.
+This is the core principle behind [nonlinear
+acoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics), enabling the
+creation of tightly steerable [parametric
+speakers](https://en.wikipedia.org/wiki/Parametric_array). 
+
+TODO: what's different about ours?
+
+
+MORE THINGS TO CLARIFY: 
+
+Why 40kHz transmitters specifically? Why not higher? lower? is there a physics
+reason or a practicality reason (e.g. what people make?)
+
+- Human speech ranges from 50-8000Hz
+
+## Circuit for an Ultrasonic Transmitter
+**Parts**
+- Ultrasonic transmitters
+- H-bridge to drive high voltage
+    - One per transmitter
+    - Ceramic / transmitter + multiple bulk caps to stabilize voltage changes
+- Variable PSU or high power battery pack + boost converter (if we want it portable)
+- RP2040 / MCU (RP2040 has advantages of PIO pins for extremely fast square
+  waves)
+- 74HC595 shift registers (8 channels each) to control multiple transmitters per
+  MCU pin
+
+A *transducer* is simply a device that converts one type of energy into another
+(e.g. electricity to mechanical vibrations on a piezoelectric). So an ultrasonic
+transducer is a general term. What we need for this project are specifically
+ultrasonic **transmitters**. 
+
+In order to audio modulate across all 121 elements, we could either
+amplitude modulate each input (hard) or modulate a shared VM rail (easy). So the
+36V regulator output is driven by the audio envelope. Phase shifting is done per
+channel using PIO pins and shift registers. 
+
+---
+# Design
+
 ## 3D Mock
 
 ### Ultrasonic Transmitter Model
@@ -71,194 +268,9 @@ A $9$ symmetric quantity ($4$ hexagons out each direction from center) produces 
 reach $n=7$, we thus need $7=(x-1)/2 \to x=15$. The distance must be scaled to
 $\texttt{tx\_rad} * (x-1)$, discounting the center hexagon.
 
-## Planning
-This section describes how I will use each week of the curriculum as a time to
-make progress toward this final project. 
-
-1. **Week 1** (planning): complete before idea
-1. **Week 2** (laser cut): complete before idea
-1. **Week 3** (embedded): side quest
-1. **Week 4** (3D scan + printing): side quest - learn 3D print and CAD better
-1. **Week 5** (electronics design): design PCB for all ultrasound transmitters
-1. **Week 6** (electronics production, PCB mill): print PCB for hex ultrasound
-   transmitters
-1. **Week 7** (CNC): sound laser hexagonal housing 
-1. **Week 8** (input devices): camera localization/tracking system
-1. **Week 9** (output devices): motor tracking from camera tracking; drive all speakers
-1. **Week 10** (wildcard week, molding/casting): 
-1. **Week 11** (mechanical, machine design): tracking mechanism, machine tilt
-1. **Week 12** (networking, communications): wireless microphone / RC controller to
-   steer? 
-1. **Week 13** (system integration)
-
-## Week-by-week Progress
-### Week 1
-Ideate heavily. Settle on sound laser as my 10th idea. 
-
-### Week 2
-Finished before my idea. CAD skills will definitely be transferable.
-
-### Week 3
-Didn't see any great way to turn this embedded week into progress toward my
-final project. Hence, I spent a good bit of time on the low-level processes:
-understanding the tool chain and limits of my processor. There will certainly be
-a big embedded component to my final project, but it will mainly come in week 9
-when we control output devices.
-
-### Week 4
-This week's challenge was to make something that cannot be made subtractively.
-The hexagonal housing for the sound laser can just as well be made on the CNC as
-the 3D printer, given we have a small enough bit for the metal pin holes on the
-hexagon. Thus, I will save the manufacturing of that part for week 7. 
-
-This week I did do substantial research toward the final project electronics,
-including ordering the parts (mainly the ultrasonic transmitters) so that they arrive in time.
-
-### Week 5
-Ordered the parts!
-
-![Order with the transmitters](transmitter-order.png "w=1/2")
-
-I found these transmitters on
-[Alibaba](https://www.alibaba.com/product-detail/40KHZ-25khz-16mm-12mm-10mm-Ultrasonic_1601126592898.html).
-I selected them for their low price, small size, and decent bandwidth.
-
-![Transmitter data sheet](D40P10-datasheet "fit")
-
-Important details in this data sheet are the center frequency of 40kHz (good
-sweet spot of precision and power in air), the size (10mm can be tightly packed)
-and the bandwidth of `-6dB` (about `25%` acoustic power) at `2kHz` range, which
-isn't great but the best of the options I found. 
-
-Since this week was also PCB design, I designed a simple circuit to drive two of
-these transmitters into an array of receivers. 
-
-## Background
-The goal is to build a device capable of steering an acoustic beam toward a
-single person that a person standing next to them cannot hear. The content of
-that beam should be legible, either emitting some recognizable music or even
-spoken words that can be understood. 
-
-### Wave Interference
-In order to do this, we need some way to direct sound more precisely, and for
-that we'll rely on the principles of **constructive and destructive
-interference**. Sound, a mechanical wave propagating through a physical medium,
-composes additively. That is, two "pure tones" (waves of a single frequency) of
-the same frequency driven at the *same phase* (no start offset) will add together
-into a wave of the same frequency but *double* the amplitude: this is called
-**constructive interference**. On the other hand,
-two matched frequency pure tones offset by $180^\circ$ or $\pi$ radians will 
-perfectly cancel each other out into a zero amplitude wave: called **destructive
-interference**.
-
-A single speaker typically produces sound in the <20kHz range, emitted radially
-out from the source. Put two speakers side-by-side, and their individual waves
-will constructively interfere at locations where the time to reach a point is equal for the waves from both
-speakers. This creates **nodes** and **anti-nodes**, regions of zero and maximal
-power, respectively (read that again: *nodes* are points of zero power, whilst
-*anti*-nodes are points of high amplitude, fluctuating with the wave from high to low power).
-
-![Wave interference between two point sources. Red are regions of high power,
-blue are regions of low power](wave-interference)
-
-*More amazing visuals of this using water droplets
-[here](https://youtu.be/vtPPAnvJS6c?si=yetVAMcas1arcRD0&t=163).*
-
-There are four knobs we can turn to achieve our desired **interference pattern**,
-which can be broken into wave properties and emitter geometry:
-
-**Wave properties**
-
-1. Frequency $f$ of each wave
-2. Phase $\phi$ of each wave
-
-**Emitter geometry**
-
-1. Relative position of sources
-2. Number of sources
-
-More information: [2D wave interference interactive
-animation](http://zonalandeducation.com/mstm/physics/waves/interference/twoSource/TwoSourceInterference1.html)
-
-### Phased Arrays
-
-A [phased array](https://en.wikipedia.org/wiki/Phased_array) is the application of this simple principle to its extreme,
-arranging highly dense transmitters of EM waves (though all waves work) and carefully offsetting each
-wave's phase to direct a beam with extremely high precision. For example, [SpaceX's
-Starlink](https://youtu.be/qs2QcycggWU?si=4aYaz2lPTGD15vss)
-builds some of the best phased arrays in the world, enabling the Earth dish to
-aim at a Satellite whizzing past it at 7.6km/s. 
-
-![Phased array directing a wavefront by controlling the phase of each antenna
-source. Notice how the bottom source emits its wave first, followed by the 2nd
-to the bottom... all the way to the top](phased-array-animation)
-
-For this project, we'll be building an **acoustic** phased array. This is a
-phased array that produces waves in the human audible range of
-20Hz-20kHz. An initial idea we might have, then, is to arrange a series of
-speakers into a phased grid. This, however, would not work due to something
-known as the [diffraction
-limit](https://en.wikipedia.org/wiki/Diffraction-limited_system) of our system. 
-
-The wavelength $\lambda$ of a wave is set by its frequency and speed through the
-simple relationship $c = f \times \lambda$, where $c$ is speed and $f$ is frequency. Sound
-waves travel through the air at `343m/s` at `20°C` (faster at higher temps). At
-20kHz, this makes the wave $\lambda = \frac{c}{f} = 0.01715m = 17mm$. This isn't
-*terrible*. We could plausibly 
-
-TODO: math
-
-For more intuition on this, I recommend watching [this
-video](https://youtu.be/z4uxC7ISd-c?si=4aICyzPVT6IA5nVu&t=145) from `2:25-5:00`.
-
-### Parametric Speakers
-But, it turns out, there's a *crazy* solution to this diffraction limit problem.
-We know that higher frequency sound creates a tighter beam of focus. Thus, we
-might consider raising our source frequency to above 20kHz. But then how will we
-hear it? As it turns out, if we raise the power of our wave high enough, air
-itself will actually start to *break apart*, distorting our sound to reveal the
-amplitude modulated wave beneath.
-This is the core principle behind [nonlinear
-acoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics), enabling the
-creation of tightly steerable [parametric
-speakers](https://en.wikipedia.org/wiki/Parametric_array). 
-
-TODO: what's different about ours?
-
-
-MORE THINGS TO CLARIFY: 
-
-Why 40kHz transmitters specifically? Why not higher? lower? is there a physics
-reason or a practicality reason (e.g. what people make?)
-
-- Human speech ranges from 50-8000Hz
-
-### Circuit for an Ultrasonic Transmitter
-**Parts**
-- Ultrasonic transmitters
-- H-bridge to drive high voltage
-    - One per transmitter
-    - Ceramic / transmitter + multiple bulk caps to stabilize voltage changes
-- Variable PSU or high power battery pack + boost converter (if we want it portable)
-- RP2040 / MCU (RP2040 has advantages of PIO pins for extremely fast square
-  waves)
-- 74HC595 shift registers (8 channels each) to control multiple transmitters per
-  MCU pin
-
-A *transducer* is simply a device that converts one type of energy into another
-(e.g. electricity to mechanical vibrations on a piezoelectric). So an ultrasonic
-transducer is a general term. What we need for this project are specifically
-ultrasonic **transmitters**. 
-
-In order to audio modulate across all 121 elements, we could either
-amplitude modulate each input (hard) or modulate a shared VM rail (easy). So the
-36V regulator output is driven by the audio envelope. Phase shifting is done per
-channel using PIO pins and shift registers. 
-
-
 ---
 
-{{begin dropdown Relationship to other coursework}}
+{{dropdown Relationship to other coursework}}
 Optics calculations in 6.2540, a Nanofabrication class I'm taking this semester,
 inspired the idea for a phased array. Spectroscopy, photolithography, and
 almost everything nano revolves around exploiting critical distances of
@@ -269,7 +281,7 @@ Lab 3 in 6.2050, MIT's FPGA course, revolved around SPI, UART, and processing
 audio input from a microphone. 
 {{end dropdown}}
 
-## Resources
+# Resources
 ### Inspiration
 1. [Cornell 2012 Phased Array Speaker System](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/tcj26_ecs227/tcj26_ecs227/index.html)
 1. [MidJourney full body scanner](https://www.midjourney.com/medical/blogpost)

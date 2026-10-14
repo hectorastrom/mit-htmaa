@@ -487,6 +487,16 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
     padding-left: 0.9rem;
     border-left: 2px solid rgba(0, 0, 0, 0.1);
 }
+/* "Contents" stays frozen; only the list scrolls (driven by page progress in render.js) */
+#toc { display: flex; flex-direction: column; overflow: visible; }
+#toc h2 { flex: none; }
+#toc ul {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+#toc ul::-webkit-scrollbar { display: none; }
 #toc li { position: relative; }
 #toc li.active::before {
     content: "";

@@ -581,10 +581,19 @@ if (headings.length) {
     items[active]?.classList.remove("active");
     items[(active = i)].classList.add("active");
   };
-  addEventListener("scroll", mark, { passive: true });
-  addEventListener("resize", mark);
-  addEventListener("load", mark); // images above headings shift them
-  mark();
+  // Scroll the list in step with the page: top of page = top of list,
+  // halfway = list centered, bottom = list bottom.
+  const list = toc.querySelector("ul");
+  const follow = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    list.scrollTop = p * (list.scrollHeight - list.clientHeight);
+  };
+  const update = () => { mark(); follow(); };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  addEventListener("load", update); // images above headings shift them
+  update();
 }
 
 // ===== Weeks sidebar =========================================================

@@ -849,3 +849,6 @@ This was at least 25 hours of work... but it was a ton of fun!
 
 # Artifacts
 
+{{downloads}}
+[KiCad project (zip)](ROOT/kicad.zip)
+{{end downloads}}

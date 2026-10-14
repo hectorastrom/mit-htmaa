@@ -482,19 +482,23 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
 }
 #toc a:hover,
 #weeks a:hover { opacity: 1; }
-/* minimap: faint track down the list's left edge, dark thumb = what's in view */
+/* faint track down the list's left edge; the current section gets a dark bar + full-opacity link */
 #toc ul {
-    position: relative;
     padding-left: 0.9rem;
     border-left: 2px solid rgba(0, 0, 0, 0.1);
 }
-.toc-thumb {
+#toc li { position: relative; }
+#toc li.active::before {
+    content: "";
     position: absolute;
-    left: -2px;
+    left: calc(-0.9rem - 2px);
+    top: 0;
+    bottom: 0;
     width: 2px;
     background: black;
     border-radius: 1px;
 }
+#toc li.active a { opacity: 1; }
 /* current post: full black, not a link; others stay grey like the TOC */
 #weeks .current { color: black; }
 #weeks hr { border: 0; border-top: 1px solid currentColor; opacity: 0.25; margin: 0.9rem 0; }

@@ -470,14 +470,15 @@ document.getElementById("post-body").innerHTML = marked
 
 // Move each {{later}} note below the block it was written in, marked †, ‡, §...
 const marks = ["†", "‡", "§", "¶"];
+const laterSel = "p, li, td, figcaption, blockquote";
 const laterBlocks = new Set(
-  [...document.querySelectorAll("#post-body .later-note")].map((n) =>
-    n.closest("p, li, td, figcaption, blockquote"),
+  [...document.querySelectorAll("#post-body .later-note")].map(
+    (n) => n.closest(laterSel) ?? n.parentElement,
   ),
 );
 laterBlocks.forEach((block) => {
   const notes = [...block.querySelectorAll(".later-note")].filter(
-    (n) => n.closest("p, li, td, figcaption, blockquote") === block,
+    (n) => (n.closest(laterSel) ?? n.parentElement) === block,
   );
   const asides = notes.map((n, i) => {
     const mark = marks[i % marks.length].repeat(Math.floor(i / marks.length) + 1);
@@ -567,32 +568,23 @@ if (headings.length) {
     history.replaceState(null, "", a.hash);
   });
 
-  // Minimap: a bar beside the list covering the part of the page in view.
-  // Page y maps to list y piecewise-linearly through each (heading, entry)
-  // pair, pinned to the list's top/bottom at the page's top/bottom.
-  const list = toc.querySelector("ul");
-  const items = list.querySelectorAll("li");
-  const thumb = document.createElement("div");
-  thumb.className = "toc-thumb";
-  list.append(thumb);
-  const minimap = () => {
-    const pts = [[0, 0]];
-    headings.forEach((h, i) => pts.push([h.getBoundingClientRect().top + scrollY, items[i].offsetTop]));
-    pts.push([document.documentElement.scrollHeight, list.clientHeight]);
-    const map = (y) => {
-      let i = 1;
-      while (i < pts.length - 1 && pts[i][0] < y) i++;
-      const [[y0, t0], [y1, t1]] = [pts[i - 1], pts[i]];
-      return y1 > y0 ? t0 + ((t1 - t0) * (y - y0)) / (y1 - y0) : t1;
-    };
-    const top = map(scrollY);
-    thumb.style.top = `${top}px`;
-    thumb.style.height = `${map(scrollY + innerHeight) - top}px`;
+  // Active section: the last heading scrolled past the top of the viewport
+  // (or the final one once the page bottom is reached) gets a bar on the track.
+  const items = toc.querySelectorAll("li");
+  let active = -1;
+  const mark = () => {
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 16;
+    let i = 0;
+    headings.forEach((h, j) => { if (h.getBoundingClientRect().top <= line + 1) i = j; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = headings.length - 1;
+    if (i === active) return;
+    items[active]?.classList.remove("active");
+    items[(active = i)].classList.add("active");
   };
-  addEventListener("scroll", minimap, { passive: true });
-  addEventListener("resize", minimap);
-  addEventListener("load", minimap); // images above headings shift them
-  minimap();
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  addEventListener("load", mark); // images above headings shift them
+  mark();
 }
 
 // ===== Weeks sidebar =========================================================

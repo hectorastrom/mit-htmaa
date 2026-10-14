@@ -276,12 +276,14 @@ problems. If it becomes interesting later on, we can push up to `48Vpp`, likely
 without many problems (at `24V` regular operation fo TB67, and still under
 `80Vpp` maximum of D40P10). 
 
+{{hide}}
 ## Theory
 TODO: 
 - what is a transmitter? 
 - how can it be modelled?
 - how does an H-bridge work? 
     - inside: 4 switches
+{{end hide}}
 
 ## Sketch
 ![Circuit: single 40kHz transmitter driven by H-bridge. H-bridge is conceptually

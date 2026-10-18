@@ -122,10 +122,78 @@ The other part of preparation was the machine shop training on the PCB mill.
 ---
 
 # Milling the PCB
+I started by generating my `.gbr` files for the top `F.Cu` and `Edge.Cuts`
+layers and `.drl` files for the surrounding holes. 
+
+![Exporting to Gerber](exporting-gbr)
+
+I prepped the board with tape, then uploaded the files to the Bantam software.
+
+{{group "w=1/2" | Preparation. I had three files for the milling software for
+the traces, holes, and edge outline.}}
+![](prep-tape)
+![](bantam-files)
+{{end group}}
+
+Upon uploading the files, we check what we can do with the larger `1/32in`
+endmill first. The more we can do with this bit, the faster the mill will
+overall be.
+
+![1/32, which requires a min separation of 0.8mm in KiCad, could not mill
+anything but our edge cuts](too-wide-bit)
+
+Given that we sized our constraints for `0.4mm` trace separation, the `1/32in`
+endmill wasn't useful for anything except the outline. 
+
+Changing the bit, we see that all the traces can be milled
+![Millable traces (grey=good) on the 1/64in endmill](cut-path-setup)
+
+I got the job started, which was estimated to take `1h20m` -- pretty long!
+
+While the job was going, I went to [collect my
+components](#collecting-the-components). 
+
+After completing the main traces, we swapped to the `1/32in` endmill to finish
+cutting out the edge. Before doing that, though, because the cuts looked pretty
+shallow I did a quick continuity test to see that `PWR` pads were not connected
+to the main `GND` pad, and that copper islands from the in-fill were connected
+to nothing. All seemed good with the multimeter, so I continued. 
+
+## PCB Post-Processing
+Deburring, dusting, checking traces.
 
 ---
 
-# Soldering the Components
+# Attaching the Components
+
+## Collecting the Components
+While the PCB was being milled, I took the chance to find all the components
+from the lab that I'd be soldering. 
+
+In KiCad Schematic Editor, we can export the required components to a CSV using
+*Tools > Bulk Edit Symbol Fields*. This yielded the following parts list, which
+I gathered from around the lab.
+
+{{group w=1 | Parts list from KiCad and their physical instantiations. Some
+errors to note in this photo: I'm missing the ultrasonic transmitters (they're at home), the capacitors are
+1uF instead of the 0.1uF I intended to grab, and I could only find the RP2350
+instead of the intended RP2040 (a
+more capable board, actually)}}
+![](parts-list-csv)
+![](annotated-parts)
+{{end group}}
+
+The XIAO RP2350 that I grabbed seems to share the same pinout as the RP2040,
+with a more powerful RP2350 microprocessor. 
+
+{{group w=1 | RP2040 vs. RP2350 pinout}}
+![](XIAO_RP2040_front_pinout)
+![](XIAO_RP2350_front_pinout)
+{{end group}}
+
+In our KiCad schematic, we use `D0-D7` to control the speakers with differential
+pairs, and the `3V3` pin for motor driver reference voltage. These pins
+TODO: is this a problem?
 
 --- 
 

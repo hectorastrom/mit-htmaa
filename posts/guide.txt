@@ -10,7 +10,8 @@ HEADER
   source is optional; comma-separate multiple links. HTMAA class URLs are
   labeled by their folder name (computer_cutting -> "computer cutting").
 
-IMAGE  (file in assets/img/<post-slug>/, any extension -> loads .webp)
+IMAGE  (file in assets/img/<post-slug>/, any extension -> loads .webp;
+        while drafting, drop it in posts/ and the commit hook moves it)
   ![Caption text](photo "w=1/2 fit pos=top")
     w=    frame size: 1/4, 1/2, 1 (default 1)
     fit   show whole photo with dark bars (default)

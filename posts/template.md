@@ -4,11 +4,12 @@ post-created: 2026-MM-DD
 post-updated: 2026-MM-DD
 source: 
 ---
+{{hide}}
+![Description of final result](final-result)
+{{end hide}}
+
 # Overview
 The goal of this week was to...
-
-## Result
-Image of result...
 
 {{hide}}
 ### Peer highlights
@@ -28,7 +29,6 @@ other students in the class made that I found to be *astonishing*.
 
 ---
 
-
 # Part 1
 
 ---
@@ -47,4 +47,3 @@ other students in the class made that I found to be *astonishing*.
 ---
 
 # Artifacts
-Accumulate download links to all files here...

@@ -147,5 +147,7 @@
   "week-5/wow-cat": [220, 223, "4F3D2C", "493723", "5C564D", "8B6E4A"],
   "week-5/xiao-3v3-output": [1346, 1134, "FFFFFF", "FFFFFF", "FFFFFF", "FDFDFD"],
   "week-5/XIAO-power-input": [2018, 1076, "393838", "3D3C3B", "737271", "363636"],
-  "week-5/XIAO-symbol": [1022, 1032, "F3F1EE", "F4F2EE", "F3F1EE", "F4F2EE"]
+  "week-5/XIAO-symbol": [1022, 1032, "F3F1EE", "F4F2EE", "F3F1EE", "F4F2EE"],
+  "week-6/custom-cut": [1228, 1196, "141B2C", "000F23", "0F1C2E", "000F23"],
+  "week-6/usb-c": [1140, 1144, "09182B", "011024", "000F23", "000F23"]
 }

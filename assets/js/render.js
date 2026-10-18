@@ -139,11 +139,13 @@ const tape = (src, layoutSeed = src) => {
 const imgSizes = await (window.imgSizes ?? {});
 const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.webp`; // always try .webp first
 // If the .webp isn't there yet (not compressed), fall back to the extension written
-// in the markdown, or png/jpg/jpeg when none was written
+// in the markdown, or png/jpg/jpeg/svg when none was written. Last resort: the draft
+// copy in posts/ (the pre-commit hook moves those into assets/img/<slug>/).
 const imgFallbacks = (href) => {
-  const base = `assets/img/${slug}/${href.split(".")[0]}`;
+  const name = href.split(".")[0];
   const ext = href.includes(".") ? href.split(".").pop().toLowerCase() : "";
-  return (ext && ext !== "webp" ? [ext] : ["png", "jpg", "jpeg"]).map((e) => `${base}.${e}`);
+  const exts = ext && ext !== "webp" ? [ext] : ["png", "jpg", "jpeg", "svg"];
+  return [`assets/img/${slug}/${name}`, `posts/${name}`].flatMap((b) => exts.map((e) => `${b}.${e}`));
 };
 const onImgError =
   "const f=(this.dataset.fb||'').split('|').filter(Boolean);" +

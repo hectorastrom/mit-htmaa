@@ -36,6 +36,10 @@ if (box) {
     const out = [
       { text: "Home", where: "hector-astrom/", href: "index.html", level: 0 },
       { text: "Hector Astrom", where: "home", href: "index.html", level: 0 },
+      // Shell-style aliases back home; boosted so they beat fuzzy matches on "cd"
+      { text: "cd", where: "home", href: "index.html", level: 0, boost: 2000 },
+      { text: "..", where: "home", href: "index.html", level: 0, boost: 2000 },
+      { text: "index", where: "home", href: "index.html", level: 0, boost: 2000 },
       { text: "Weekly", where: "home", href: "index.html", level: 1 },
       { text: "Final Project", where: "home", href: "weekly.html?post=final-project", level: 1 },
     ];
@@ -46,7 +50,7 @@ if (box) {
     all.forEach((p, i) => {
       const raw = docs[i];
       const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
-      const title = fm?.[1].match(/^title:\s*(.+)$/m)?.[1].trim() ?? p.title ?? p.slug;
+      const title = p.title ?? fm?.[1].match(/^title:\s*(.+)$/m)?.[1].trim() ?? p.slug;
       const page = `weekly.html?post=${p.slug}`;
       out.push({ text: title, where: "post", href: page, level: 0 });
       const seen = {};
@@ -81,7 +85,8 @@ if (box) {
   const levelBonus = [150, 100, 50, 0];
   const rank = (e, q) => {
     const m = score(e.text, q);
-    return m < 0 ? -1 : m + levelBonus[e.level] + (onPage(e) ? 200 : 0);
+    // Post titles outrank any heading match, so "pcb" lands on the post itself
+    return m < 0 ? -1 : m + levelBonus[e.level] + (e.where === "post" && m >= 500 ? 1000 : 0) + (e.boost ?? 0) + (onPage(e) ? 200 : 0);
   };
 
   let shown = [];

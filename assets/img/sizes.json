@@ -148,6 +148,16 @@
   "week-5/xiao-3v3-output": [1346, 1134, "FFFFFF", "FFFFFF", "FFFFFF", "FDFDFD"],
   "week-5/XIAO-power-input": [2018, 1076, "393838", "3D3C3B", "737271", "363636"],
   "week-5/XIAO-symbol": [1022, 1032, "F3F1EE", "F4F2EE", "F3F1EE", "F4F2EE"],
+  "week-6/annotated-parts": [2400, 1800, "695F4B", "5C574D", "645B4C", "646059"],
+  "week-6/bantam-files": [1800, 2400, "A89D95", "726E6E", "B89B6B", "7B5A40"],
   "week-6/custom-cut": [1228, 1196, "141B2C", "000F23", "0F1C2E", "000F23"],
-  "week-6/usb-c": [1140, 1144, "09182B", "011024", "000F23", "000F23"]
+  "week-6/cut-path-setup": [2400, 1800, "B6B3B4", "403F42", "6C624B", "B7B7B9"],
+  "week-6/exporting-gbr": [2132, 1292, "383736", "3B3937", "474D51", "3B3836"],
+  "week-6/intermediate-board": [1800, 2400, "948C7D", "997B63", "9E9889", "67655C"],
+  "week-6/parts-list-csv": [1344, 464, "EDEEEE", "F7F7F7", "FFFFFF", "FFFFFF"],
+  "week-6/prep-tape": [3024, 4032, "956F4F", "88695B", "735950", "46444F"],
+  "week-6/too-wide-bit": [2400, 1800, "A9A7A7", "50535B", "564A3A", "4D423A"],
+  "week-6/usb-c": [1140, 1144, "09182B", "011024", "000F23", "000F23"],
+  "week-6/XIAO_RP2040_front_pinout": [2400, 1350, "2B2B2B", "2B2B2B", "2B2B2B", "2B2B2B"],
+  "week-6/XIAO_RP2350_front_pinout": [2400, 1350, "2B2B2B", "2B2B2B", "2B2B2B", "2B2B2B"]
 }

@@ -2,6 +2,7 @@
 # Only touches images that are new or edited relative to git (staged, unstaged,
 # or untracked); everything already committed is left alone.
 QUALITY=90
+MAX_EDGE=2400  # longest side in px; larger images are shrunk, smaller ones untouched
 
 # Glob patterns to skip, one per line (# comments allowed)
 ignore=()
@@ -22,7 +23,7 @@ for f in ${(M)changed:#*.(png|PNG|jpg|JPG|jpeg|JPEG|heic|HEIC|tif|tiff|gif)}; do
   (( skip )) && { echo "skip $f"; continue; }
   out="${f:r}.webp"
   size=$(stat -f%z "$f")
-  magick "$f" -quality $QUALITY "$out" || continue
+  magick "$f" -auto-orient -resize "${MAX_EDGE}x${MAX_EDGE}>" -quality $QUALITY "$out" || continue
   new=$(stat -f%z "$out")
   (( before += size, after += new ))
   printf "%-50s %8dK -> %8dK\n" "$f" $((size/1024)) $((new/1024))

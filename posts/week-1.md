@@ -3,16 +3,15 @@ title: Week 1 - Project Planning, CAD
 post-created: 2026-09-09
 post-updated: 2026-09-28
 ---
+![Sound laser sketch: hexagonal structure with 5 rings of ultrasonic
+transmitters (not all drawn)](laser-sketch)
+
 # Overview
 The purpose of this week was to begin thinking about our final projects, and to
 introduce us to CAD and Git. 
 
 I came in with little preference over a fairly large range of final project
 ideas that I had. 
-
-## Result
-![Sound laser sketch: hexagonal structure with 5 rings of ultrasonic
-transmitters (not all drawn)](laser-sketch)
 
 # Planning
 1. Plan 1+ final project ideas, post a description
@@ -57,8 +56,6 @@ In no particular order (yet):
   ([example](https://www.raspberrypi.com/news/track-planes-on-your-ceiling/))
 - Phased array speaker system, tracking people
   ([example](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/tcj26_ecs227/tcj26_ecs227/index.html#design))
-
-## 2. Model/Sketch Final Project
 
 
 ---

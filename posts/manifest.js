@@ -16,4 +16,8 @@ export const posts = [
     slug: "week-5",
     title: "Week 5: PCB Design",
   },
+  {
+    slug: "week-6",
+    title: "Week 6: PCB Fabrication",
+  },
 ];

@@ -4,6 +4,11 @@ post-created: 2026-10-11
 post-updated: 2026-10-14
 source: https://academy.cba.mit.edu/classes/electronics_design/index.html
 ---
+![Final result: a 4-source linear ultrasonic phased array. Each 40kHz
+transmitter is driven by a motor driver at 12V. The XIAO produces differential
+square waves to feed to each input of the driver, doubling the effective
+Vpp.](linear-phased-array-final.svg)
+
 # Overview
 The goal of this week was to design a PCB around a microcontroller. This could
 be toward your final project (like my result below), or standalone.
@@ -11,12 +16,6 @@ be toward your final project (like my result below), or standalone.
 Coming in with electronics, but no PCB-design experience, I was excited to
 learn KiCad and begin assembling the atomic circuit that will drive each
 ultrasonic transmitter for my [final project](final-project.md).
-
-## Result
-![Final result: a 4-source linear ultrasonic phased array. Each 40kHz
-transmitter is driven by a motor driver at 12V. The XIAO produces differential
-square waves to feed to each input of the driver, doubling the effective
-Vpp.](linear-phased-array-final.svg)
 
 {{hide}}
 ### Peer highlights

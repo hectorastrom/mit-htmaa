@@ -1,7 +1,7 @@
 ---
 title: Week N
-post-created: 
-post-updated: 
+post-created: 2026-MM-DD
+post-updated: 2026-MM-DD
 source: 
 ---
 # Overview

@@ -4,6 +4,8 @@ post-created: 2026-09-23
 post-updated: 2026-10-01
 source: https://academy.cba.mit.edu/classes/embedded_programming/index.html
 ---
+![300 individually simulated particles bouncing against walls of the OLED display with adjustable gravity](https://drive.google.com/file/d/1weGNeW4OLa5V2mPltYRcxxlufTUMxxkP/view?usp=drive_link)
+
 # Overview
 The goal of this week was to program something on a microcontroller. We were
 asked to read a datasheet to understand a microcontroller as well. For my
@@ -12,9 +14,6 @@ RP2040 and OLED.
 
 A substantial portion of this blog is devoted to explaining the
 internals of an embedded toolchain and how code is flashed to the chip. 
-
-## Result
-![300 particles bouncing with adjustable gravity](https://drive.google.com/file/d/1weGNeW4OLa5V2mPltYRcxxlufTUMxxkP/view?usp=drive_link)
 
 ### Peer highlights
 This section is meant to highlight some of the projects from this week that

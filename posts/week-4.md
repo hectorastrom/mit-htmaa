@@ -4,15 +4,13 @@ post-created: 2026-10-04
 post-updated: 2026-10-07
 source: https://academy.cba.mit.edu/classes/scanning_printing/index.html
 ---
+![Final PLA 3D print of house, snowman, and a forest randomly generated using the a
+Fusion script and the PrusaSlicer organic supports.](final-result)
 
 # Overview
 The goal of this week was to design and print an object that can *only* be made
 additively, i.e. using the unique features of the 3D printer. Secondarily, we
 were asked to use a 3D scanner to capture any object. 
-
-## Result
-![Final print of house, snowman, and a forest randomly generated using the a
-Fusion script and the PrusaSlicer organic supports.](final-result)
 
 ### Peer highlights
 This section is meant to highlight some of the projects from this week that

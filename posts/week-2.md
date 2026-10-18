@@ -4,15 +4,13 @@ post-created: 2026-09-16
 post-updated: 2026-09-28
 source: https://academy.cba.mit.edu/classes/project_management/index.html, https://academy.cba.mit.edu/classes/computer_cutting/index.html
 ---
+![Laser cut Swedish Log Cabin made of cardboard and hot glue](house-demo-2)
+
 # Overview
 The purpose of this week was to familiarize us with the laser cutter as a tool
 in the shop. This allows us to produce 3D structures out of 2D sheets, using
 a variety of joints as the interlocking mechanism to retain structure. For
 simplicity, we work entirely with cardboard. 
-
-## Result
-
-![Final result!](house-demo-2)
 
 ## Learnings
 - Leave space for kerf in joints

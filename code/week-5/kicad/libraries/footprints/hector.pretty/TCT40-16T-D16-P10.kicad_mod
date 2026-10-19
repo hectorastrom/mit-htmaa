@@ -9,7 +9,7 @@
 		(at 0 -9.5 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "3d23735b-cc27-491e-9e76-ed1436655fd1")
+		(uuid "9ed50a80-6db2-487e-9a3a-7facbde60265")
 		(effects
 			(font
 				(size 1 1)
@@ -21,7 +21,7 @@
 		(at 0 9 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "5e2787c9-954c-46e7-9682-19cedac22c5e")
+		(uuid "b081d1af-de89-430f-b8fb-fc90989cbefb")
 		(effects
 			(font
 				(size 1 1)
@@ -34,7 +34,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c25dad36-68bf-4871-abe3-3a8b2f987349")
+		(uuid "b67354d3-ca25-46f3-9200-046f4594b374")
 		(effects
 			(font
 				(size 1 1)
@@ -47,7 +47,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "20627b7d-2498-4a82-9f0d-8768577d6005")
+		(uuid "dd359f20-f327-4474-84a7-15a405173fd9")
 		(effects
 			(font
 				(size 1 1)
@@ -66,7 +66,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "f3b412f5-0572-41a6-af64-6da3e70b302c")
+		(uuid "828d63d1-e1d9-4e7b-bf5a-981648c1bbbb")
 	)
 	(fp_circle
 		(center 0 0)
@@ -77,7 +77,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "b10391bc-e587-4885-88c2-bd0686a6c9e0")
+		(uuid "278e7fae-ffe6-459b-84ea-487001bb692b")
 	)
 	(fp_circle
 		(center 0 0)
@@ -88,13 +88,13 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "469f9bfd-7572-423a-a37f-7f3bc4fdfc74")
+		(uuid "2c027a3a-1851-4e52-abab-81aa63e02efc")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "f4fcc511-a91d-44e2-a1b1-8ee0430ebae4")
+		(uuid "c1001faf-ccc6-4167-b169-5404ee97b524")
 		(effects
 			(font
 				(size 1 1)
@@ -108,7 +108,7 @@
 		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "dad21f22-c53b-48d3-a2df-ec6564a34d31")
+		(uuid "60d084d6-849a-4c17-a880-832a3644e087")
 	)
 	(pad "2" thru_hole circle
 		(at 5 0)
@@ -116,7 +116,18 @@
 		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "89a2f147-a4af-4daf-998a-2ddbd49191ce")
+		(uuid "3cb6a210-191d-4985-911a-afa2a1db1e2f")
 	)
 	(embedded_fonts no)
+	(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
 )

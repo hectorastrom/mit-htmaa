@@ -5,6 +5,8 @@ post-updated: 2026-09-27
 ---
 # Overview
 
+![Example of what one 19-unit ultrasonic phased array might look like](10mm-19-hexagon)
+
 ## Description
 For my HTMAA final project, I will be building a "sound laser," capable
 of tracking individuals and directing a beam of sound to only one person out of
@@ -82,6 +84,42 @@ isn't great but the best of the options I found.
 
 Since this week was also PCB design, I designed a simple circuit to drive two of
 these transmitters into an array of receivers. 
+
+### Week 6
+Fabricated a 4x16mm transducer test board. 
+
+The 10mm transducers also arrived (ahead of schedule!). These are *much* smaller
+than the `16mm` diameter ones from before, which simultaneously makes for a much
+**denser** array, but also a much more **difficult** PCB to fit everything into. 
+
+![Old 16mm transducers compared to the new 10mm ones!](10mm-vs-16mm)
+
+Just playing around with them, here's a 19-transducer hexagon, which I think
+might make for a good size for a single modular unit.
+
+![19 10mm transducers in a hexagonal bundle](10mm-19-hexagon)
+
+Designing a board for this, where multiple modular units can be placed without
+gap between them, will be a major challenge (if not impossible with our PCB
+design constraints).
+
+Thinking about this project as assembling multiple modular units is a way to
+spiral develop this project. This way, if all goes to shit and I only end up
+with one 19-unit hexagon, then that's still a useable device and demo. And if
+all goes according to plan, then I can assemble 7 of these together (one on each
+face of the inner one), then we arrive
+at an almost-packed hexagonal bundle of 133 units. 
+
+> Even with this design, however, we only have the options of one or seven
+> 19-unit bundles, as anything between them becomes asymmetric leading to bad
+> sound lobes. So maybe 19 isn't the best size either. 
+
+Another discussion I've had with EDS staff is designing this as a longer, 1D
+shape. After all, a fair assumption we can make for our device is that user's ears
+will be roughly coplanar. Therefore, we care more about our resolution
+horizontally than vertically for a good demo. We definitely don't need to move
+as much vertically as horizontally, so that usage desire *should* be reflected
+in our design. 
 
 ---
 # Theory

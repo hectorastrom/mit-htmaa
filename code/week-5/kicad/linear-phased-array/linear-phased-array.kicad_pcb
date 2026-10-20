@@ -190,12 +190,6 @@
 		(path "/7187899a-5d2c-479e-974f-ac7058ff5630/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
 		(sheetname "/w1/")
 		(sheetfile "driver-speaker.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -266,6 +260,17 @@
 			(uuid "c6bfa127-551e-458b-8c18-a958666cd007")
 		)
 		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "PCM_fab:PinHeader_01x02_P2.54mm_Vertical_THT_D1.4mm"
 		(layer "F.Cu")
@@ -1406,12 +1411,6 @@
 		(path "/982c3d37-4c89-4174-a9d0-a9b8dc6cd565/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
 		(sheetname "/w2/")
 		(sheetfile "driver-speaker.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -1482,6 +1481,17 @@
 			(uuid "f28340f5-d6af-468b-bbd8-abc39390041d")
 		)
 		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "PCM_fab:R_1206_Jumper"
 		(layer "F.Cu")
@@ -4885,12 +4895,6 @@
 		(path "/70effcd5-970e-4435-befd-47939fd5d848/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
 		(sheetname "/w3/")
 		(sheetfile "driver-speaker.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -4961,6 +4965,17 @@
 			(uuid "19c2312b-b772-467e-b958-5438fb52670a")
 		)
 		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "PCM_fab:C_1206"
 		(layer "F.Cu")
@@ -5172,12 +5187,6 @@
 		(path "/cee7af3f-8eb6-458a-a3e6-dace276d2322/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
 		(sheetname "/w/")
 		(sheetfile "driver-speaker.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5248,6 +5257,17 @@
 			(uuid "455c02ab-2649-4cda-934e-10da096da505")
 		)
 		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "PCM_fab:C_1206"
 		(layer "F.Cu")

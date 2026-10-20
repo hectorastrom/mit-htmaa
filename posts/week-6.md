@@ -230,8 +230,8 @@ In KiCad Schematic Editor, we can export the required components to a CSV using
 I gathered from around the lab.
 
 {{group w=1 | Parts list from KiCad and their physical instantiations. Some
-errors to note in this photo: I'm missing the ultrasonic transmitters (they're at home), the capacitors are
-1uF instead of the 0.1uF I intended to grab, and I could only find the RP2350
+errors to note in this photo: I'm missing the ultrasonic transmitters (they're
+at home) and I could only find the RP2350
 instead of the intended RP2040 (a
 more capable board, actually)}}
 ![](parts-list-csv)
@@ -246,6 +246,7 @@ with a more powerful RP2350 microprocessor.
 ![](XIAO_RP2350_front_pinout)
 {{end group}}
 
+**It makes sense to swap to the RP2350 from the RP2040.**
 In our KiCad schematic, we use `D0-D7` to control the speakers with differential
 pairs, and the `3V3` pin for motor driver reference voltage. While the physical
 location of these pins is unchanged between the two boards, the software
@@ -316,27 +317,96 @@ it, though I'm far from "hearing the music" with the iron.
 
 It's at this point I thought I should attach the XIAO, to get it looking like a
 *real* circuit board. However, this was definitely done prematurely. I had
-immense difficulty both with the soldering, and later removal of, the XIAO to my
-board. I figure the 0.4mm trace width and slightly larger pad size was a nice
-design choice for [week 5 Hector](week-5.md) that week 6 Hector did not
+immense difficulty both with the soldering of, and later **removal** of, the XIAO to my
+board. The 0.4mm trace width and marginally larger pad size was a nice
+design choice for *[week 5 Hector](week-5.md)* that *week 6 Hector* did not
 appreciate.
 
 I did all the pins around the XIAO by hand, anchoring one corner first. 
 
 ![Accidentally bridged two pins of the XIAO, which I cleaned up with wick later
-on](bad-xiao-solder.jpeg "w=1/2")
+on. Believe it or not, these two pins are electrically isolated!](bad-xiao-solder.jpeg "w=1/2")
 
 Once everything was said-and-done, Fan (TA) asked the innocent question "Oh, I
 see you used the RP2040 footprint in KiCad but have soldered on the RP2350. Are
-you sure the backs are the same?" This was a disastrous realization... 
+you sure the undersides are the same?" This was a disastrous realization... 
 
 ![RP-2040 (KiCad) underside vs. RP2350 underside. Note that the RP2350 has a 3V3
 pin on the back, which -- without any modifications to my PCB -- would connect
 to the GND plate beneath the XIAO and short my 3V3 H-bridge
 reference.](rp-2350-back)
 
-TODO: left off at IMG 3195
+Desoldering the XIAO was a process. With 14 pins soldered, we needed to
+uniformly heat both sides. Fan and I played around with this for a while,
+finding that `180C` on the hotplate and `330C` on the heat gun was a successful
+configuration. The process of heating broke everything off the XIAO long
+before the XIAO actually fell off my board. As a result, I got to see the internals of the
+XIAO RP2350, which was also pretty cool!
 
+{{group w=1/2 | Desoldering the XIAO RP2350 from my board caused the USB-C port,
+label, and packaging to break off, revealing the MCU inside!}}
+![](desolder-xiao)
+![](rp2350-internals)
+{{end group}}
+
+Finally! Got it off, with lots of solder residue left on the board. I should be
+able to solder on top of it, though.
+
+To prevent this catastrophe from happening again, I added a couple layers of
+Kapton (heat resistant insulant) to the underside RP2350. The only thing we had
+in the KiCad layout for this was a trace to GND, which is already covered with a
+perimeter pin. I *should* cut out a little hole for the GND, but it's not
+strictly necessary.
+
+![Kapton on the XIAO underside](kapton-below-xiao "w=1/2")
+
+It was at this point that I figured I ought to take a break from hand-soldering
+and attach my H-bridges. These have a heat-dissipation GND pad at the center,
+which **require** solder paste to attach (since you can't solder beneath). So
+it's time to move to solder paste!
+
+![TB67H451FNG motor driver with solder paste around it](solder-paste)
+
+This was a joy to apply. Once you put it under heat, you watch the greyish
+solder paste transform into shiny solder that shrinks around the pins and copper
+traces. It's not fool-proof (as we'll see later), but it's a lot faster and
+easier for components with small, or many, pins. 
+
+After seeing it work for one H-bridge, I figured I could repeat this for the
+remaining components.
+
+![Solder paste to attach remaining components: H-bridges, caps, and more
+jumpers](mega-solder-paste)
+
+This looks good! But this processes' high *speed* directly correlates with its high *error rate*,
+since multiple sources of error are introduced simultaneously without the regular
+multimeter probing in-between.
+
+So what errors did accumulate? 
+
+Most pins were ostensibly well-isolated, aside from one short I saw at the top
+H-bridge. Since there is solder paste beneath that could bridge everything
+together, I saw no option but to remove the H-bridge and try again. This was a
+messy process, since wick is *not as good as I hoped* at cleaning up solder.
+
+![Shorted h-bridge removed with a heat gun, leaving lots of
+residue](h-bridge-removed)
+
+I reattached this by:
+1. Wicking the pins so they're slightly lower profile
+2. Adding small dabs of fresh solder paste to each pin
+3. Solder one pin so it's stable
+4. Use the heat gun to melt the pins back on
+
+This *should* have worked, but pin 7 (GND) and pin 6 (resistor
+input) **remained shorted**. So I'll have to retry. 
+
+This was the progress I could make today (Monday). There are still some major
+outstanding issues:
+1. 3V3 is shorted to GND throughout the board. Unclear what the source of this
+   is
+2. Pin 6 and Pin 7 of top h-bridge are shorted
+3. XIAO and transmitters remain unsoldered
 
 --- 
 

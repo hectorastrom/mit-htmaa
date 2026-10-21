@@ -4,9 +4,8 @@ post-created: 2026-10-18
 post-updated: 2026-10-18
 source: https://academy.cba.mit.edu/classes/electronics_production/index.html
 ---
-{{hide}}
-![Description of final result](final-result)
-{{end hide}}
+!["Complete" linear ultrasonic phased array PCB, designed last week. Read below
+to see why this board isn't really complete.](fake-done-board "fill")
 
 # Overview
 The goal of this week was to fabricate the PCBs we designed [last
@@ -182,6 +181,7 @@ file, it looks like both will be cut. Perhaps I mis-specified my drill hole in
 software. 
 
 {{group w=1/2 | Left: holes with NPTH selected. Middle: holes
+
 with PTH selected. Right: select the PTH file!}}
 ![](holes-npth)
 ![](holes-pth)
@@ -281,8 +281,8 @@ model on GrabCad as well!
 > underside were NOT. Thus, I later had to desolder and insulate the back of the
 > XIAO RP2350 to prevent these underside pins (particularly 3V3) from shorting. 
 
-## A Day of Soldering
-From 1PM - 6PM I just soldered. Soldered and soldered. I tried all kinds of
+## Soldering
+Today from 1PM - 6PM I just soldered. Soldered and soldered. I tried all kinds of
 solder: the iron, heat gun, and thermal paste. I enjoyed using the thermal paste
 the most, but recognize the importance of the iron as well. I almost entirely
 stared down the barrel of a microscope, inspecting bridges and fine copper hairs
@@ -295,6 +295,8 @@ First thing I did was inspect the board under the microscope. The board came out
 clean, though I did drag the tweezers through each trace to remove frayed copper
 string, just to be sure. I probed all over the board with the multimeter to
 ensure GND was shared where I expected.
+
+### R1206's
 
 Next, I soldered on some of my R1206 jumpers. This was challenging, and was done
 by "wetting" one pad of the R1206 beforehand, then grabbing them with tweezers
@@ -315,6 +317,7 @@ it, though I'm far from "hearing the music" with the iron.
 
 ![Most of my R1206's hand-soldered on](several-hand-soldered-jumpers.jpeg)
 
+### Trying the XIAO
 It's at this point I thought I should attach the XIAO, to get it looking like a
 *real* circuit board. However, this was definitely done prematurely. I had
 immense difficulty both with the soldering of, and later **removal** of, the XIAO to my
@@ -359,6 +362,8 @@ perimeter pin. I *should* cut out a little hole for the GND, but it's not
 strictly necessary.
 
 ![Kapton on the XIAO underside](kapton-below-xiao "w=1/2")
+
+### Solder paste: H-bridges + more
 
 It was at this point that I figured I ought to take a break from hand-soldering
 and attach my H-bridges. These have a heat-dissipation GND pad at the center,
@@ -408,19 +413,233 @@ outstanding issues:
 2. Pin 6 and Pin 7 of top h-bridge are shorted
 3. XIAO and transmitters remain unsoldered
 
+### Fixing issues
+
+> Next day
+
+Great news! I had Anthony take a look at the board, he scraped a little copper
+through the traces and beneath a jumper that might have been shorting `3V3` and
+`GND` and now both problems 2 from yesterday is gone.
+
+Problem 1, a bigger problem, remains, but Anthony pointed at one of my jumpers
+crossing `3V3` to bridge two GND sections are a primary suspect. I desoldered
+the jumper, cleaned up the XIAO pins with some wick (something I was intended to
+do later, anyway, and figured it can't hurt this problem) and voila! The `3V3`
+and `GND` short is gone. Scared I'll breathe and it'll happen again. 
+
+![Cleaned up XIAO pads with the jumper above it removed](day-3-cleanup-xiao)
+
+And it happened again... another round of scraping around the board: a search
+which yielded a surprising amount of copper threads (dangers of the wick) and
+rolled up cuttings hanging around. For now it's resolved again. In the interest
+of time, I intend to finish this board knowing that this problem is slightly
+unstable...
+
+Soldered on the XIAO, very messily. It was hard to push the iron against the
+XIAO perimeter and pad simultaneously, with enough room for the solder to flow
+into. 
+
+I also think the heat gun has irreparably damaged part of my board, as regions
+of the GND pad (literally mm's apart) are not very conductive. This could also
+be some charging through the bulk cap, since it sometimes just takes a few
+seconds for me to hear the beep.
+
+An outstanding problem is a short between pin 6 of XIAO (in 2 of U3 H-bridge)
+and GND. Left unfixed, this will at best halve the power of the U3 transducer. I
+couldn't see any obvious cause of this short.
+
+{{group w=1/2 | Pin 6 XIAO and GND short left unfixed, shown in layout and
+physically (not visible physically)}}
+![](xiao-6-short "w=1/2")
+![](xiao-physical-short.jpeg)
+{{end group}}
+
+> **TIP:** I debugged a lot of things just by placing one multimeter probe on GND and dragging the other
+> across the legs of an IC.
+
+The last components are the header pins and transducers. 
+
+### Transducers
+
+These transducers turned out to be some of the trickest part of the whole
+process, and I don't think I'll end up getting them successfully soldered on in
+time.
+
+The first step was to insulate the bottoms of each transducer, which
+unfortunately come in aluminum (conductive) cans. Since I do route traces
+beneath the transducers, we need to insulate the bottoms to prevent them from
+shorting those traces. *Thankfully my final project 10mm transducers have a,
+mostly, plastic base*. 
+
+I did this by putting a layer of kapton on the bottom. I cut out a tiny square,
+placed it on my board over the pin holes, then used the transducer to pierce
+holes in the kapton. I then moved the kapton from the board to the bottom of
+each of the four transducers.
+
+{{group w=1 | Applying Kapton to all the transducers. Method (left) and result (right)}}
+![](kapton-application.jpeg)
+![](kapton-transmitters.jpeg)
+{{end group}}
+
+The next challenge was finding a way to solder the transmitters to the PCB. I
+can't access beneath the transducers, and I figured I could find something to
+prop up the PCB, leaning the pins in at an angle where they'd get stuck, then
+solder beneath. I did not find anything good to do this. 
+
+![I planned to insert each transmitter with the pin surrounded by a black ring
+to the top power. Not sure if this is HIGH (datasheet says nothing), but so long
+as we're consistent it's fine](inserting-transmitter.jpeg "fill")
+
+I tried with my first transducer, but the copper pad we were soldering too way
+just **too tiny** for the solder to want to gravitate toward it. I got solder
+also on the ground pad, so I wanted to make sure the leg pad and GND weren't
+shorted. So I decided to lift out the transducer. But that's when I realized
+that we **did** get some solder on the leg pad, which caused the trace to *rip
+out* when I moved the transducer.
+
+{{group w=1 | Removing a partially-soldered transducer leg caused the trace to
+rip out of the PCB 😱}}
+![](broken-trace-1.jpeg "fill")
+![](broken-trace-2.jpeg "fill")
+{{end group}}
+
+This is an unresolved catastrophe. I can always grab a small amount of magnet
+wire and DIY a trace to repair this. For this week, though, I am out of time to
+make any serious reparations. This revealed a critical process that I need to
+streamline, given that I'll have to attach *many many* more of these transducers
+later on. 
+
+#### Fault Analysis / For Next Time
+
+Some ideas for how to mount these transducers:
+1. Print a 3D mount / stick legs into styrofoam a known amount
+![Proposed mounting plate, sized to my transmitter leg depth and PCB
+thickness to standardize my depth. Still need iron
+underneath](can-mounting-plate-idea)
+
+2. Use sticky putty to temporarily fasten pins, solder beneath, then remove putty
+![Putty can be used to, non-deterministically — but efficiently! — fasten the
+pins](putty-risers-idea)
+
+3. Smear the legs with solder paste, stuff in hole, then use a heat gun from
+   below to solidify
+    1. Not too confident this will work since board base is FR1 (very heat
+       insulative)
+![alt text](heat-gun-idea.png)
+
+4. In [this video](https://youtu.be/z4uxC7ISd-c?si=jo_MrxWbmI2TU1QW&t=581)
+   (which inspired my PCB design last week) he simply propped the board upside
+   down and soldered the transmitters *because he had metal-plated vias*. 
+   1. Thus, one option for us is using vias with `1.5mm` [rivets](https://fab.cba.mit.edu/classes/863.16/doc/tutorials/PCB_Rivets/)
+![Video building ultrasonic scanner uses vias to attach legs](video-attachment.png)
+
+I think 4 will work best, but it's most out-of-distribution for me (we didn't
+try rivets). 1 and 2 seem tedious, lossy, but fool-proof. 3 might work and be
+super simple, though I don't have strong reason to believe we could uniformly
+heat the solder paste and have it climb back through the hole to the small
+copper pad on the board.
+
+Irrespective of *all* of these ideas, I must **make the pad size larger** for the
+transducer pins in KiCad, so they're less fragile and the solder has more copper
+to bind to. 
+
+---
+
+Here's what the board *would* look like with all the cans inserted. I won't have
+time to solder them today. Perhaps we'll save testing for the Output Devices week.
+
+![The board "complete": cans are not soldered in, we have at least one short on
+XIAO pins, and no code is written to test if any of this even works. But it took
+a lot to even get to this point!](fake-done-board "fill")
+
 --- 
 
 # Testing the Board
+
+While I did lots of periodic multimeter probing to verify net separation, I did
+not get a chance to test this board for its actual functionality. In fact, I
+would bet that I'm quite a long way (~10hrs) away from doing so, as I continue
+to debug the short in the XIAO, good methods to mount these transducers, good
+methods to read from the transducers (verify it's working), and writing the code
+to do all of this. And, as a good engineer would be, I'm pretty doubtful
+about my board *not* having several more design issues, such as some wrong pin
+assignment on an H-bridge or a fundamental misconception in how to drive these
+speakers. 
+
+We'll 100% pick this work back up in input / output devices weeks, as we write
+good code to drive a phased array.
+
+---
+
+# Reflections / Learnings
+## PCB Design + Planning
+- Don't go smaller than `0.4mm` traces - I can't solder below that
+- Use a large clearance (`0.8mm`) on the copper pad so mill can use `1/32in` bit
+  (faster!)
+- Add larger pads around the transducer legs for solder ease + copper-solder
+  wetting affinity
+- Try to keep traces away from transducer bottoms, but not end of world if
+  they're there
+- Select 3D models beforehand, as they make soldering quick
+- Check footprint, especially what's beneath component, against physical parts
+  in stock (RP2350 vs. RP2040)
+- Place XIAO USB-C facing out
+- Use transmitter cans with plastic case or insulative bottoms
+
+## Milling
+- As much as possible keep clearances (e.g. trace to trace, trace to copper pad)
+  `>0.8mm` so the `1/32in` tool can be used for everything
+- **Always** select both the `1/32in` and `1/64in` tool, else the `1/64in` tool
+  will painfully cut the edge, risking damage
+- Use `-PTH.drl` files for the drill holes: inspect that the drill holes appear
+  like they'll be cut out beforehand
+- Mill **spare boards**, which is cheap to do (with better margins, this could have
+  been a `20m` mill job not a `1h` one)
+- Hand drill holes you might have missed
+
+## Soldering
+- If you're doing more than one component: **use solder paste**
+    - It's so much quicker, less error prone, and neater overall 
+- Solder wick works if you give it some flux beforehand
+- `300C` heat gun + `180C` hot plate for melting solder
+- Design a mount for the transmitter insertion
+- Wick sheds miniscule copper hairs
+- Leave jumpers off until end for fewer places where you can short (better to
+  check ICs first)
+- Phone flashlight behind or microscope are two debugging techniques
+- Use Kapton where ever insulation is needed
+
+## Verification
+- Multimeter probe 1 to GND, probe 2 dragged along pins of ICs
+- Periodically, and frequently, check electrical connections
+    - **Do not** add more components if something is already shorted:
+      complicates your sources of error
+- Drag tweezers through traces to remove copper dust / hairs
+
+Maybe order a PCB? This process was so much more error-prone than expected
 
 --- 
 
 # Other work
 ## Website improvements
+- Quality of life improvements for writing these blogs, including a script to
+  transport images pasted in to their correct `asset/` directory
 
 ## Final project updates
-
----
+- 10mm transducers arrived
+- Learned that PCB design is hard
+- Strongly leaning toward a more linear design, which is better for modularity
+  (hexagons don't symmetrically compose), ease of PCB design (top and bottom
+  room above transducers), and horizontal resolution (the axis that matters)
+- Still untested, but may be worthwhile to use a dual H-bridge to save on number
+  of H-bridges, as I don't think we'll need that high power
 
 ---
 
 # Artifacts
+
+{{downloads}}
+[F_Cu.gbr](ROOT/linear-phased-array-F_Cu.gbr)
+[Edge_Cuts.gbr](ROOT/linear-phased-array-Edge_Cuts.gbr)
+[PTH.drl](ROOT/linear-phased-array-PTH.drl)
+{{end downloads}}

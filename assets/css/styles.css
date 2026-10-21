@@ -51,7 +51,7 @@ img {
 
 /* groups need more room than single images to fit side-by-side frames */
 .img-group.img-w-100 { width: 100%; }
-.img-group.img-w-50 { width: 70%; }
+.img-group.img-w-50 { width: 85%; }
 .img-group.img-w-25 { width: 45%; }
 
 .img-w-100 img,

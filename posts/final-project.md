@@ -224,6 +224,17 @@ reason or a practicality reason (e.g. what people make?)
 - Human speech ranges from 50-8000Hz
 
 ## Circuit for an Ultrasonic Transmitter
+### Precedent: non-phased array
+Precedent from [this video](https://youtu.be/aBdVfUnS-pM?si=PuFrVHyFNDxLE1dQ&t=79)
+![Circuit from video. Uses NE555 timer to produce a constant 40kHz square wave,
+frequency-modulated by the low-passed audio-in. The L293DNE (4 half-H-bridges)
+drives the speaker with high power (12V), while the LM7805 converts 12V -> 5V
+for logic parts](pcb-precedent.png)
+
+One viewer commented that 12V was very quiet, and that 24-30V faired much
+better. 
+
+### Phased array
 **Parts**
 - Ultrasonic transmitters
 - H-bridge to drive high voltage
@@ -306,6 +317,12 @@ A $9$ symmetric quantity ($4$ hexagons out each direction from center) produces 
 reach $n=7$, we thus need $7=(x-1)/2 \to x=15$. The distance must be scaled to
 $\texttt{tx\_rad} * (x-1)$, discounting the center hexagon.
 
+# Demo Ideas
+- Mosquito buzzing ear-to-ear
+- Long distance
+- Reflections
+- [Cymatics](https://en.wikipedia.org/wiki/Cymatics): Baby powder to see sound waves midair
+
 ---
 
 {{dropdown Relationship to other coursework}}
@@ -321,28 +338,45 @@ audio input from a microphone.
 
 # Resources
 ### Inspiration
-1. [Cornell 2012 Phased Array Speaker System](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/tcj26_ecs227/tcj26_ecs227/index.html)
-1. [MidJourney full body scanner](https://www.midjourney.com/medical/blogpost)
-1. [Sound laser](https://www.youtube.com/watch?v=Z8Ur3uuD610)
+1. [Blog: Cornell 2012 Phased Array Speaker System](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/tcj26_ecs227/tcj26_ecs227/index.html)
+1. [Blog: MidJourney full body scanner](https://www.midjourney.com/medical/blogpost)
+1. [Video: Sound laser](https://www.youtube.com/watch?v=Z8Ur3uuD610)
 
 ### Technical
-1. [Explanation of ultrasonic speaker
+1. [Video: Explanation of ultrasonic speaker
    arrays](https://www.youtube.com/watch?v=0NwX8F1YZIc&t=2s) (parametric
    speakers)
-1. [Nonlinear acoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics)
-1. [Parametric speakers](https://en.wikipedia.org/wiki/Parametric_array)
-1. [Open source paper with
+1. [Wikipedia: Nonlinear acoustics](https://en.wikipedia.org/wiki/Nonlinear_acoustics)
+1. [Wikipedia: Parametric speakers](https://en.wikipedia.org/wiki/Parametric_array)
+1. [Wikipedia: Sound from Ultrasound](https://en.wikipedia.org/wiki/Sound_from_ultrasound)
+1. [Paper: Open source paper with
    implementation](https://ieeexplore.ieee.org/document/8094247)
     1. [GitHub](https://github.com/asiermarzo/Ultraino)
     1. [Assembly video](https://www.youtube.com/watch?v=h0Mh0bIv9Fk)
-1. [Hackaday 30m presentation](https://www.youtube.com/watch?v=ytBmoL2wZLw)
-1. [(Paper) Practical Guide to Ultrasound Beam Forming](https://www.mdpi.com/2076-3417/8/9/1544)
+1. [Video: Hackaday 30m
+   presentation](https://www.youtube.com/watch?v=ytBmoL2wZLw)
+1. [Video: DIY audio laser with good explanations](https://www.youtube.com/watch?v=9hD5FPVSsV0&t=22s)
+1. [Paper: Practical Guide to Ultrasound Beam
+   Forming](https://www.mdpi.com/2076-3417/8/9/1544)
+1. [Video: Circuit design](https://youtu.be/aBdVfUnS-pM?si=PuFrVHyFNDxLE1dQ&t=79)
+
+### History
+1. [Article: NYT on Dr. Pompei (MIT) revitalizing the parametric speaker](https://www.nytimes.com/2001/05/15/science/an-audio-spotlight-creates-a-personal-wall-of-sound.html)
+
+### Precedents
+1. [Blog: Hackaday project attempting
+   this](https://hackaday.io/project/159467-open-source-ultrasonic-phased-array) 
+1. [Ultrasonic sound gun](https://www.youtube.com/watch?v=TQOabMOMGoE)
+All of these use mechanical steering to direct sound, but we want to do this
+with phase shifts...
 
 ### Tools
-1. [Phased array visualizer](https://jasondurbin.github.io/PhasedArrayVisualizer/)
+1. [Phased array
+   visualizer](https://jasondurbin.github.io/PhasedArrayVisualizer/)
 
-### Cool
-1. [Live Starlink tracker](https://satellitemap.space/)
+### Fun
+1. [Linus Tech Tips Commercial Ultrasonic Speaker
+   Review](https://www.youtube.com/watch?v=Fbphhg9ArXw)
 
 ### Materials
 1. D40P10 40kHz, 10mm ultrasonic transducer (BoYuan Tech, Alibaba) = $0.45 * 145

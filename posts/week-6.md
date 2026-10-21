@@ -5,7 +5,7 @@ post-updated: 2026-10-18
 source: https://academy.cba.mit.edu/classes/electronics_production/index.html
 ---
 !["Complete" linear ultrasonic phased array PCB, designed last week. Read below
-to see why this board isn't really complete.](fake-done-board "fill")
+to see why this board isn't really complete.](final-result-broken "fit")
 
 # Overview
 The goal of this week was to fabricate the PCBs we designed [last
@@ -332,7 +332,9 @@ on. Believe it or not, these two pins are electrically isolated!](bad-xiao-solde
 
 Once everything was said-and-done, Fan (TA) asked the innocent question "Oh, I
 see you used the RP2040 footprint in KiCad but have soldered on the RP2350. Are
-you sure the undersides are the same?" This was a disastrous realization... 
+you sure the undersides are the same?" Remember up above when I compared the
+RP2350 and RP2040 pinout, claiming that I can swap between the two without any
+consequences? Well that turned out to be **false**. This was a **disastrous** realization... 
 
 ![RP-2040 (KiCad) underside vs. RP2350 underside. Note that the RP2350 has a 3V3
 pin on the back, which -- without any modifications to my PCB -- would connect
@@ -488,7 +490,8 @@ solder beneath. I did not find anything good to do this.
 
 ![I planned to insert each transmitter with the pin surrounded by a black ring
 to the top power. Not sure if this is HIGH (datasheet says nothing), but so long
-as we're consistent it's fine](inserting-transmitter.jpeg "fill")
+as we're consistent it's fine. Also notice how TEENY TINY the pad around the leg
+hole is!](inserting-transmitter.jpeg "fill")
 
 I tried with my first transducer, but the copper pad we were soldering too way
 just **too tiny** for the solder to want to gravitate toward it. I got solder
@@ -531,7 +534,12 @@ pins](putty-risers-idea)
    (which inspired my PCB design last week) he simply propped the board upside
    down and soldered the transmitters *because he had metal-plated vias*. 
    1. Thus, one option for us is using vias with `1.5mm` [rivets](https://fab.cba.mit.edu/classes/863.16/doc/tutorials/PCB_Rivets/)
-![Video building ultrasonic scanner uses vias to attach legs](video-attachment.png)
+![Video building ultrasonic scanner uses vias to attach
+legs](video-attachment.png)
+
+5. Confining my transmitters to a small, double-sided
+   [protoboard](https://www.amazon.com/dp/B0C3YYG6CV?lv=shuf&channelId=500&plpRedirect=mhFallback)
+   and extending my PCB with it
 
 I think 4 will work best, but it's most out-of-distribution for me (we didn't
 try rivets). 1 and 2 seem tedious, lossy, but fool-proof. 3 might work and be

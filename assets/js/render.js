@@ -314,6 +314,51 @@ const group = {
 };
 marked.use({ extensions: [group] });
 
+// ===== Collages: {{collage}} =================================================
+
+// Densely packed, pseudo-randomly arranged photos with a little overlap and no
+// frames. Captions show on hover. Each image's caption is its own ![caption];
+// an optional shared caption after | gets a figure number like a group does.
+//   {{collage w=1 | Optional shared caption}}
+//   ![Hover caption](a)
+//   ![Another](b)
+//   {{end collage}}
+// The arrangement is seeded by the first image, so it's the same on every load.
+const collage = {
+  name: "collage",
+  level: "block",
+  start: (src) => src.match(/\{\{\s*collage/i)?.index,
+  tokenizer(src) {
+    const m = src.match(
+      /^\{\{\s*collage\s*(w=\S+)?\s*(?:\|\s*([\s\S]*?))?\s*\}\}\n([\s\S]*?)\{\{\s*end collage\s*\}\}\n?/i,
+    );
+    if (!m) return;
+    const images = [
+      ...m[3].matchAll(/!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)/g),
+    ].map(([, text, href]) => ({ text, href }));
+    return { type: "collage", raw: m[0], width: m[1] ?? "", caption: m[2] ?? "", images };
+  },
+  renderer({ width, caption, images }) {
+    const items = images
+      .map(({ text, href }) => {
+        const src = imgSrc(href);
+        const [w, h] = imgSizes[`${slug}/${href.split(".")[0]}`] ?? [];
+        const cap = text ? `<span class="collage-cap">${marked.parseInline(text)}</span>` : "";
+        return (
+          `<div class="collage-item" tabindex="0"${w ? ` data-aspect="${w / h}"` : ""}>` +
+          `<img src="${src}" data-fb="${imgFallbacks(href).join("|")}" onerror="${onImgError}" alt="${text.replace(/"/g, "&quot;")}">${cap}</div>`
+        );
+      })
+      .join("");
+    const cap = caption
+      ? `<figcaption><b>Figure ${++figNum}</b>: ${marked.parseInline(caption)}</figcaption>`
+      : "";
+    const seed = imgSrc(images[0]?.href ?? "");
+    return `<figure class="${parseOpts(width).cls} img-group"><div class="collage" data-seed="${seed}">${items}</div>${cap}</figure>`;
+  },
+};
+marked.use({ extensions: [collage] });
+
 // ===== Dropdowns: {{dropdown}} ==============================================
 
 // Collapsible section, closed by default; body is regular markdown.
@@ -530,6 +575,82 @@ document.querySelectorAll(".fusion-embed button").forEach((btn) =>
   }),
 );
 
+// ===== Post-render: collage packing ==========================================
+
+// Seeded psuedo-rng for collage (same every load)
+const rng = (seed) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+// Pack rects (unit width) top-down: each goes to the highest, then leftmost,
+// spot where it overlaps neighbours by at most `slack` along an edge. Candidate
+// spots are the edges of what's already placed, so gaps get filled as they open.
+const packCollage = (aspects, rand) => {
+  const n = aspects.length;
+  const base = n <= 2 ? 0.4 : n <= 4 ? 0.33 : 0.27;
+  const slack = -0.015;
+  const rects = [];
+  const order = aspects.map((_, i) => i).sort(() => rand() - 0.5);
+  for (const i of order) {
+    const w = Math.min(base * (0.85 + rand() * 0.35), 0.45 * aspects[i]);
+    const h = w / aspects[i];
+    const xs = [0, 1 - w];
+    const ys = [0];
+    for (const r of rects) {
+      xs.push(r.x + r.w, r.x + r.w - slack, r.x - w, r.x - w + slack);
+      ys.push(r.y, r.y + r.h, r.y + r.h - slack, r.y - h, r.y - h + slack);
+    }
+    let best;
+    for (const y of ys) for (const x of xs) {
+      if (x < 0 || x + w > 1 + 1e-9 || y < 0) continue;
+      const clash = rects.some(
+        (r) =>
+          Math.min(x + w, r.x + r.w) - Math.max(x, r.x) > slack &&
+          Math.min(y + h, r.y + r.h) - Math.max(y, r.y) > slack,
+      );
+      if (clash) continue;
+      const score = y + x * 0.05 + rand() * 0.01; // highest spot first so gaps fill before a new row starts
+      if (!best || score < best.score) best = { x, y, w, h, score, i };
+    }
+    rects.push(best ?? { x: 0, y: Math.max(0, ...rects.map((r) => r.y + r.h)), w, h, i });
+  }
+  return rects;
+};
+
+// Aspect (w/h) from sizes.json when known, else wait for the photo to load
+const photoAspect = (item) => {
+  if (item.dataset.aspect) return +item.dataset.aspect;
+  const img = item.querySelector("img");
+  return new Promise((done) => {
+    const read = () => done(img.naturalWidth / img.naturalHeight || 1.5);
+    if (img.complete && img.naturalWidth) read();
+    else {
+      img.addEventListener("load", read, { once: true });
+      setTimeout(() => done(1.5), 5000);
+    }
+  });
+};
+
+document.querySelectorAll(".collage").forEach(async (box) => {
+  const items = [...box.querySelectorAll(".collage-item")];
+  const aspects = await Promise.all(items.map(photoAspect));
+  const rects = packCollage(aspects, rng(hash(box.dataset.seed)));
+  const height = Math.max(...rects.map((r) => r.y + r.h));
+  box.style.aspectRatio = `1 / ${height}`;
+  rects.forEach(({ i, x, y, w, h }, z) => {
+    const s = items[i].style;
+    s.left = `${(x * 100).toFixed(3)}%`;
+    s.top = `${((y / height) * 100).toFixed(3)}%`;
+    s.width = `${(w * 100).toFixed(3)}%`;
+    s.aspectRatio = aspects[i];
+    s.zIndex = z + 1;
+  });
+  box.classList.add("laid-out");
+});
+
 // ===== Lightbox photo enlargement ============================================
 
 // Lightbox: click a photo to view it large; any click (or Esc) closes
@@ -539,7 +660,7 @@ lightbox.innerHTML = `<img alt="">`;
 document.body.append(lightbox);
 const lightboxImg = lightbox.querySelector("img");
 lightbox.addEventListener("click", () => lightbox.close());
-document.querySelectorAll(".polaroid img:not(.tape)").forEach((img) =>
+document.querySelectorAll(".polaroid img:not(.tape), .collage-item img").forEach((img) =>
   img.addEventListener("click", () => {
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;

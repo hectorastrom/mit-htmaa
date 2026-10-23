@@ -25,6 +25,14 @@ GROUP  (side by side, max 3, one shared caption + figure number)
   ![](b "pos=top")
   {{end group}}
 
+COLLAGE  (frameless photos packed densely at pseudo-random spots, slight overlap)
+  {{collage w=1 | Optional shared caption, gets a figure number}}
+  ![Shown on hover](a)
+  ![Another hover caption](b)
+  {{end collage}}
+    Layout is seeded by the first image, so it never changes between loads.
+    Click a photo to enlarge it. Per-image options (fit/pos) don't apply.
+
 DROPDOWN  (collapsible, closed by default; body is full markdown)
   {{dropdown Summary text, inline markdown works}}
   - anything

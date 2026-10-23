@@ -1,7 +1,7 @@
 ---
 title: Week 6
 post-created: 2026-10-18
-post-updated: 2026-10-18
+post-updated: 2026-10-21
 source: https://academy.cba.mit.edu/classes/electronics_production/index.html
 ---
 !["Complete" linear ultrasonic phased array PCB, designed last week. Read below

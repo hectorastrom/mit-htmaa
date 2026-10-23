@@ -34,13 +34,12 @@ make progress toward this final project.
 1. **Week 5** (electronics design): design PCB for all ultrasound transmitters
 1. **Week 6** (electronics production, PCB mill): print PCB for hex ultrasound
    transmitters
-1. **Week 7** (CNC): sound laser hexagonal housing 
+1. **Week 7** (CNC): side quest: wood not useful to us
 1. **Week 8** (input devices): camera localization/tracking system
-1. **Week 9** (output devices): motor tracking from camera tracking; drive all speakers
+1. **Week 9** (output devices): driving speakers; math
 1. **Week 10** (wildcard week, molding/casting): 
-1. **Week 11** (mechanical, machine design): tracking mechanism, machine tilt
-1. **Week 12** (networking, communications): wireless microphone / RC controller to
-   steer? 
+1. **Week 11** (mechanical, machine design): group project side quest
+1. **Week 12** (networking, communications): syncing multiple modular units
 1. **Week 13** (system integration)
 
 ## Week-by-week Progress
@@ -358,7 +357,11 @@ audio input from a microphone.
 1. [Video: DIY audio laser with good explanations](https://www.youtube.com/watch?v=9hD5FPVSsV0&t=22s)
 1. [Paper: Practical Guide to Ultrasound Beam
    Forming](https://www.mdpi.com/2076-3417/8/9/1544)
-1. [Video: Circuit design](https://youtu.be/aBdVfUnS-pM?si=PuFrVHyFNDxLE1dQ&t=79)
+1. [Video: Circuit
+   design](https://youtu.be/aBdVfUnS-pM?si=PuFrVHyFNDxLE1dQ&t=79)
+1. [Thesis: Pompei parametric speaker work
+   (2002)](https://dspace.mit.edu/entities/publication/86e68c9c-9436-4183-84c9-f968cd13b104)
+
 
 ### History
 1. [Article: NYT on Dr. Pompei (MIT) revitalizing the parametric speaker](https://www.nytimes.com/2001/05/15/science/an-audio-spotlight-creates-a-personal-wall-of-sound.html)

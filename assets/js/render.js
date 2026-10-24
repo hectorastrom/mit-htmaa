@@ -790,9 +790,13 @@ if (location.hash) {
 // ===== Unit conversion tooltips ==============================================
 
 // Hovering a `1.5 in` / `0.4mm` / `cm` / `mil` value in inline code shows it in
-// the other three units
+// the other three units; `"` is an alias for in, and `'` / `ft` (feet) convert
+// to the same units
 const MM_PER = { mm: 1, cm: 10, in: 25.4, mil: 0.0254 };
-const unitRe = /(\d*\.?\d+)\s*(mm|cm|in|mil)\b/g;
+const UNIT_ALIAS = { '"': "in", "'": "ft", ft: "ft" };
+const FT_MM = 304.8;
+const unitRe = /(\d*\.?\d+)\s*((?:mm|cm|in|mil|ft)\b|["'])/g;
+const toMm = (num, unit) => num * (unit === "ft" ? FT_MM : MM_PER[unit]);
 const fmt = (n, u) => String(parseFloat(n.toFixed(u === "mil" ? 2 : 4)));
 
 for (const code of document.querySelectorAll("#post-body :not(pre) > code")) {
@@ -803,7 +807,10 @@ for (const code of document.querySelectorAll("#post-body :not(pre) > code")) {
     .replace(/</g, "&lt;")
     .replace(
       unitRe,
-      (m, num, unit) => `<span class="unit-val" data-mm="${num * MM_PER[unit]}" data-unit="${unit}">${m}</span>`,
+      (m, num, unit) => {
+        const u = UNIT_ALIAS[unit] ?? unit;
+        return `<span class="unit-val" data-mm="${toMm(num, u)}" data-unit="${u}">${m}</span>`;
+      },
     );
 }
 

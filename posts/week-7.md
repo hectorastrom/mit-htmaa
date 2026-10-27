@@ -183,8 +183,7 @@ provide an opening to the lower level of the table.
 
 Short answer: let's just hope nobody sits in the center. There are stress
 formulas for
-[plates](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Structural_Mechanics_,
-(Wierzbicki)/03%3A_Development_of_Constitutive_Equations_of_Continuum%2C_Beams_and_Plates/3.07%3A_Stress_Formula_for_Plates),
+[plates](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Structural_Mechanics),
 but intuitively we can see that a `~20in` gap across the center between supports
 on a `7/16"` OSB isn't going to tolerate heavy strain. Knowing, however, that
 our beams our sound, we can simply add a center spine support, which should be
@@ -209,13 +208,183 @@ There are two solutions to this problem:
 2. Adding dogbones
    ([tutorial](https://www.youtube.com/watch?v=fj4lZdQKQ4w&t=38s))
 
-While dogbones have been recommended for this week, there's no way to make them
-invisible when the slot interface is facing up toward the tabletop. 
+Both options will leave some non-uniformity in the surface of my tabletop. Since
+the dogbones are so easy to add with the plugin, I opted for them. This
+[fablab](https://fablab.ruc.dk/more-elegant-cnc-dogbones/) article also notes
+that dogbones can be made significantly less noticeable by adding `0.3mm` corner
+interference. I'll opt for this configuration, also to make the tabletop
+sturdier on the supports. This may result in a fair bit of sanding and
+hammering, but the table should be sturdier and prettier.
+
+![](dogbone-configuration.png)
+
+### Second level
+I mirrored the top face over the center of legs. Now it's looking more like a table.
+
+![](bottom-face.png)
+
+One big surprise is that the maximum height for the legs that still felt visually
+proportional was `12in`, which is a *very short* table. The top face is about
+`40in` across the top face, which is near the limit we can make on a single `48"
+x 48"` sheet (though not completely at the limit). 
+
+I returned to the original sketch and enlarged the table slightly, to occupy
+nearly all of the `48"` sheet. Here's how the table looks now, with `24"` legs.
+
+![24" legs and a wider tabletop](widened-top.png)
+
+{{hide}}
+![Played around with alternative shapes for the legs, like this violin-like
+shape, but didn't like it](violin-center.png "w=1/4")
+{{end hide}}
+
+I added some additional supports beneath the base plate so the table isn't just
+sitting on the ground. These five are each `1.5"` long, and required additional
+dogboning. I also assigned a pine material to all bodies.
+
+![](baby-legs.png)
+
+I'll be honest: *I don't love it*. I guess this is what the process of improving
+my design abilities *feels* like. That said, I'm more interested in improving my
+machining knowledge and exposure to each stage of the process from design ->
+build. Thus, we'll move on to the next stage: CAM.
+
+![](pre-cam-result.png)
+
+## Redoing all my slots
+A huge piece of feedback I got from both Ben and Anthony (TAs) is that the
+press/friction fit with the tighter dogbone *probably* won't be structurally
+sound to hold my table up. Thus, I might consider adding a support that extrudes
+out wider below the top board so that there is normal force with each support in
+addition to the friction fit. I'll show what I mean:
+
+![](new-slot-supports.png)
+
+I also need to add some tolerance to the cutouts so that it's not such a tight
+squeeze with each of my 15 legs. So I added a baby "slack" inset of `0.008in`
+(determined with caliper on group tolerances cutout) to make that less of a
+tight fit.
+
+![](slack-inset.png)
+
+I then copied the exact path pattern parameters I used for cutting a wider frame
+on the inset extrusion.
+
+I only extruded each of these features by `material_thickness`, so that I can
+extrude a wider rectangle (the normal supports) beneath the top panel. I started
+a sketch on the bottom face of the top panel, then created a rectangle centered
+at the same point as the previous but with `1.25x` the dimensions all around.
+
+![Sketch to be extruded into wider base](1-25x-rectangle.png)
+
+I then extruded this wider rectangle to the table height.
+
+![](wider-slot-extrusion.png)
+
+I will use the same Path pattern to repeat these, then use the combine tool to
+merge the top and bottoms of each. 
+
+Actually: even better, I just went back and made the thin top -> thick middle ->
+thin bottom legs a component, then used the Path Pattern on that entire
+combination. 
+
+![Path pattern with the complete leg component](leg-path-pattern.png)
+
+And after *much* more work than expected, here is the new CAD:
+![V2 table, now with legs that actually support!](table-v2.png)
+
+This post is not written perfectly chronologically. I did a lot of the
+[CAM](#cam) stuff just below *before* redoing my CAD with these good supports.
+However, the steps remain the same. So while I won't update the images below, I
+will redo the CAM exactly as described for this assembly.
+
+Don't forget to dogbone!
+![Dogbones applied to slot inserts and ALL legs, which now have internal corners.](last-dogbones.png "w=1/2")
+
+---
+# CAM
+To start this process, I watched Anthony's [CAM
+tutorial](https://vimeo.com/1127704858?share=copy&fl=sv&fe=ci).{{later Oct 27 |
+I went through most of this CAM process on a previous design with the
+friction-supported slots, so the images below look slightly different from the
+same steps in my final design.}}
+
+### Arrangement
+1. Turn all bodies into components
+2. Swap from Design > Manufacture mode
+3. Setup > Create New Manufacturing Model (creates a one-way link from design to
+   manufacture but not backwards)
+4. Right click on model and edit it
+5. Create a new `48"x48"` rectangle sketch to the side
+6. Modify > Arrange, then place all parts onto two sheets
+
+![All my parts arranged onto two 48"x48" OSB sheets](arrange-done.png)
+
+### CAM Setup
+1. Finish manufacturing model
+2. Visit Milling tab
+3. Create new setup
+4. Adjust axes of setup so Z is pointed up
+![Select Orientation as Z axis/plane & X axis, then select top face of part as
+normal](z-axis "w=1/2")
+5. Adjust Stock to be a fixed size box of size 48x48x7/16
+6. Adjust orientation again to set origin at corner of stock: positive X to
+   right, positive Y to back of machine, and positive Z up
+7. Set Stock Point to a Box Point at a top corner of our stock where axes are
+   correct
+![](correct-box-point.png "w=1/2")
+
+### Tool Paths
+1. Create a new 2D Contour to edit
+2. Create a new tool for this 3/8" setup
+![](3-8in-tool-setup.png "w=1/2")
+3. Select the bottom faces in the Geometry tab
+4. Add tabs around our cuts
+![](tabs.png)
+5. Add a `-0.03"` offset to the Bottom Height in the heights tab
+6. Leave the rest of the settings as is, and hit Ok
+![](big-leadin.png "w=1/2")
+
+Green is what material is left behind. We notice that our dogbones are missing.
+This is because the Lead in length, a bit of an additional *swoop* that the
+endmill does before each edge, is too big to fit in these `7/16"` slots. 
+
+7. Adjusting lead-in from `0.37" -> 0.0175"` resolved the cuts
+
+Now we want to do a second pass with the finer, `1/4"` endmill. This will cut
+out the dogbone slots.
+
+1. Duplicate the previous 2D Contour
+2. Change the tool to a `1/4"` endmill, 10,000 RPM, 90 in/min feedrate
+3. In Geometry, disable the tabs (don't have to cut those out again) and **add
+   Rest Machining** to `3/8"`, telling the CAM that this is a pass after
+   previous machining with a `3/8"` tool.
+4. Go to Passes tab and add multiple passes, each of height `0.25"`, since this
+   is a weaker tool
+
+### Verification
+1. Add tabs around areas of aggressive paths
+1. Check Simulated path
+1. Post process with the Avid CNC machine selected (the one in the shop)
+1. Export GCode to USB
+
+{{group w=1 | My two toolpaths}}
+![](cam-1.png)
+![](cam-2.png)
+{{end group}}
 
 
 ---
 
 # Milling
+Anthony walked me through the complete milling process.
+
+TODO: document
+
+---
+
+# Assembly
+
 
 --- 
 

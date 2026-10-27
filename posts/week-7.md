@@ -377,13 +377,61 @@ out the dogbone slots.
 ---
 
 # Milling
-Anthony walked me through the complete milling process.
+In addition to helping me with CAM, Anthony walked me through the complete
+milling process. It can be summarized into the following steps:
+1. Load a `4ft x 4ft` plywood board onto the bed
+1. Use a nail gun with plastic nails (strong compression strength, very weak
+   shear strength) to secure sheet (around 7x7 over the full sheet)
+1. Enable mill, jog it to the bottom left corner of the bed (the location where
+   +X is right, +Y is in, and +Z is up)
+1. Ensure the right endmill is attached (start with `3/8"`), or swap it
+    1. Swap: first detach bristle guard, use two wrenches to unscrew old endmill,
+       then use two wrenches to screw in new one
+![OSB sheet on CNC](cnc-with-sheet.jpeg)
 
-TODO: document
+1. Use the electronic Auto Z Touch Plate
+    1. Initially center the X, Y, and Z
+    1. For endmill swap mid-job, only Z needs to be updated
+1. Load GCode of my cut
+1. Enable Relay 1 (separate power for vacuum)
+1. Lower feed rate to 25% (of max) for start of cut, then raise when things look good
+![Software that drives the CNC](cnc-software.jpeg)
+1. "Cycle Start GCode" to start cut
+1. Listen for the start that cutting sounds normal, observe that we cut through
+   board (but not more)
+1. Monitor the complete job (takes <10m)
+![Milling the legs](https://drive.google.com/file/d/18itfMvM9MCL4HmOyDJi0qRKaXj_lresc/view?usp=drive_link)
+
+1. Midway: swap the bit from `3/8"` to `1/4"`
+1. Update tool in tool change tab from 1->2
+1. Start second cut
+![Milling the base](https://drive.google.com/file/d/1v-5SCw81rLIAHXuQvpA4beMntTEsNEUv/view?usp=drive_link)
+
+Our jobs required two sheets, so midway through we removed the old sheet (with a
+mix of a crowbar and hammer), vacuumed, and attached the second one. We remove
+tabs with a tool similar to those that are used to cut off casts, which is very
+quick.
+
+For small pieces it's
+important to be delicate to not break them when removing, so the hammer + wood
+block is preferred. Extra plastic screws are easily
+sheered off if you rub them around.
+
+Here are the legs after the job was complete, tabs still in place (since it'll
+be easiest to band-saw those off later).
+
+![Legs of the table!](legs-cut-out.jpeg)
+
+Now onto post-processing & assembly!
 
 ---
 
 # Assembly
+## Post-processing
+Post processing involves removing extra tabs, sanding the edges, and sanding the
+surface. 
+
+## Building
 
 
 --- 

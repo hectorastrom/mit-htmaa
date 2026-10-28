@@ -1,15 +1,15 @@
 ---
 title: Week 7
 post-created: 2026-10-23
-post-updated: 2026-10-23
-source: 
+post-updated: 2026-10-28
+source: https://academy.cba.mit.edu/classes/computer_machining/index.html
 ---
-{{hide}}
-![Description of final result](final-result)
-{{end hide}}
+{{group w=1 | My OSB coffee table}}
+![](final-result-1.jpeg "fill")
+![](final-result-2.jpeg "fill")
+{{end group}}
 
-# Overview
-The goal of this week was to...
+The goal of this week was to make something big on the CNC machine. 
 
 {{hide}}
 ### Peer highlights
@@ -18,10 +18,6 @@ other students in the class made that I found to be *astonishing*.
 
 1. 
 {{end hide}}
-
-## Learnings
-
-## Remaining todo
 
 ---
 
@@ -214,7 +210,9 @@ the dogbones are so easy to add with the plugin, I opted for them. This
 that dogbones can be made significantly less noticeable by adding `0.3mm` corner
 interference. I'll opt for this configuration, also to make the tabletop
 sturdier on the supports. This may result in a fair bit of sanding and
-hammering, but the table should be sturdier and prettier.
+hammering, but the table should be sturdier and prettier.{{later Oct 26 | I
+ended up reverting the corner interference when I later changed the supports to
+use normal force instead of just friction, for ease of assembly.}}
 
 ![](dogbone-configuration.png)
 
@@ -299,7 +297,11 @@ However, the steps remain the same. So while I won't update the images below, I
 will redo the CAM exactly as described for this assembly.
 
 Don't forget to dogbone!
-![Dogbones applied to slot inserts and ALL legs, which now have internal corners.](last-dogbones.png "w=1/2")
+![Dogbones applied to slot inserts and ALL legs, which now have internal
+corners.](last-dogbones.png "w=1/2")
+
+**Fusion model** *(click to view)*:
+{{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72b39af92a87c5326fa?mode=embed}}
 
 ---
 # CAM
@@ -373,6 +375,18 @@ out the dogbone slots.
 ![](cam-2.png)
 {{end group}}
 
+> The final CAM, if you visit my file, ended up very **hacky**. I was running into
+> challenges aligning the faces of the legs, whereby the wider part of the leg
+> would be larger than `material_thickness` in width, which isn't possible since
+> we're cutting everything out of one sheet of wood. Thus, in the stock
+> definition dialogue, I would run into the warning that part of our design was
+> taller than the stock. To *ignore* this, I just fixed a single leg to be a
+> uniform thickness, duplicated it to the number of legs I want + a couple
+> spares, and arranged those so the flat face was face-down on the stock (having
+> a taller part than the stock doesn't actually affect the final part, since
+> it'll just get cropped to the height in reality). I also forgot to arrange the
+> small legs, so those were printed separately.
+
 
 ---
 
@@ -422,27 +436,81 @@ be easiest to band-saw those off later).
 
 ![Legs of the table!](legs-cut-out.jpeg)
 
-Now onto post-processing & assembly!
+I removed the tabs between the legs using the bandsaw, which was easy and very
+satisfying.
+
+![](bandsaw.jpeg)
+
+Now onto assembly!
 
 ---
 
 # Assembly
 ## Post-processing
-Post processing involves removing extra tabs, sanding the edges, and sanding the
-surface. 
+Post processing involved removing extra tabs, sanding the edges, and sanding the
+surface. I also discovered midway through that I had forgot to mill the tiny
+legs, so Anthony was kind enough to add those into Xiaozao's job.
+
+![Little legs, milled separately and sanded by hand](little-legs.jpeg)
+
+Sanding was done with a [disc
+sander](https://www.homedepot.com/p/DEWALT-3-Amp-Corded-5-in-Random-Orbital-Hook-and-Loop-Sander-DWE6421K/206036887?source=shoppingads&locale=en-US&fp=ggl),
+which was fast. I sanded each face of my parts. I also sanded along the edges,
+using the sander to remove excess material left over from tabs or a shallow
+mill. You can always sand longer to get an even smoother finish, but I sanded to
+the point where the probability of getting a splinter by dragging your hand across the
+board dropped from `80%` to `10%`. 
+
+![Before and after of sanding. Left is the unsanded bottom face, while right is
+the sanded top face. Note the excess material around the sides of the unsanded
+face](before-after-sand.jpeg)
 
 ## Building
+Building worked really well, as the slots were near *perfect* cut so that you
+needed a good amount of force to insert them (implying a tight and durable fit)
+but not so much that any additional sanding had to be done. I did break one leg
+in the process of trying to insert it, but thankfully milled a couple extras to
+prepare for that event.
 
+I did one last round of sanding along the top face of the table, partially to
+resolve rough patches
+I had initially missed, but mainly to better blend the legs and table surface to a
+uniform height.
+
+![Sanding the face to level the leg inserts](sanding-2.jpeg)
+
+And here's the final result, which you've already seen above:
+
+![](final-result-1.jpeg)
 
 --- 
+# Reflections
+This week was very enjoyable, and I was pleasantly surprised at the ease of
+assembly of the final table. I found much of the processing, like sanding or the
+bandsaw, to be meditative work. It's just a table, and OSB isn't exactly the
+prettiest thing, but I love it more than the results of any previous week
+because it *works*. I definitely intend to do more wood working in the future.
+
+## Learnings
+- Leave slack room around slots (around `0.008"` on our mill with OSB)
+- Use Path Pattern tool in Fusion on as late of a feature as possible, rather
+  than copying multiple identical Path Patterns for each feature.
+- CAM can be hacked
+- Design slots that are supported by compression force, not just friction
+- Make supports on each axis of movement uniform
+
+## Future
+To improve the durability of the table, I want to apply wood glue at each joint
+to fasten them more firmly. I would also like to apply an oil based primer
+all over, especially the edges, then an oil based polyurethane as a protective
+film around. 
+
+---
+
 
 # Other work
-## Website improvements
-
 ## Final project updates
-
----
-
----
-
-# Artifacts
+I have not done any more labor toward my final project beyond planning. On
+Monday I met with Ben (TA) to just get his two-cents on the project, and he gave
+some good advice around how to easily solder transducers and how to make my
+final PCBs less error prone with the use of daughter boards. 

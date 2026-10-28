@@ -120,6 +120,26 @@ horizontally than vertically for a good demo. We definitely don't need to move
 as much vertically as horizontally, so that usage desire *should* be reflected
 in our design. 
 
+### Week 7
+I didn't work on my final project beyond doing some planning with Ben (TA)
+during office hours. Here was some great advice he offered on final project
+design: 
+- Put transducers on a separate board with header pins that links transducer daughter board to control mother board
+- Easiest way to solder in transducers is to just put them upside-down and apply
+  solder to pad / pin sticking up from backside
+    - This is *so* much simpler than the ideas I had in week 6
+- Fine to order 2-sided boards off JLCPCB for final project - minimum 5
+- On one vs. many MCUs:
+    - Argument **for** MCU per board is to create modular, standalone units,
+      that can also sync to a main system
+    - Argument against multiple MCUs is complication and cost (need to device
+      protocol to sync them all)
+    - If we were to go single MCU route, we'd need a shift register or [pin
+      expander](https://www.adafruit.com/product/5346?gad_campaignid=23986111167&gbraid=0AAAAADx9JvRPE1rEERu982J3lC-48eUM3)
+      of some kind to time-share PWM generation across many units
+- Really leaning toward planar array geometry rather than 2D array for more
+  precision on that axis
+
 ---
 # Theory
 

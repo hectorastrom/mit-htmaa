@@ -9,7 +9,9 @@ source: https://academy.cba.mit.edu/classes/computer_machining/index.html
 ![](final-result-2.jpeg "fill")
 {{end group}}
 
-The goal of this week was to make something big on the CNC machine. 
+The goal of this week was to make something big on the CNC machine. I rarely
+make big things, so I was quite intimidated this assignment. It ended up being
+my favorite creation yet. 
 
 {{hide}}
 ### Peer highlights

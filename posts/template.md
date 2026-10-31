@@ -8,7 +8,6 @@ source:
 ![Description of final result](final-result)
 {{end hide}}
 
-# Overview
 The goal of this week was to...
 
 {{hide}}

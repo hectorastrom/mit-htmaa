@@ -20,8 +20,6 @@ other students in the class made that I found to be *astonishing*.
 
 ## Learnings
 
-## Remaining todo
-
 ---
 
 # Planning

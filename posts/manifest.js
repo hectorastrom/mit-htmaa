@@ -23,5 +23,9 @@ export const posts = [
   {
     slug: "week-7",
     title: "Week 7: CNC",
+  },
+  {
+    slug: "week-8",
+    title: "Week 8: Input Devices",
   }
 ];

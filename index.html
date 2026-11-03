@@ -43,15 +43,15 @@
         document.getElementById("post-list").innerHTML = posts
           .map(
             (p) =>
-              `<li><a href="./weekly.html?post=${p.slug}">${p.title}</a></li>`,
+              `<li><a class="post-link" href="./weekly.html?post=${p.slug}">${p.title}</a></li>`,
           )
           .join("");
 
         const [fpMain, ...fpSub] = finalProject;
         document.getElementById("final-list").innerHTML =
-          `<li><a href="./weekly.html?post=${fpMain.slug}">${fpMain.title}</a><ul>` +
+          `<li><a class="post-link" href="./weekly.html?post=${fpMain.slug}">${fpMain.title}</a><ul>` +
           fpSub
-            .map((p) => `<li><a href="./weekly.html?post=${p.slug}">${p.title}</a></li>`)
+            .map((p) => `<li><a class="post-link" href="./weekly.html?post=${p.slug}">${p.title}</a></li>`)
             .join("") +
           `</ul></li>`;
       </script>

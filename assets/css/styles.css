@@ -91,6 +91,17 @@ a {
     color: #ff746c;
 }
 
+/* Links to other posts: translucent red block on hover, slightly rounded corners */
+a.post-link {
+    background: transparent;
+    padding: 0.05em 0.35em;
+    border-radius: 3px;
+    transition: background 0.15s;
+}
+a.post-link:hover {
+    background: rgba(255, 116, 108, 0.25);
+}
+
 .page {
     margin-left: 25%;
     margin-right: 25%;

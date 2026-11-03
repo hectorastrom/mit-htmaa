@@ -290,8 +290,16 @@ I'll use these numbers in designing the little box that'll hold the servo in
 place as it spins. 
 
 ## Base
-The PCB is `27mm x 44mm`
-I am imagining the complete
+The base is the part that holds the servo, fixed in a tight container, and
+attached to a freely-spinning top plate. This freely spinning top plate is
+surrounded by a cylinder of walls, and supported vertically around the edges (so
+there isn't any roll). These are printed separately. The base will then be
+fastened (in a way I haven't yet thought through) to the top "bullet-shaped"
+cyclops body. Fixing these could maybe be done with pins and pin holes or clamps around
+the outside.
+
+The PCB is `27mm x 44mm`. 
+
 
 ---
 

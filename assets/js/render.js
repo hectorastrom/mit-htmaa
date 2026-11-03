@@ -476,11 +476,17 @@ marked.use({
       token.href = codeRoot + token.href.slice(5);
     // Links to other posts: [week 1](week-1.md#cad) -> weekly.html?post=week-1#cad
     else if (token.type === "link") {
-      const m = token.href.match(/^(?:\.\/)?(?:posts\/)?([\w-]+)\.md(#.*)?$/);
+      const m = token.href.match(/^(?:\.\/)?(?:posts\/)?([\w/-]+)\.md(#.*)?$/);
       if (m) token.href = `weekly.html?post=${m[1]}${m[2] ?? ""}`;
     }
   },
 });
+
+// Mark post links (rendered below) so CSS can give them a block highlight
+const markPostLinks = () =>
+  document
+    .querySelectorAll('#post-body a[href^="weekly.html?post="]')
+    .forEach((a) => a.classList.add("post-link"));
 
 // ===== Raw HTML + Fusion embeds, then render =================================
 
@@ -540,6 +546,7 @@ document.getElementById("post-body").innerHTML = marked
     /<p>%%RAW(\d+)%%<\/p>|%%RAW(\d+)%%/g,
     (_, a, b) => rawBlocks[a ?? b],
   );
+markPostLinks();
 
 // ===== Post-render: place {{later}} notes ====================================
 

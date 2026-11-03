@@ -297,6 +297,10 @@ I am imagining the complete
 
 # Other work
 ## Website improvements
+- Fix unit conversion to detect fractions like `1/32in` and `1 1/8in`
+- Break final project planning page into sub links
+- Turn link highlighting for posts (links to `.md` files within other md files,
+  or links to posts on main page) into a block highlight (e.g. [week-1](week-1.md))
 
 ## Final project updates
 

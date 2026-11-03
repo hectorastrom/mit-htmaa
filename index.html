@@ -36,7 +36,7 @@
       <!-- Private module for this file -->
       <script type="module">
         // Get list of posts (manually maintained)
-        import { posts } from "./posts/manifest.js";
+        import { posts, finalProject } from "./posts/manifest.js";
 
         // Iterate through posts, creating a list item link to them by content
         // in posts iterable
@@ -46,12 +46,18 @@
               `<li><a href="./weekly.html?post=${p.slug}">${p.title}</a></li>`,
           )
           .join("");
+
+        const [fpMain, ...fpSub] = finalProject;
+        document.getElementById("final-list").innerHTML =
+          `<li><a href="./weekly.html?post=${fpMain.slug}">${fpMain.title}</a><ul>` +
+          fpSub
+            .map((p) => `<li><a href="./weekly.html?post=${p.slug}">${p.title}</a></li>`)
+            .join("") +
+          `</ul></li>`;
       </script>
     
       <h1>Final Project</h1>
-      <ul>
-        <li><a href="./weekly.html?post=final-project">Final Project Planning</a></li>
-      </ul>
+      <ul id="final-list"></ul>
     </div>
     <script type="module" src="assets/js/search.js"></script>
     <script type="module" src="assets/js/vim.js"></script>

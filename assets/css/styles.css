@@ -473,6 +473,7 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
     padding: 0;
 }
 #toc li, #weeks li { margin: 0 0 0.6rem; line-height: 1.3; }
+#weeks li.sub { padding-left: 1rem; }
 #toc li.toc-h2 { padding-left: 1rem; font-size: 0.95rem; }
 #toc a, #weeks a {
     color: black;

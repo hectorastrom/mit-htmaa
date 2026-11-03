@@ -2,7 +2,7 @@
 // Request: Generate a JS script to automatically parse markdown files in posts/
 // into complete HTML pages, adhering to the template in weekly.html.
 
-import { posts } from "../../posts/manifest.js";
+import { posts, finalProject } from "../../posts/manifest.js";
 import { marked } from "./vendor/marked.esm.js"; // marked v18.0.14, vendored to skip a CDN round trip
 // see extensions available: https://marked.js.org/using_advanced#extensions
 import { markedHighlight } from "./vendor/marked-highlight.js"
@@ -137,7 +137,9 @@ const tape = (src, layoutSeed = src) => {
 // Known up front from sizes.json (so the frame never flips and shifts the page),
 // with the onload check as a fallback for images added since compress.zsh last ran.
 const imgSizes = await (window.imgSizes ?? {});
-const imgSrc = (href) => `assets/img/${slug}/${href.split(".")[0]}.webp`; // always try .webp first
+// Sub-pages (final-project/circuit) share their folder's image directory
+const imgDir = slug.split("/")[0];
+const imgSrc = (href) => `assets/img/${imgDir}/${href.split(".")[0]}.webp`; // always try .webp first
 // If the .webp isn't there yet (not compressed), fall back to the extension written
 // in the markdown, or png/jpg/jpeg/svg when none was written. Last resort: the draft
 // copy in posts/ (the pre-commit hook moves those into assets/img/<slug>/).
@@ -145,7 +147,7 @@ const imgFallbacks = (href) => {
   const name = href.split(".")[0];
   const ext = href.includes(".") ? href.split(".").pop().toLowerCase() : "";
   const exts = ext && ext !== "webp" ? [ext] : ["png", "jpg", "jpeg", "svg"];
-  return [`assets/img/${slug}/${name}`, `posts/${name}`].flatMap((b) => exts.map((e) => `${b}.${e}`));
+  return [`assets/img/${imgDir}/${name}`, `posts/${name}`].flatMap((b) => exts.map((e) => `${b}.${e}`));
 };
 const onImgError =
   "const f=(this.dataset.fb||'').split('|').filter(Boolean);" +
@@ -165,7 +167,7 @@ const barFill = (w, h, [left, right, top, bottom] = []) => {
 const polaroid = (href, alt, title, layoutSeed) => {
   const { fit, pos } = parseOpts(title);
   const src = imgSrc(href);
-  const [w, h, ...edges] = imgSizes[`${slug}/${href.split(".")[0]}`] ?? [];
+  const [w, h, ...edges] = imgSizes[`${imgDir}/${href.split(".")[0]}`] ?? [];
   const style = [
     pos && `object-position: ${pos}`,
     fit && barFill(w, h, edges) && `background: ${barFill(w, h, edges)}`,
@@ -342,7 +344,7 @@ const collage = {
     const items = images
       .map(({ text, href }) => {
         const src = imgSrc(href);
-        const [w, h] = imgSizes[`${slug}/${href.split(".")[0]}`] ?? [];
+        const [w, h] = imgSizes[`${imgDir}/${href.split(".")[0]}`] ?? [];
         const cap = text ? `<span class="collage-cap">${marked.parseInline(text)}</span>` : "";
         return (
           `<div class="collage-item" tabindex="0"${w ? ` data-aspect="${w / h}"` : ""}>` +
@@ -761,9 +763,15 @@ weeks.innerHTML =
     .join("") +
   `</ul><hr>` +
   `<ul>` +
-  (slug === "final-project"
-    ? `<li class="current">Final Project</li>`
-    : `<li><a href="./weekly.html?post=final-project">Final Project</a></li>`) +
+  finalProject
+    .map(({ slug: s, title }, i) => {
+      const label = i === 0 ? "Final Project" : title;
+      const sub = i ? ` class="sub"` : "";
+      return s === slug
+        ? `<li class="current${i ? " sub" : ""}">${label}</li>`
+        : `<li${sub}><a href="./weekly.html?post=${s}">${label}</a></li>`;
+    })
+    .join("") +
   `</ul>`;
 document.body.append(weeks);
 

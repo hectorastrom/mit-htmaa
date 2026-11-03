@@ -127,7 +127,132 @@ containing a mic, camera, and MicroSD. I didn't need to add a separate
 symbol/footprint for this since it mounts the ESP32-S3 directly using a very
 dense connector at the bottom of the board.
 
+{{group w=1 | XIAO ESP-S3 and Sense module pinouts}}
+![](esp32-s3-pinout.png)
+![](sense-pinout.png)
+{{end group}}
 
+Aside from controlling a camera module, we want this board to drive a servo. A
+small servo is easy to drive, requiring 3 pins: 
+1. 5V power (red)
+2. GND (brown)
+3. Signal line (3.3V GPIO) (yellow)
+
+In addition, it's good if we add a 100uF bulk cap from 5V to GND. 
+
+I found this
+[MG90S](https://www.electronicoscaldas.com/datasheet/MG90S_Tower-Pro.pdf) in
+EDS, which I'll use. Using a servo limits us to 180° of rotation, but avoids
+having to use an H-bridge and (more annoyingly) external power source. This
+whole device should work from a standard USB port. 
+
+So this PCB is dead simple: 
+1. ESP32-S3
+2. 3 pin header to plug motor onto
+3. 100uF bulk cap
+4. On/off button ([link](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/B3SN-3112P/27856))
+
+I have to suppress the voice in my head that says "simple is lame," in favor of
+something that'll actually work (unlike my ambitious [week 6 board](week-6.md)). 
+
+## Schematic
+
+![Completed schematic](completed-schematic.png)
+
+The schematic consists of the XIAO wired `D0` to the signal pin on the servo (header) and
+`D1` to the button that will toggle power. We also connect `5V` power (sourced
+from USB-C connection) to the header. I add no-connections almost everywhere,
+including the internally-jumped GND pins in the XIAO.
+
+The ERC passed on the first try.
+
+All of KiCad was much easier this time around, due to the fact that the board is
+OOMs simpler and I have done things at least once this time. I always think of
+skill acquisition / mastery as a process of diminishing returns. Your knowledge
+is this rough landscape of hills and valleys, and practice is like a high grit
+sand paper (the size of the world) rubbing across it. On a first pass, most of
+those mountains will drop to 1/4 of their size, and everything will look much
+flatter. Subsequent passes won't do as much, so it's *really* important you do
+those first five passes or so to consider something settled. For PCB design,
+this was pass two. So it was definitely still unnatural, but I was no longer
+flying in the dark. Turns out my notes from [week-5](week-5.md) were actually
+super helpful!
+
+## Layout
+
+Referring to my notes from week 5, the first thing we should always do before
+laying out the PCB is to define our design rules. Otherwise, we'll work against
+ourselves by drawing traces too small or tightly packed. For this time around, I
+had the joy of designing a small board, so I figured I'd make it as quick to
+manufacture as possible. One big learning from [week 6](week-6.md) was that we can
+*dramatically* reduce milling time by setting all clearances (e.g. trace to
+trace separation, and trace to copper GND zone clearance) to `0.8mm`, so that
+the `1/32in` endmill can fit between them. We want to maximize the amount of
+work that this big and fast endmill does. We'll still need the `1/64in` endmill
+for the (mostly unused) XIAO pins, which are tightly packed. 
+
+I referred to week-6's design rules, but updated the clearance to `0.8mm` where
+I could.
+
+{{group w=1 | Design rules of our Bantam mill, with clearances increased to
+0.8mm for the 1/32 endmill}}
+![](constraints.png)
+![](netclass-rules.png)
+![](copper-zone-rules.png)
+{{end group}}
+
+This layout was easy to configure, and required zero jumpers and only 1 layer.
+It's something we'd usually breadboard, but in the spirit of reproducibility and
+building something for a single function, it's a good idea to make a PCB. 
+![](completed-layout.png)
+
+The only weird thing I had to do to pass the DRC was add a custom
+clearance exception for the XIAO. This was done using a Custom Rule, which
+Claude generated for me.
+
+![](custom-design-exception.png "w=1/2")
+
+It's pasted here:
+```
+(version 1)
+(rule "XIAO pad clearance"
+  (constraint clearance (min 0.4mm))
+  (condition "A.memberOfFootprint('U1') && B.memberOfFootprint('U1')"))
+```
+
+This simply defines a rule with a name, sets a constraint on the clearance to be
+below the `0.8mm` we've defined globally, but high enough so it fits the XIAO
+spacing, and then applies that conditionally to any footprints named `U1` on
+both layers (both layers is unnecessary).
+
+## Milling
+After gently reminding myself how to use the Bantam mill (by reading my previous
+week's work!) I got the job setup. In fact, it's going in the background while
+I'm writing this!
+
+As a reminder: 
+1. Turn on the machine
+2. Load a Copper-FR1 sheet, if one isn't already there (previous students had
+   left one for me this time :D)
+3. Insert the `1/64in` endmill if needed for the job (you'll know because regions
+   that can't be milled will appear red)
+4. Upload the `F.Cu`, `Edge.Cuts` and `-PTH.drl` files to the job
+5. Mill only your job
+6. Swap the tool to the `1/32in` endmill halfway
+7. Vacuum, then carefully remove your board
+
+![My job loaded next to those of other students](mill-jobs.heic)
+
+Milling took less than 15 minutes and worked flawlessly.
+![](mill-done.png)
+
+Oops, I realize I forgot the bulk cap. Honestly, I could pretty easily attach
+one between the ground plane and the top 5V trace, but I doubt we'll actually
+need it. If my servo starts acting funky I'll consider adding it. 
+
+![All my parts collected, ready for soldering](all-parts-for-pcb.png)
+
+## Soldering
 
 ---
 
@@ -136,6 +261,37 @@ dense connector at the bottom of the board.
 --- 
 
 # Enclosure design
+## Press-Fitting the Servo
+We want the servo to turn a load reliably. So I need a way to fasten my servo to
+the rest of the enclosure. The servo is fitted with a `4.8mm` gear on top, with
+an M2 screw hole in the middle. My idea for how to attach the servo to the load
+is to make a slightly-too-small hole for the gear, press the gear hard into it
+so the metal threads make their own slots, then add an M2 screw so it doesn't
+move vertically. I printed some test pieces for this.
+
+![Trying different press-hole sizes](45-to-465mm-holes.png)
+
+To attach these, I have to press with quite a lot of force. It leaves little
+plastic cutouts where the gears go.
+
+![](gear-indent.png)
+
+> Side note: I love this process of rapid prototyping with a 3D printer. Just
+> have an idea for a mount and test it in 2s!
+
+We should not go any less than `4.65mm`.
+
+![Even 4.65mm was a tight fit, so we'll call it
+there!](trying-on-gear-mounts.png)
+
+The servo measures `12.32mm` x `22.87mm` with my caliper. On one `12mm` end,
+there's a cutout for the three parallel cables that needs to be accounted for.
+I'll use these numbers in designing the little box that'll hold the servo in
+place as it spins. 
+
+## Base
+The PCB is `27mm x 44mm`
+I am imagining the complete
 
 ---
 

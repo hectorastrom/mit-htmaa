@@ -120,7 +120,7 @@ This will teach me about necessary electronic principles in preparation for my
 [final project](final-project.md). 
 
 One resource I found early on when trying to do this was [a
-video](https://www.youtube.com/watch?v=z4uxC7ISd-c) building a sonar scanner
+video](https://www.youtube.com/watch/?v=z4uxC7ISd-c) building a sonar scanner
 (phased array with a receiver). Notably, bitluni, the creator of the video, also
 included a link to his [8-unit phased
 array](https://aisler.net/h8lw7e-bitluni/archive/array8integrated) (create an

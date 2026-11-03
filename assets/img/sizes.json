@@ -247,5 +247,20 @@
   "week-7/violin-center": [1502, 906, "343945", "353A46", "404551", "2E333F"],
   "week-7/widened-top": [1814, 992, "323743", "323743", "323743", "333844"],
   "week-7/wider-slot-extrusion": [1926, 762, "3B414D", "434954", "3F444F", "3D3F47"],
-  "week-7/z-axis": [2160, 600, "3F4547", "414A59", "4C535D", "3D434E"]
+  "week-7/z-axis": [2160, 600, "3F4547", "414A59", "4C535D", "3D434E"],
+  "week-8/4.5mm-servo-hole": [1306, 1104, "2F3440", "303541", "2F3440", "303541"],
+  "week-8/45-to-465mm-holes": [1884, 708, "343945", "313642", "2F3440", "313642"],
+  "week-8/all-parts-for-pcb": [1724, 1472, "9C856F", "D4C4AD", "BAA68E", "B29E86"],
+  "week-8/completed-layout": [1056, 1168, "011024", "011024", "011024", "011024"],
+  "week-8/completed-schematic": [1664, 1056, "F5F2EE", "F0EAE5", "F5F3EF", "E8DAD6"],
+  "week-8/constraints": [2268, 1246, "272223", "413E3D", "323232", "46423E"],
+  "week-8/copper-zone-rules": [1522, 854, "353435", "3E3E3D", "454546", "383838"],
+  "week-8/custom-design-exception": [1486, 900, "2E2526", "1B1B1B", "393A3C", "1F1F1F"],
+  "week-8/esp32-s3-pinout": [2400, 1350, "2B2B2B", "2B2B2B", "2B2B2B", "2B2B2B"],
+  "week-8/gear-indent": [1112, 1120, "6D4D4E", "B7AD98", "A3998B", "8D6C61"],
+  "week-8/mill-done": [1114, 1382, "74746E", "8B6E54", "614E40", "42413A"],
+  "week-8/mill-jobs": [2400, 1800, "B6A99C", "7E6F6E", "4E3B17", "88725F"],
+  "week-8/netclass-rules": [2272, 764, "2A2122", "222222", "333333", "757575"],
+  "week-8/sense-pinout": [2400, 1350, "2B2B2B", "2B2B2B", "2B2B2B", "2B2B2B"],
+  "week-8/trying-on-gear-mounts": [996, 866, "947B5C", "D3C8B5", "AD9678", "B7A48A"]
 }

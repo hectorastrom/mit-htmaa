@@ -795,8 +795,15 @@ if (location.hash) {
 const MM_PER = { mm: 1, cm: 10, in: 25.4, mil: 0.0254 };
 const UNIT_ALIAS = { '"': "in", "'": "ft", ft: "ft" };
 const FT_MM = 304.8;
-const unitRe = /(\d*\.?\d+)\s*((?:mm|cm|in|mil|ft)\b|["'])/g;
-const toMm = (num, unit) => num * (unit === "ft" ? FT_MM : MM_PER[unit]);
+// number = mixed (`1 1/2`), fraction (`1/32`), or decimal
+const unitRe =
+  /((?:\d+\s+)?\d+\/\d+|\d*\.?\d+)\s*((?:mm|cm|in|mil|ft)\b|["'])/g;
+const parseNum = (s) => {
+  const m = s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+  return m ? +(m[1] ?? 0) + m[2] / m[3] : parseFloat(s);
+};
+const toMm = (num, unit) =>
+  parseNum(num) * (unit === "ft" ? FT_MM : MM_PER[unit]);
 const fmt = (n, u) => String(parseFloat(n.toFixed(u === "mil" ? 2 : 4)));
 
 for (const code of document.querySelectorAll("#post-body :not(pre) > code")) {

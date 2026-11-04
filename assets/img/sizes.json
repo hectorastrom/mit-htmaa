@@ -253,6 +253,7 @@
   "week-8/all-parts-for-pcb": [1724, 1472, "9C856F", "D4C4AD", "BAA68E", "B29E86"],
   "week-8/avoiding-flat-region-path-pattern": [2162, 1214, "2F3440", "444A57", "383C47", "333945"],
   "week-8/base-plate-cad": [1502, 754, "2F3440", "2F3440", "2F3440", "2F3440"],
+  "week-8/board-tools-settings": [916, 1130, "262728", "131414", "1D2123", "1F1F1F"],
   "week-8/button-3d-model": [1704, 1270, "363533", "413D3A", "333230", "35302C"],
   "week-8/camera-mount-test-pieces": [1128, 348, "303541", "303540", "303541", "2F3440"],
   "week-8/completed-layout": [1056, 1168, "011024", "011024", "011024", "011024"],
@@ -277,6 +278,7 @@
   "week-8/sketch-base-plate": [1304, 970, "F5F4ED", "F5F3ED", "CDCDC8", "F9F7F1"],
   "week-8/sketch-cyclops-top": [1064, 633, "F6F5EE", "F6F5EE", "F4F3ED", "EBEAE4"],
   "week-8/sketch-design-overview": [1088, 1230, "F9F7F1", "F6F4EE", "F6F5EE", "F6F5EE"],
+  "week-8/success-camera": [320, 240, "627055", "889277", "ACB19F", "626C5A"],
   "week-8/test-piece-selections": [1164, 1296, "A28872", "8F826F", "AFAC9F", "85705D"],
   "week-8/trying-on-gear-mounts": [996, 866, "947B5C", "D3C8B5", "AD9678", "B7A48A"],
   "week-8/user-params-fusion": [1798, 858, "404A5A", "3F4959", "3A4453", "424C5D"]

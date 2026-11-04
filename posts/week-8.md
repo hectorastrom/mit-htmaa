@@ -610,6 +610,10 @@ stuck in for the first time without damaging the wires as much.
 
 ![](test-piece-selections.png)
 
+Completed Fusion model (*click to view*):
+
+{{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72bf3fa9dc4cca38a19?mode=embed}}
+
 ## Prints and Problems
 ![](prints-complete-1.png)
 

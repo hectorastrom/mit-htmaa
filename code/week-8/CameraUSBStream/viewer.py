@@ -16,6 +16,8 @@ import numpy as np
 import serial
 import serial.tools.list_ports
 
+from face_tracking import draw_face_box
+
 MAGIC = bytes([0xAA, 0x55, 0xA5, 0x5A])
 MAX_FRAME = 1 << 20  # sanity cap, anything larger is a desynced length
 
@@ -73,6 +75,7 @@ def main():
             t0, frames, nbytes = time.time(), 0, 0
         dropped = 0 if last_count is None else count - last_count - 1
         last_count = count
+        draw_face_box(img)
         cv2.putText(img, f"{fps:.1f} fps  {kbs:.0f} KB/s  {len(jpg)/1024:.1f} KB/frame", (6, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 0), 1)
         cv2.imshow("CameraUSBStream", img)
         if cv2.waitKey(1) & 0xFF == ord("q"):

@@ -10,6 +10,8 @@
 // ===========================
 // Enter your WiFi credentials
 // ===========================
+// const char *ssid = "EDS_Shop_24";
+// const char *password = "eds12345";
 const char *ssid = "hector";
 const char *password = "htmaa101";
 

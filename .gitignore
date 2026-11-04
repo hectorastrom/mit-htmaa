@@ -10,6 +10,7 @@ build/
 *.uf2
 *.map
 *.o
+**.venv
 
 # Language tooling
 node_modules/

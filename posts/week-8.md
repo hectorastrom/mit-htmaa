@@ -279,10 +279,174 @@ electronics was done concurrently with the CAD. And now, while I'm back at home
 and can't solder, I intend to code the camera for facial detection (honestly probably the **most important**
 part of this week anyway). 
 
+### Problems
+We already discussed the problem of soldering the switch backward and shorting
+under the cap. We removed those components with the heat gun. That wasn't all,
+though. Having now decided that I don't *need* the bypass cap or switch, I just
+wanted to solder the XIAO on (header pins already connected). I soldered only
+the 4 pins I needed for the XIAO:
+1. 5V
+1. GND
+1. D0
+1. D1
+
+I then tried to plug it into my computer to flash some code I had wrote last
+night. But the XIAO wasn't being detected as a USB device. The USB by the RST
+pin was just flashing red. So there was a suite
+of possible problems: my first hypothesis was that, by not insulating the back
+of the XIAO, I was grounding an `EN` pin on the backside of the XIAO against
+`GND`. It's *pretty unlikely* that this would happen, given that we **did** mill
+out pads for the back pins to isolate them. But the red flashing had me
+convinced. Right as I was about to heat gun melt the whole thing, I figured I
+should ask Anthony. He thought the culprit was more likely that I *had my servo
+wiring backwards*. 🤦‍♂️. It's quite embarrassing missing something so in your
+face. While I was designing my PCB, the header of course doesn't care whether
+it's pin ordering matches that of the Servo, which turns out to be
+Signal-5V-GND. I did the opposite: Signal-GND-5V. So we fixed this with some
+jumpers that swapped the ordering, flashed the code, and saw it *kinda* working? 
+
+![Glitchy servo, but at least it
+moves](https://drive.google.com/file/d/1vkL75Gx9WLjofKYgZ1ULlMI1NbtIO-Ss/view?usp=drive_link)
+
+Why's it jittering so much? And why does the USB connection request keep
+flashing on my Mac screen? Something is not right. 
+
+Two problems could remain: one is the lack of bypass cap. Surely my computer
+would provide a stable enough current for a free-spinning servo (no load) moving
+slowly, right? Well, maybe not. The other problem was that my XIAO kept suddenly
+disconnecting, until one minute the servo just stopped and the XIAO died. Hmmmm.
+Perhaps the original cable flip, or the imbalanced servo load, had just fried
+the XIAO. That's what Anthony suggested, at least, and I was inclined to believe
+him. 
+
+That meant replacing our XIAO. Since I only soldered 4 pins, 2 on each side, we
+could use two soldering irons and a tweezer lifting on the XIAO to remove it. 
+
+![Back and ground zero?](unsoldered-xiao.png)
+
+And just to be safe, let's re-add the bypass cap so there's no funny business
+around. 
+
+Plugging this new XIAO in, our Mac detects it! And when I flashed the code to
+control the servo, we saw success!
+
+![Working servo, now with a bypass cap, correcting wiring, and new XIAO](https://drive.google.com/file/d/1nyv1egMkmwyARmUtjnsNciidfYbGsjLn/view?usp=drive_link)
+
+> I went ahead and flipped the header error in my KiCad file, so someone else
+> can use these files later. 
+
 ---
 
 # Coding
+## Setup
+Here is the PIO configuration
+```
+[env:seeed_xiao_esp32s3]
+platform = espressif32
+board = seeed_xiao_esp32s3
+framework = espidf
+```
+{{later Nov 4 | Because I later wanted to use the Arduino built-in libraries for
+the camera, I ended up abandoning platformio in favor of the Arduino IDE for
+this week. There was enough setup even there, that I just didn't want to be bothered.}}
 
+We select the `espidf` framework ([info](https://github.com/espressif/esp-idf)) to give us access to the
+[esp-dl](https://github.com/espressif/esp-dl/tree/master) library. This library
+contains small models, such as for person-detection, that we can run on the ESP.
+They're extra optimized: models come INT8 quantized, dual-core is supported for
+Conv2D, automatic usage of the ESP's LUT8's where possible (v fast look-up-tables, like our
+FPGAs are made of), and intelligent memory allocation to get as close to chip as
+possible (most important). While there's nothing stopping us from writing our
+own for-loops with a model we train on my MacBook and weights we quantize with
+another script (as I know Neil would appreciate), this method will be both much
+faster (which *really* matters for me this week) performant. 
+
+> Very strangely, the XIAO ESP32-S3 with the camera (sense) board attached was
+> getting *very hot* to the touch plugged in to USB-C, even before I had flashed
+> something on to it. This is *not* a XIAO I have soldered onto one of my shotty
+> PCBs and thus shorted something — this is straight out of the factory lying on a
+> table! 
+> 
+> This only happens when the camera module is attached. I'll give it the benefit
+> of the doubt and say that there might be some *hefty* program left in the
+> Flash there that we have to overwrite, which is causing it to heat up. If this
+> issue persists after flashing our own code, then I may have to swap out the
+> module. 
+> 
+> Actually, this seems like a known problem which can be [ameliorated in
+> software](https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage/#ov5640-heat-optimization) 
+
+The models we eventually want to use are the [human face detection
+models](https://github.com/espressif/esp-dl/tree/master/models/human_face_detect),
+which run at ~40ms inference (~25Hz). This is plenty fast for what I need. 
+
+But before we use those models, I want to try the simplest program I can so we
+can *spiral develop.*
+
+## Testing the Camera
+
+The [XIAO ESP32-S3
+page](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) contains the
+instructions and sample code to initiate the camera. The web streaming program
+page is
+[here](https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage/#project-ii-video-streaming). 
+
+The **Video Streaming** section had sample Arduino code to stream video over
+WiFi to a local IP on your Wifi. It's unfortunately all in Arduino (no espidf
+version), which I thought didn't support face detection. But I just kept
+scrolling in the guide and found that the libraries used have some built-in face
+detection. I don't love the interface it's done through, which seems to obscure
+the underlying methods that run it. It also runs over web-server, which limits
+viewing to my iPhone (more on that later) and is super laggy. I would rather
+this run over USB. It also meant I had to develop in the Arduino IDE, so all
+that talk in the previous section about `platformio` can safely be ignored.
+
+All those complaints aside, getting streaming working *just using the Arduino
+example code Seeed Studio made* was an onerous task. It took several hours, with
+the following *orchestra* of debugging steps that made it happen:
+
+**Debugging the CameraWebServer Example Code**
+1. Missing ESP32-S3 boards > Find and download from Espressif
+1. Configure Board correctly in Tools:
+    1. Board: XIAO_ESP32S3
+    1. PSRAM: OPI PSRAM. This is where Camera buffers go, so it's **very important**
+    1. Partition scheme: Maximum APP
+    1. USB CDC On Boot: Enabled (for serial to write to the right place)
+![](board-tools-settings.png "w=1/2")
+
+1. select the right camera in `board_config.h`
+1. Use iPhone hotspot (permission block on home and school WiFi)
+1. Rename iPhone to lowercase so hotspot only has ASCII chars (no spaces, no ')
+1. View webserver from iPhone not Mac on hotspot (traffic ig isn't forwarded?)
+1. Upload file in bootloader mode (holding down B on XIAO, plug in cable, then
+   release after 1s)
+1. Manual reset upon upload
+1. Wifi connecting..... so I toggled hotspot on>off>on which got it connecting
+   instantly
+
+Alllllllllll of that, to produce this image which will surely go down in
+history:
+![One of the first frames I could download from the camera](success-camera.jpg)
+
+Reflecting here: it's honestly **crazy** how hard it is to make something like
+this work, even in 2026. In my FPGA class, we've been given lots of supporting
+code (which we've written parts of) to interface with a OV5640 camera and upload
+it over HDMI to a screen. This was a massive process, but that's at least *to be
+expected* when all the logic is being configured bespoke for the task, from
+scratch. ESP is this giant development environment with so much open-source
+work, that I figured getting a camera set up and streaming over USB would be a
+`git clone` and `upload`. Even when I *didn't write any code*, merely using the
+hardware a device shipped with was so difficult. I guess this is why I've stuck
+with ML and cushy computers for this long.
+
+## Driving a Servo
+While the servo posed lots of electronic issues, the code for it was
+straightforward. One Google search, enhanced by Gemini, for a "Arudino IDE code
+for driving a Servo with an ESP32" gave me the code here
+[main.ino](/ROOT/ServoTest/main.ino). This code selects the D0 pin on the XIAO
+as the servo pin, then uses the [ESP32Servo
+library](https://madhephaestus.github.io/ESP32Servo/classESP32PWM.html) to
+produce a PWM that drives a servo from 0-180° and back, infinitely. 
 
 --- 
 
@@ -439,8 +603,9 @@ stuck in for the first time without damaging the wires as much.
   or links to posts on main page) into a block highlight (e.g. [week-1](week-1.md))
 
 ## Final project updates
-
----
+More considerations toward the circuit design (especially with regards to shift
+registers and time sharing of a PIO). This week was also progress
+toward the tracking portion of my final project. 
 
 ---
 

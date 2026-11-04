@@ -4,9 +4,7 @@ post-created: 2026-10-31
 post-updated: 2026-11-04
 source: https://academy.cba.mit.edu/classes/input_devices/index.html
 ---
-{{hide}}
 ![Cyclops to follow you around and his accompanying brain](final-result)
-{{end hide}}
 
 The goal of this week was to create an embedded project using a microcontroller
 and a sensor. This is back in territory I am comfortable with. Excited to see
@@ -669,3 +667,11 @@ toward the tracking portion of my final project.
 ---
 
 # Artifacts
+
+{{downloads}}
+[ServoTest.ino](ROOT/ServoTest/main.ino)
+[CameraUSBStream (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/CameraUSBStream)
+[CameraWebServerFixed (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/CameraWebServerFixed)
+[face-tracking firmware (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/platformio/face-tracking)
+[esp-camera KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/esp-camera)
+{{end downloads}}

@@ -1,11 +1,11 @@
 ---
 title: Week 8
 post-created: 2026-10-31
-post-updated: 2026-10-31
-source: 
+post-updated: 2026-11-04
+source: https://academy.cba.mit.edu/classes/input_devices/index.html
 ---
 {{hide}}
-![Description of final result](final-result)
+![Cyclops to follow you around and his accompanying brain](final-result)
 {{end hide}}
 
 The goal of this week was to create an embedded project using a microcontroller
@@ -448,6 +448,27 @@ as the servo pin, then uses the [ESP32Servo
 library](https://madhephaestus.github.io/ESP32Servo/classESP32PWM.html) to
 produce a PWM that drives a servo from 0-180° and back, infinitely. 
 
+## Camera over USB
+Since I was **super short** on time, I tasked Claude with generating code that
+will send the camera feed over USB, rather than WiFi (which was being so flakey
+and annoying). This has the added advantage that we can now use our MacBook's
+processor for OpenCV (face detection) and just stream back the servo commands to
+the XIAO. 
+
+Claude, the man, one-shot this. There are no additional dependencies. In my
+limited inspection, I understand it removed the Wifi and HTTP dependencies of
+the CameraWebServer app, streams each frame + magic marker over USB as
+individual bits. 
+
+Check it working!
+![Working stream to my Mac over USB from ESP32-S3](https://drive.google.com/file/d/1_-Qmj3ovqwtMKKlNreThtmToAaHEjGav/view?usp=drive_link)
+
+## Face tracking
+We can now do face tracking within OpenCV Python, run on my mac from the stream
+produced by the XIAO.
+
+![Function facetracking using OpenCV Python from the ESP32-S3 Camera stream](https://drive.google.com/file/d/182E0zmCDM1ToCiBB49Ah-fvQ22kpKu0L/view?usp=drive_link)
+
 --- 
 
 # Enclosure design
@@ -591,7 +612,45 @@ stuck in for the first time without damaging the wires as much.
 
 ![](test-piece-selections.png)
 
+## Prints and Problems
+![](prints-complete-1.png)
 
+The prints came out with three big problems:
+1. The camera doesn't fit in the eyeball, since the reach of the camera wire is
+   too small such that the board / XIAO block it
+![Observe that the camera doesn't go past the board, so how would we insert it
+into the tight hole we cut into the Cyclops?](camera-reach.png)
+2. The servo is misaligned, because the center of the servo base **is not**
+   actually where the servo gear is centered
+3. (small) I left no space for the USB-C cable to exit the body
+
+1 was "solved" with an ultrasonic knife to the face. This left a bigger slot
+where I could (in theory — I didn't have time) just tape the board so that the
+camera peaks out. 
+
+![](Ultrasonic-face.png)
+
+2 was solved by measuring that offset, and reprinting the base (actually got the
+measurements right first try!!!!)
+
+3 is solved by not putting the body all the way down on the support pins, to
+leave a little room for the cable to exit. 
+
+---
+
+# Result / Reflections
+I won't have time to write this fully now, but I was unable to finish what I set
+out to do. Many components are there: I have a fully working enclosure, PCB,
+code to drive a motor, and code to track a face. But it's not integrated, and
+integration is not to be understated. So I wouldn't claim I was exactly *close*
+to being done.
+
+This week had a lot a lot a lot of problem. Each one was solved by the end, but
+the frequency at which they came up was too much to finish. Setting up a camera
+was a surprisingly inelegant process, so I'm not even sure I want to include
+this in my final project. More reflections on learnings to come...
+
+TODO: 
 
 ---
 

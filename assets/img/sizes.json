@@ -265,6 +265,7 @@
   "week-8/cyclops-body-revolve": [934, 1116, "313642", "313642", "2E333F", "373C48"],
   "week-8/cyclops-face": [1292, 1272, "3B3E45", "313642", "383C46", "474C55"],
   "week-8/esp32-s3-pinout": [2400, 1350, "2B2B2B", "2B2B2B", "2B2B2B", "2B2B2B"],
+  "week-8/final-result": [2048, 1536, "B1A89B", "6D675D", "8599A7", "A4885B"],
   "week-8/gear-indent": [1112, 1120, "6D4D4E", "B7AD98", "A3998B", "8D6C61"],
   "week-8/heat-gun-board": [942, 938, "B5BEBD", "B6BCB9", "B7BCB4", "989B94"],
   "week-8/mill-done": [1114, 1382, "74746E", "8B6E54", "614E40", "42413A"],
@@ -283,6 +284,7 @@
   "week-8/success-camera": [320, 240, "627055", "889277", "ACB19F", "626C5A"],
   "week-8/test-piece-selections": [1164, 1296, "A28872", "8F826F", "AFAC9F", "85705D"],
   "week-8/trying-on-gear-mounts": [996, 866, "947B5C", "D3C8B5", "AD9678", "B7A48A"],
+  "week-8/Ultrasonic-face": [1098, 1308, "BAAA8C", "887C5B", "818279", "D19E68"],
   "week-8/unsoldered-xiao": [1078, 1112, "765746", "B2BDA6", "ACAB8C", "868270"],
   "week-8/user-params-fusion": [1798, 858, "404A5A", "3F4959", "3A4453", "424C5D"]
 }

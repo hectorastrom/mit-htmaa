@@ -111,10 +111,6 @@ into. We communicate with the shift register over SPI.
 
 TODO: 
 
-## Enclosure Design
-
-TODO: 
-
 ---
 
 # PCB Design
@@ -246,21 +242,78 @@ As a reminder:
 Milling took less than 15 minutes and worked flawlessly.
 ![](mill-done.png)
 
-Oops, I realize I forgot the bulk cap. Honestly, I could pretty easily attach
-one between the ground plane and the top 5V trace, but I doubt we'll actually
-need it. If my servo starts acting funky I'll consider adding it. 
-
 ![All my parts collected, ready for soldering](all-parts-for-pcb.png)
 
 ## Soldering
+First step was to add missing 3D models to help guide me
+
+![Adding a 3D model for my button component](button-3d-model.png)
+
+Here's our board!
+
+![Complete 3D model for soldering guide](pcb-3d.png)
+
+I immediately made some errors when soldering. First, I shorted `GND` and `D1`
+by attaching the button on at a 90 degree angle (internally it bridges two pins
+on each side). The other error I made was (probably) soldering the cap too far
+left (on the ground pad) such that the long pin that runs under the cap that I
+soldered to `5V` also was in contact with the ground pad.
+
+So it's back to the heat gun, which totally destroys the board. Even with this
+simple board, I manage to decimate it. 
+
+![](heat-gun-board.png)
+
+Realistically, I don't even *need* to attach the switch NOR the capacitor. The
+bulk cap is good to have around, and probably will make the servo work better.
+The switch, however, was a total needless complexity I added because I thought
+it'd be nice to have something that I can toggle with. The whole while I knew
+that unplugging the USB-C was probably the easier and better solution
+(especially given that the board will be *fully encased* at deployment and the
+button will therefore be inaccessible). I have only a few more hours to work on
+this before presentations tomorrow, so I am going to skip soldering the button,
+try again with the cap, and solder the XIAO. 
+
+This post is not written totally chronologically. Much of the soldering and
+electronics was done concurrently with the CAD. And now, while I'm back at home
+and can't solder, I intend to code the camera for facial detection (honestly probably the **most important**
+part of this week anyway). 
 
 ---
 
 # Coding
 
+
 --- 
 
 # Enclosure design
+## Enclosure Design
+I sketched these designs up at the start of the project, which it's now my turn
+to CAD.
+
+{{group w=1 | Hand drawn design}}
+![](sketch-design-overview.png)
+![](sketch-base-plate.png)
+![](sketch-cyclops-top.png)
+{{end group}}
+
+## Measurements
+The servo measures `12.32mm x 22.87mm x 32.87mm` with my caliper. The top gear
+is `4.8mm`. On one `12mm` end,
+there's a cutout for the three parallel cables that needs to be accounted for.
+From the bottom to the top of the tabs for screw holes is `20.95mm`. These
+tabs are `2.54mm` thick. So from the bottom to the screw hole tabs is `18.41mm`. 
+
+Camera is `5.56mm` deep (around `3.52mm` excluding backplate) and `6.96mm`
+diameter at widest circle. 
+
+The PCB is `27mm x 44mm`.
+
+I turned these measurements and my freely chosen design lengths into a set of
+user parameters for Fusion.
+
+![](user-params-fusion.png)
+
 ## Press-Fitting the Servo
 We want the servo to turn a load reliably. So I need a way to fasten my servo to
 the rest of the enclosure. The servo is fitted with a `4.8mm` gear on top, with
@@ -284,11 +337,6 @@ We should not go any less than `4.65mm`.
 ![Even 4.65mm was a tight fit, so we'll call it
 there!](trying-on-gear-mounts.png)
 
-The servo measures `12.32mm` x `22.87mm` with my caliper. On one `12mm` end,
-there's a cutout for the three parallel cables that needs to be accounted for.
-I'll use these numbers in designing the little box that'll hold the servo in
-place as it spins. 
-
 ## Base
 The base is the part that holds the servo, fixed in a tight container, and
 attached to a freely-spinning top plate. This freely spinning top plate is
@@ -298,7 +346,87 @@ fastened (in a way I haven't yet thought through) to the top "bullet-shaped"
 cyclops body. Fixing these could maybe be done with pins and pin holes or clamps around
 the outside.
 
-The PCB is `27mm x 44mm`. 
+![](base-plate-cad.png)
+
+{{later Nov 3 | I printed this base plate out, but realized later that I should inset the
+pin cylinders slightly (they were previously *right* up to the edge) so the
+cyclops can tuck them inside without being cut right at the edge. So I inset by
+`1mm` and reprint this spinning plate.}}
+
+{{later Nov 3 | I also realized I shouldn't put a pin on the flat top of the
+circle, since that pin will be much farther from the circular edge than any of
+the other pins. I had to redo the Path Pattern that generated the pins to avoid
+this region}}
+
+![](avoiding-flat-region-path-pattern.png "w=1/2")
+
+{{later Nov 3 | Also realized I should really move that slot for the wires in
+more so it's actually inside the cyclops}}
+
+![](moving-in-wire-slot.png "w=1/2")
+
+{{later Nov 3 | Also also realized I didn't leave room for the servo wires to
+stick out on one side, so I added a cutout}}
+
+![](servo-wire-cutout.png "w=1/2")
+
+## Cyclops
+
+To make the cyclops "bullet" head shape, I intend to revolve a spine following a
+curve to the center of the base plate, configured to the height of `4"` total
+(arbitrary). 
+
+![Designing a side profile spline of the cyclops body](pre-revolution-spine.png)
+
+A first pass at this made a *very* sharp bullet, that didn't quite match the
+body I was imagining. 
+
+![](sharp-bullet.png)
+
+There's no way to filet the top (Fusion doesn't recognize clear edges to this
+geometry), so I need to modify the side profile sketch until this looks right. I
+just dragged up the spline so the flattening happens much later.
+
+![A friendly curve](cyclops-body-revolve.png)
+
+Into this I need to cut a slot for the camera, as well as some mechanism inside
+to fasten the PCB with. I also want to emboss icons for the eyebrow and mouth. I
+had Claude generate an SVG from the mouth and eyebrow drawing so that I could
+insert it as a logo in Fusion, and it did a good job!
+
+{{group w=1/2 | Cyclops mouth and eyebrow SVGs generated by Claude}}
+![](cyclops_mouth.svg)
+![](cyclops_eyebrows.svg)
+{{end group}}
+
+I project a tangent plane to the face of the cyclops body, add the SVGs on a
+sketch on that plane, then use the Create > Emboss tool to bring them out a
+couple mm from the body.
+
+![Just look at that mean mug...](cyclops-face.png)
+
+The camera cutout is `0.05mm` smaller than the widest portion of it. I'm hoping
+the PLA will have some compliance that'll let me push it into that tight hole,
+but `0.05` on plastic against fragile plastic might be a bit ambitious. 
+
+Quick check: 3D printer should still be able to manufacture all of this without
+support because angles are shallow, things happen circularly so we can bridge
+if there's ever anything too steep. Added some filets to eyebrows and mouth so
+those angles are also less steep.
+
+Before printing all 3.5 hour parts, I would like to test the camera and servo insertion at
+a couple different sizes to make sure that's all sound. 
+
+![](camera-mount-test-pieces.png)
+
+The largest camera mount (`0.05mm` ABOVE the measured `6.96mm` camera width)
+turned out to be a nice, tight snap-fit. I'm glad I printed many versions! The
+servo mount worked, though printing it made me realize I should leave more room
+on the length so that the complete servo with its wires sticking out can be
+stuck in for the first time without damaging the wires as much.
+
+![](test-piece-selections.png)
+
 
 
 ---

@@ -399,7 +399,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "XIAO-ESP32-S3-SMD"
+		(property "Value" "Val**"
 			(at 8.89 -10.795 90)
 			(layer "F.Fab")
 			(uuid "08bfedd1-7970-4a79-830d-f91ec74fd048")
@@ -439,14 +439,6 @@
 		(path "/797a3485-0378-4e88-988e-472cd1ed8cab")
 		(sheetname "/")
 		(sheetfile "esp-camera.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2" "3" "4" "5" "6" "7" "15" "16" "17" "18" "23" "19" "24"
-					"20" "25" "21" "22" "14" "13" "12" "11" "10" "9" "8"
-				)
-			)
-		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 4.898728 -22.547)
@@ -26975,6 +26967,17 @@
 			(uuid "9d3e0a72-75be-4c08-8e88-28beb13a8818")
 		)
 		(embedded_fonts no)
+		(model "${FAB_3D}/Seeed_XIAO-nRF52840_Sense.step"
+			(offset
+				(xyz 9 10.5 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -180)
+			)
+		)
 	)
 	(footprint "PCM_fab:PinHeader_01x03_P2.54mm_Vertical_THT_D1mm"
 		(layer "F.Cu")

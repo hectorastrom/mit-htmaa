@@ -1,5 +1,5 @@
 ---
-title: Week 6
+title: Week 6 - PCB Fabrication
 post-created: 2026-10-18
 post-updated: 2026-10-21
 source: https://academy.cba.mit.edu/classes/electronics_production/index.html

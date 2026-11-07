@@ -1,5 +1,5 @@
 ---
-title: Week 5
+title: Week 5 - PCB Design
 post-created: 2026-10-11
 post-updated: 2026-10-14
 source: https://academy.cba.mit.edu/classes/electronics_design/index.html

@@ -1,5 +1,5 @@
 ---
-title: Week 7
+title: Week 7 - Make Something Big
 post-created: 2026-10-23
 post-updated: 2026-10-28
 source: https://academy.cba.mit.edu/classes/computer_machining/index.html

@@ -95,8 +95,8 @@
 		(capping no)
 		(filling no)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_57555551)
-			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(layerselection 0x00000000_00000000_55555555_55555551)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_02002020)
 			(disableapertmacros no)
 			(usegerberextensions no)
 			(usegerberattributes yes)
@@ -117,159 +117,18 @@
 			(dxfusepcbnewfont yes)
 			(psnegative no)
 			(psa4output no)
-			(plot_black_and_white yes)
+			(plot_black_and_white no)
 			(sketchpadsonfab no)
 			(plotpadnumbers no)
 			(hidednponfab no)
 			(sketchdnponfab yes)
 			(crossoutdnponfab yes)
 			(subtractmaskfromsilk no)
-			(outputformat 1)
+			(outputformat 5)
 			(mirror no)
 			(drillshape 0)
 			(scaleselection 1)
 			(outputdirectory "../../../../../../../../../../Downloads/")
-		)
-	)
-	(footprint "hector:TCT40-16T-D16-P10"
-		(layer "F.Cu")
-		(uuid "02e54d32-b977-4fdc-ab9a-31e99ab11a00")
-		(at 185 110.4 90)
-		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
-		(tags "ultrasonic, transmitter, 40kHz")
-		(property "Reference" "LS2"
-			(at 1 -9.5 90)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "e5934b72-22e4-4801-a3fc-947f263d8836")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "TCT40-16T"
-			(at 0 9 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "610196d9-513a-4bf3-8f02-503a311755b2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b1ab4c58-85df-434c-a7a7-5f5df7724411")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "13b6c5e5-29b2-4e10-8a8e-6aef88922d50")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/7187899a-5d2c-479e-974f-ac7058ff5630/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
-		(sheetname "/w1/")
-		(sheetfile "driver-speaker.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "cba837f2-5289-436c-be3a-3c6c0756a625")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "df012e00-6cf5-4e36-97c8-9cd880d99456")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "954eda64-a164-41b8-893f-7085908d431d")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "998fae5c-0e06-48eb-af4a-42cf923440b1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at -5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(LS2-Pad1)")
-			(pinfunction "1_1")
-			(pintype "input")
-			(uuid "101a7b63-e309-4392-ad83-9860a34cd1eb")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U2-OUT2)")
-			(pinfunction "2_2")
-			(pintype "input")
-			(uuid "c6bfa127-551e-458b-8c18-a958666cd007")
-		)
-		(embedded_fonts no)
-		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz -90 -0 -0)
-			)
 		)
 	)
 	(footprint "PCM_fab:PinHeader_01x02_P2.54mm_Vertical_THT_D1.4mm"
@@ -1349,147 +1208,6 @@
 			)
 			(rotate
 				(xyz -0 -0 -90)
-			)
-		)
-	)
-	(footprint "hector:TCT40-16T-D16-P10"
-		(layer "F.Cu")
-		(uuid "2ad0624b-6d08-4f7b-8ac0-4525d889b932")
-		(at 185 91 90)
-		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
-		(tags "ultrasonic, transmitter, 40kHz")
-		(property "Reference" "LS3"
-			(at 1 -9.5 90)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "125381c0-9eda-4ace-930c-603138d59c03")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "TCT40-16T"
-			(at 0 9 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "4d8ba6b1-c1f3-4c84-af88-a99849a8ad04")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d1956894-0cc2-4f00-bf33-f64498e62921")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "497dfdc8-6aad-4baf-b5d5-9108e97b0d3e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/982c3d37-4c89-4174-a9d0-a9b8dc6cd565/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
-		(sheetname "/w2/")
-		(sheetfile "driver-speaker.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "560ecd90-0fb0-46d6-b667-05cc4f286cfe")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "42d7541e-e7a7-40d8-9cd4-7177d342847f")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "d09eade6-8378-40cb-8b99-4d0e83eb13da")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "72cdf187-e570-481b-9303-755cdfbf3d6d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at -5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(LS3-Pad1)")
-			(pinfunction "1_1")
-			(pintype "input")
-			(uuid "53a7b15a-db9e-45a9-afc1-6061c6ec0b3d")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U3-OUT2)")
-			(pinfunction "2_2")
-			(pintype "input")
-			(uuid "f28340f5-d6af-468b-bbd8-abc39390041d")
-		)
-		(embedded_fonts no)
-		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz -90 -0 -0)
 			)
 		)
 	)
@@ -4836,147 +4554,6 @@
 			)
 		)
 	)
-	(footprint "hector:TCT40-16T-D16-P10"
-		(layer "F.Cu")
-		(uuid "c0b191b7-c41f-4be1-87b8-2d0074adb720")
-		(at 185 73 90)
-		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
-		(tags "ultrasonic, transmitter, 40kHz")
-		(property "Reference" "LS4"
-			(at 0 -9.5 90)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "1f59b61f-0a75-46b4-aae9-19052a290c94")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "TCT40-16T"
-			(at 0 9 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "237c8095-c0a0-49f0-8157-ee83a7390404")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5f99e60d-0206-4aa6-a78d-d37278f5ad41")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0f393c9e-fda9-4ae2-a538-829e6962ba0e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/70effcd5-970e-4435-befd-47939fd5d848/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
-		(sheetname "/w3/")
-		(sheetfile "driver-speaker.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "5455ab2f-7b44-41c1-b7fb-4569e0e5cd0a")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "11f3cc82-11a5-4297-8b0f-1d9adde8cca6")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "3c8b46ca-6d81-474f-84d4-b315e06df12c")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "71bbb477-8d01-44f8-bab4-dab4382e0cac")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at -5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(LS4-Pad1)")
-			(pinfunction "1_1")
-			(pintype "input")
-			(uuid "f472e5ab-906c-40d5-b173-12f9dc559b87")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U4-OUT2)")
-			(pinfunction "2_2")
-			(pintype "input")
-			(uuid "19c2312b-b772-467e-b958-5438fb52670a")
-		)
-		(embedded_fonts no)
-		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz -90 -0 -0)
-			)
-		)
-	)
 	(footprint "PCM_fab:C_1206"
 		(layer "F.Cu")
 		(uuid "c9ea0b69-c149-46da-a18d-f453b7be456e")
@@ -5125,147 +4702,6 @@
 			)
 			(rotate
 				(xyz -0 -0 -90)
-			)
-		)
-	)
-	(footprint "hector:TCT40-16T-D16-P10"
-		(layer "F.Cu")
-		(uuid "ca3ca5d7-17df-413e-8912-27368fb2ff37")
-		(at 184.8 131.2 90)
-		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
-		(tags "ultrasonic, transmitter, 40kHz")
-		(property "Reference" "LS1"
-			(at 0.5 -9.5 90)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "4a994ae8-088e-4521-86fc-12512c67b8fc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "TCT40-16T"
-			(at 0 9 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "e784cee7-c9da-4c1d-80fe-22ba13a0384d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "452436d1-1154-4dd8-b31c-8d4cf8becef1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fdd96cd9-05c8-497b-a3d4-edd9f96916dc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/cee7af3f-8eb6-458a-a3e6-dace276d2322/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
-		(sheetname "/w/")
-		(sheetfile "driver-speaker.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "9bb82adc-77b6-4c67-867d-042773d20436")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "2fd5fab0-5730-47a7-9fbc-2bafc69d7f00")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 8 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "4d08980f-6a5f-49f9-99ed-8ddc77fa7042")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "02ad1acf-9127-4617-a913-805bc3ef10f5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at -5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(LS1-Pad1)")
-			(pinfunction "1_1")
-			(pintype "input")
-			(uuid "474300cc-5b01-4982-845e-633edcb3cf4d")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0 90)
-			(size 2 2)
-			(drill 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U1-OUT2)")
-			(pinfunction "2_2")
-			(pintype "input")
-			(uuid "455c02ab-2649-4cda-934e-10da096da505")
-		)
-		(embedded_fonts no)
-		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz -90 -0 -0)
 			)
 		)
 	)
@@ -5891,7 +5327,7 @@
 		(property "Reference" "R3"
 			(at 0 -1.85 0)
 			(layer "F.SilkS")
-			(uuid "eeca89e7-75b2-4142-84f5-254331ac8e13")
+			(uuid "5ced6e32-e9c6-41a7-8ea9-62795be6b4a2")
 			(effects
 				(font
 					(size 1 1)
@@ -5902,7 +5338,7 @@
 		(property "Value" "10"
 			(at 0 1.9 0)
 			(layer "F.Fab")
-			(uuid "35ef09b4-c69a-4340-863e-47c9605ef4e3")
+			(uuid "d880e305-34a8-4674-908e-780601bcc9a5")
 			(effects
 				(font
 					(size 1 1)
@@ -5914,7 +5350,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7fb18de1-22f5-4fb1-bbbb-64370626e309")
+			(uuid "ac5bbe78-a53c-4437-8537-c80749f9a3a3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5926,7 +5362,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "44452dc2-984c-4547-9f1b-92c18d67854e")
+			(uuid "cb19aa2e-af24-4966-a186-a61644b8578c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6030,6 +5466,590 @@
 			)
 			(rotate
 				(xyz -0 -0 -90)
+			)
+		)
+	)
+	(footprint "hector:TCT40-16T-D16-P10"
+		(layer "B.Cu")
+		(uuid "02e54d32-b977-4fdc-ab9a-31e99ab11a00")
+		(at 185 110.4 90)
+		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
+		(tags "ultrasonic, transmitter, 40kHz")
+		(property "Reference" "LS2"
+			(at 1 9.5 270)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "684f098b-bd76-409c-b8a0-b0cf6b8c927b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "TCT40-16T"
+			(at 0 -9 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "c9c8fb49-6543-471c-a8e0-3e576f3af16c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c16d856c-6612-4a01-8fb9-e6c4dd88d24a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2c9e63f3-4813-4dee-8d73-e4aea8611ded")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/7187899a-5d2c-479e-974f-ac7058ff5630/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
+		(sheetname "/w1/")
+		(sheetfile "driver-speaker.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "cba837f2-5289-436c-be3a-3c6c0756a625")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "df012e00-6cf5-4e36-97c8-9cd880d99456")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "954eda64-a164-41b8-893f-7085908d431d")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "998fae5c-0e06-48eb-af4a-42cf923440b1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at -5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(LS2-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input")
+			(uuid "101a7b63-e309-4392-ad83-9860a34cd1eb")
+		)
+		(pad "2" thru_hole circle
+			(at 5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(U2-OUT2)")
+			(pinfunction "2_2")
+			(pintype "input")
+			(uuid "c6bfa127-551e-458b-8c18-a958666cd007")
+		)
+		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
+	)
+	(footprint "hector:TCT40-16T-D16-P10"
+		(layer "B.Cu")
+		(uuid "2ad0624b-6d08-4f7b-8ac0-4525d889b932")
+		(at 185 91 90)
+		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
+		(tags "ultrasonic, transmitter, 40kHz")
+		(property "Reference" "LS3"
+			(at 1 9.5 270)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "125381c0-9eda-4ace-930c-603138d59c03")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "TCT40-16T"
+			(at 0 -9 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "4d8ba6b1-c1f3-4c84-af88-a99849a8ad04")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d1956894-0cc2-4f00-bf33-f64498e62921")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "497dfdc8-6aad-4baf-b5d5-9108e97b0d3e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/982c3d37-4c89-4174-a9d0-a9b8dc6cd565/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
+		(sheetname "/w2/")
+		(sheetfile "driver-speaker.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "560ecd90-0fb0-46d6-b667-05cc4f286cfe")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "42d7541e-e7a7-40d8-9cd4-7177d342847f")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "d09eade6-8378-40cb-8b99-4d0e83eb13da")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "72cdf187-e570-481b-9303-755cdfbf3d6d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at -5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(LS3-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input")
+			(uuid "53a7b15a-db9e-45a9-afc1-6061c6ec0b3d")
+		)
+		(pad "2" thru_hole circle
+			(at 5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(U3-OUT2)")
+			(pinfunction "2_2")
+			(pintype "input")
+			(uuid "f28340f5-d6af-468b-bbd8-abc39390041d")
+		)
+		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
+	)
+	(footprint "hector:TCT40-16T-D16-P10"
+		(layer "B.Cu")
+		(uuid "c0b191b7-c41f-4be1-87b8-2d0074adb720")
+		(at 185 73 90)
+		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
+		(tags "ultrasonic, transmitter, 40kHz")
+		(property "Reference" "LS4"
+			(at 0 9.5 270)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "4704362e-1e5f-4fcf-b8aa-ab06fe3a1a8a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "TCT40-16T"
+			(at 0 -9 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "089cd044-3f9f-466c-b25c-8b1e8cd340fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4e52d2d4-f71c-420a-97ae-3679b7eaf960")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "45ce8ae6-d085-4a8c-b17f-585d42c06868")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/70effcd5-970e-4435-befd-47939fd5d848/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
+		(sheetname "/w3/")
+		(sheetfile "driver-speaker.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "5455ab2f-7b44-41c1-b7fb-4569e0e5cd0a")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "11f3cc82-11a5-4297-8b0f-1d9adde8cca6")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "3c8b46ca-6d81-474f-84d4-b315e06df12c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "71bbb477-8d01-44f8-bab4-dab4382e0cac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at -5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(LS4-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input")
+			(uuid "f472e5ab-906c-40d5-b173-12f9dc559b87")
+		)
+		(pad "2" thru_hole circle
+			(at 5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(U4-OUT2)")
+			(pinfunction "2_2")
+			(pintype "input")
+			(uuid "19c2312b-b772-467e-b958-5438fb52670a")
+		)
+		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
+	)
+	(footprint "hector:TCT40-16T-D16-P10"
+		(layer "B.Cu")
+		(uuid "ca3ca5d7-17df-413e-8912-27368fb2ff37")
+		(at 184.8 131.2 90)
+		(descr "16 mm 40 kHz ultrasonic transducer, THT, 10 mm pitch")
+		(tags "ultrasonic, transmitter, 40kHz")
+		(property "Reference" "LS1"
+			(at 0.5 9.5 270)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "6a05e331-c84c-4ba2-aed3-9d614d6dd132")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "TCT40-16T"
+			(at 0 -9 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "5015c81f-f120-4c75-85c4-c84cf25fffd6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.snapeda.com/parts/TCT40-16T/R/SparkFun/datasheet/"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "00753316-ebdb-40c6-ac51-82a67aad22ef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1b5847fb-d45b-4b94-8b04-ddb56d5b9877")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/cee7af3f-8eb6-458a-a3e6-dace276d2322/bfc5a356-e236-46aa-a9cb-cd9be49f2e2a")
+		(sheetname "/w/")
+		(sheetfile "driver-speaker.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "9bb82adc-77b6-4c67-867d-042773d20436")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "2fd5fab0-5730-47a7-9fbc-2bafc69d7f00")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 8 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "4d08980f-6a5f-49f9-99ed-8ddc77fa7042")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "02ad1acf-9127-4617-a913-805bc3ef10f5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at -5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(LS1-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input")
+			(uuid "474300cc-5b01-4982-845e-633edcb3cf4d")
+		)
+		(pad "2" thru_hole circle
+			(at 5 0 90)
+			(size 2 2)
+			(drill 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(U1-OUT2)")
+			(pinfunction "2_2")
+			(pintype "input")
+			(uuid "455c02ab-2649-4cda-934e-10da096da505")
+		)
+		(embedded_fonts no)
+		(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-6/tct40-16t.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
 			)
 		)
 	)

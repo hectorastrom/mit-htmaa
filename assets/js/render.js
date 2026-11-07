@@ -139,11 +139,14 @@ const tape = (src, layoutSeed = src) => {
 const imgSizes = await (window.imgSizes ?? {});
 // Sub-pages (final-project/circuit) share their folder's image directory
 const imgDir = slug.split("/")[0];
-const imgSrc = (href) => `assets/img/${imgDir}/${href.split(".")[0]}.webp`; // always try .webp first
+const isSvg = (href) => /\.svg$/i.test(href);
+// SVGs are never compressed, so point straight at them; everything else tries .webp first
+const imgSrc = (href) => isSvg(href) ? `assets/img/${imgDir}/${href}` : `assets/img/${imgDir}/${href.split(".")[0]}.webp`;
 // If the .webp isn't there yet (not compressed), fall back to the extension written
 // in the markdown, or png/jpg/jpeg/svg when none was written. Last resort: the draft
 // copy in posts/ (the pre-commit hook moves those into assets/img/<slug>/).
 const imgFallbacks = (href) => {
+  if (isSvg(href)) return [`posts/${href}`];
   const name = href.split(".")[0];
   const ext = href.includes(".") ? href.split(".").pop().toLowerCase() : "";
   const exts = ext && ext !== "webp" ? [ext] : ["png", "jpg", "jpeg", "svg"];
@@ -214,11 +217,12 @@ const mathInline = {
   level: "inline",
   start: (src) => src.match(/\$/)?.index,
   tokenizer(src) {
+    // Math may wrap across a single newline (not a blank line, which ends the paragraph)
     const m =
-      src.match(/^\$\$([^\n]+?)\$\$/) ??
-      src.match(/^\$(?=\S)([^\n$]*?\S)\$(?!\d)/);
+      src.match(/^\$\$((?:[^\n]|\n(?![ \t]*\n))+?)\$\$/) ??
+      src.match(/^\$(?=\S)((?:[^\n$]|\n(?![ \t]*\n))*?\S)\$(?!\d)/);
     if (m)
-      return { type: "mathInline", raw: m[0], text: m[1], display: m[0].startsWith("$$") };
+      return { type: "mathInline", raw: m[0], text: m[1].replace(/\s*\n\s*/g, " "), display: m[0].startsWith("$$") };
   },
   renderer: ({ text, display }) => tex(text, display),
 };

@@ -98,10 +98,8 @@ shift register to drive 8 pins with one GPIO, if everything were fast enough).
 
 The second improvement is the separation of the transmission from the control,
 by creating a transmission board that sits ABOVE the control board. This is
-better because we wants the ultrasonic cans to be packed as tight as possible,
-to limit side lobe production. Ideally, we'd pack them to $d \leq \lambda / 2 \approx
-4.3mm$ to minimize grating lobes, but we're already past that (we have a minimum
-spacing of `5mm` due to our transducer size) so we're trying to damage control.
+better it enables tighter packing of the ultrasonic cans, limiting the
+production of [grating lobes](https://en.wikipedia.org/wiki/Grating_lobes).
 
 Here's the overview:
 
@@ -113,39 +111,119 @@ and power signals. There are a few free design parameters here, but right now
 one module will drive 20-40 transducers each. Let's look into each of these
 pieces separately, since we'll need to KiCad them shortly.
 
-### The Control Board
-The control board is the brain of a module. It's comprised of:
+### The Control (+ Source) Board
+The **control** board is the brain of a module. Every control board is identical.
+One board, designated the *main* board, will be the root receiver of external
+power and CMD / steering signals from a "**source**" board. It's comprised of:
 1. 1 [Pico
-   W](https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-2-pico-w-datasheet.pdf)
-1. 2x10 array of female headers 
-1. 1x2 array of female power headers
-1. 1x3 female sync + power header
-1. 1x3 male sync + power header
-1. (IF MAIN BOARD): 1x2 main power header
+   W](https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-2-pico-w-datasheet.pdf),
+   surface-mounted by its castellated pads, USB facing a board edge
+1. 3x 2x4 (24-pin) pin female header to the transmitter board (20 drive signals on GP0–19 + (VREF/5V, GND)+ (VM, GND))
+1. 1x5 female bus header (left): VM, GND, 5V, SYNC, CMD
+1. 1x5 male bus header (right): VM, GND, 5V, SYNC, CMD
+1. 2x 100 Ω series resistors (safety): GP26 → SYNC, GP21 (UART1 RX) → CMD
+1. 1 Schottky diode from bus 5V → VSYS
+    1. Lets bus 5V and USB 5V coexist, so my laptop can be plugged in 
+1. (OPTIONAL) resistor divider for board identity on one GPIO
 
+Note that we will want to design a separate power management board to deliver
+24V, 5V, and SYNC signals to the main board. This "**source**"
+board will also contain the ESP32-S3 camera, collecting face tracking
+information to send steering signals to the modules (through the duty cycle of
+the SYNC line).
+
+I know little about power management, and will save the construction of the
+source board for a later week (this week we'll just use a fixed PSU + USB). All
+I know is that we want to take in up to 24V, convert that to 5V so we don't need
+additional USB power, and add protection from shorts and backflow. 
+Some early research suggests that this **source** board must contain:
+1. Keyed main power connector (VM + GND), fuse, and reverse-polarity diode
+1. VM → 5V buck converter feeding the bus 5V line
+1. ESP32-S3 + Camera
+    1. Audio transmitted over Bluetooth or WiFi (e.g. from phone) to ESP
+1. (OPTIONAL) Power indicator LED
+1. (OPTIONAL) Power switch
+
+To reiterate: this week I will build the control board, but not the source
+board. Since the SYNC command won't be coming externally, we'll generate it from
+this single small module we're building. 
 
 ### The Transmitter Board
 The transmitter board contains all transducers, caps, and H-bridges. It's
-comprised of:
-1. $N\times10$ 10mm 40kHz transducers
-1. 10 TB67H451AFNG H-bridges
-1. $N\times10$ bypass capacitors
-1. 1 bulk capacitor
-1. 2x10 array of male headers
-1. 1x2 array of power headers
+milled to exactly 100 mm long (on our `70mmx100m` Cu-FR1 stock) so the 10 mm
+column pitch is continuous across modules. It's comprised of:
+1. $10R$ 10mm 40kHz transducers
+1. 10 TB67H451AFNG H-bridges (RS tied to GND, exposed pad to GND pour)
+1. 10 0.1 µF 50 V bypass capacitors, one at each H-bridge VM pin
+1. 1 low-profile bulk capacitor (47–100 µF, >=35 V)
+1. 3x 2x4 (24-pin) male header to the control board (20 drive signals + (VREF/5V, GND) + (VM, GND))
 
-Where $N$ is the number of rows we select for each transmitter board.
-Transducers are arranged into rows, with each **column** sharing the same drive
-signal. More rows = more vertical directivity, but I don't care for steering on
+Where $R$ is the number of rows of transducers we select for each transmitter board.
+Each **column** shares the same drive
+signal. Higher $R$ = greater vertical directivity, but I don't care for steering on
 the vertical axis (a departure from my original hexagonal design which features
 2D beam forming). However, I do care that we're tight enough vertically that we
-roughly span a head's height, avoiding someone sitting down being able to hear a
-the same beam of a standing person. What we *do* care about is horizontal
-directivity (along the plane of a person's ears) which is decided by the number
-of columns.
+roughly span a head's height, avoiding someone sitting down being able to hear
+the same beam of a standing person. What we *do* care about is *horizontal
+directivity* (along the plane of a person's ears) which is decided by the number
+of columns. 
 
-For this board, I'm planning to make $N=1$ for simplicity and conservation of
-material. In the final project, a realistic scaling is $N\in \{2, 3, 4\}$
+To eliminate [grating lobes](https://en.wikipedia.org/wiki/Grating_lobes), we'd
+need to pack these cans so that the separation between the cans $d<\lambda/2 =
+4.3\text{mm}, \lambda = 8.6\text{mm}$. Packing them side by side, we'd achieve a
+pitch of `10mm`, which is quite far from this ideal. However, we can interlace
+the transducers to get an effective pitch of `5mm`! Each transducer must still
+be controlled separately. This is a core tradeoff between **horizontal extent**
+(controls beam width of sound) and **grating lobe offset**. A $1\times10$ can
+packing arrangement (per row) would yield a tighter overall horizontal
+directivity, while a $2\times5$ arrangement yields a farther grating lobe.
+My goal is to make sound directive enough that one person standing 1/3m away
+from another person, 3-5m from this device, would not be able to hear sound
+beamed at another person. More directed than that, and we'd just get beams so
+directed that it'd be single-ear, and exacerbate errors in my tracking system. 
+
+![Interlacing our cans drops our effective pitch from 10mm ->
+5mm](can-packing.png)
+
+Problem is, naively repeating the pattern across separate modules will leave `5mm`
+gaps in every other half-row.
+
+![Naive interlocking will leave 5mm gaps](naive-interlocking.png)
+
+To mitigate this, we can inset the board `2.5mm` from each transducer edge,
+which will let board contact fill the space between the transducers.
+
+![A smarter interlocking mechanism centers the two half rows such that each has
+a 2.5mm overhang on one side](smart-interlocking.png)
+
+For this board, I'm planning to make $R=1$ for simplicity and conservation of
+material. In the final project, a realistic scaling is $R\in \{2, 3, 4\}$ and
+up to 3 modules (at max 120 transmitters)
+
+### Headers
+I had to think a lot about headers for this design. Headers are weirdly
+confusing to me, even though they really just break into:
+1. SMD or THT
+1. Male or female
+1. Vertical or horizontal
+1. Pitch (default `0.1in = 2.54mm`)
+1. Count
+
+Trying to align my desires with the stock of the lab, I guess, was the confusing
+part. EDS contains some set parts, while the fablab KiCad library
+represents a different set. There's usually a lot of overlap, but sometimes EDS
+has something (for example, SMD horizontal female headers) that the fablab
+library doesn't. 
+
+The best headers I found for the job in the lab were:
+1. 2x5 Male Vertical SMD for transmitter board-to-board connection
+1. 1x30+ Female Vertical THT for control board-to-board connection 
+    1. Use rivets + solder them side by side; THT lets us do this without any
+       gap between
+1. 1x20+ Male Horizontal SMD for control board module-module connect
+1. 1x6 Female Horizontal SMD for control board module-module connect
+![Selecting the right headers from the lab](headers.png)
+
 
 ---
 

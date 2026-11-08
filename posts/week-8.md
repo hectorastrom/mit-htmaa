@@ -1,5 +1,5 @@
 ---
-title: Week 8
+title: Week 8 - Input Devices
 post-created: 2026-10-31
 post-updated: 2026-11-04
 source: https://academy.cba.mit.edu/classes/input_devices/index.html
@@ -461,11 +461,39 @@ individual bits.
 Check it working!
 ![Working stream to my Mac over USB from ESP32-S3](https://drive.google.com/file/d/1_-Qmj3ovqwtMKKlNreThtmToAaHEjGav/view?usp=drive_link)
 
-## Face tracking
+## Face Tracking
 We can now do face tracking within OpenCV Python, run on my mac from the stream
 produced by the XIAO.
 
-![Function facetracking using OpenCV Python from the ESP32-S3 Camera stream](https://drive.google.com/file/d/182E0zmCDM1ToCiBB49Ah-fvQ22kpKu0L/view?usp=drive_link)
+![Function facetracking using OpenCV Python from the ESP32-S3 Camera
+stream](https://drive.google.com/file/d/182E0zmCDM1ToCiBB49Ah-fvQ22kpKu0L/view?usp=drive_link)
+
+## Control Loop
+
+I didn't have time to complete this, but here's how I would create the control
+loop to have the cyclops follow the person.
+
+We want to keep the cyclops camera centered on the person, with a single axis of
+rotation, limited to 180 degrees. The difference between the bounding box center
+horizontally and the center of the frame is the error signal (`error`) that drives our
+control loop. We want to drive this error to zero. This is a classical control
+problem, and can be solved in a variety of ways. 
+
+For example, we could have a basic proportional (P) controller, where the output (`out`)
+is an amplified reverse error signal: `out = -K_p * error` (the negative is **very
+important** here). My bet is that this would work for our cyclops, but the
+movement isn't great (overshoots, will oscillate and never settle).
+
+A better control (there's levels to this) is a PD controller, which
+stands for "proportional-difference". This adds a difference term, which
+measures, per time-step, the difference between the previous error
+(`prev_error`) and the
+current. A higher current error than previous indicates we're overshooting, so
+we want to move back. We can package this controller as:
+```python
+def PD(K_p, K_i, )
+proportional_term = -K_p * error
+```
 
 --- 
 
@@ -612,7 +640,7 @@ stuck in for the first time without damaging the wires as much.
 
 Completed Fusion model (*click to view*):
 
-{{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72bf3fa9dc4cca38a19?mode=embed}}
+{{fusion https://mymit81.autodesk360.com/shares/public/SH28cd1QT2badd0ea72b843a763eeb845c9a?mode=embed}}
 
 ## Prints and Problems
 ![](prints-complete-1.png)

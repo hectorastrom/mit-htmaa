@@ -287,10 +287,14 @@
   "week-8/Ultrasonic-face": [1098, 1308, "BAAA8C", "887C5B", "818279", "D19E68"],
   "week-8/unsoldered-xiao": [1078, 1112, "765746", "B2BDA6", "ACAB8C", "868270"],
   "week-8/user-params-fusion": [1798, 858, "404A5A", "3F4959", "3A4453", "424C5D"],
+  "week-9/can-packing": [2400, 1174, "FDFDFD", "FFFFFF", "FFFFFF", "F5F5F5"],
   "week-9/d40p10-dims": [1276, 486, "CAD3D3", "FCFCFC", "688381", "CAD3D2"],
   "week-9/d40p10-footprint": [874, 1020, "011024", "000F23", "011024", "000F23"],
   "week-9/d40p10-pad": [1992, 1120, "353533", "21252A", "343434", "383430"],
   "week-9/flipped-transduscers": [1774, 1350, "9595AF", "9595AF", "C0C1DC", "6A6A85"],
+  "week-9/headers": [2002, 1254, "89634E", "989681", "A48D72", "5D5345"],
+  "week-9/naive-interlocking": [2400, 1102, "FCFCFC", "D7D1D1", "FFFFFF", "ADACAC"],
+  "week-9/smart-interlocking": [2400, 1216, "F3F3F3", "F5F5F5", "FFFFFF", "C0BBBB"],
   "week-9/two-board-drawing": [2400, 1308, "E9E9E9", "E9E9E9", "D8D8D8", "D8D8D8"],
   "week-9/week-6-problems": [1827, 1220, "F7F7F1", "F8F7F1", "F8F7F1", "F9F8F1"]
 }

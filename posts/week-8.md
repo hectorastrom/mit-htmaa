@@ -468,6 +468,7 @@ produced by the XIAO.
 ![Function facetracking using OpenCV Python from the ESP32-S3 Camera
 stream](https://drive.google.com/file/d/182E0zmCDM1ToCiBB49Ah-fvQ22kpKu0L/view?usp=drive_link)
 
+{{hide}}
 ## Control Loop
 
 I didn't have time to complete this, but here's how I would create the control
@@ -494,6 +495,7 @@ we want to move back. We can package this controller as:
 def PD(K_p, K_i, )
 proportional_term = -K_p * error
 ```
+{{end hide}}
 
 --- 
 

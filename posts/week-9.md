@@ -118,7 +118,7 @@ power and CMD / steering signals from a "**source**" board. It's comprised of:
 1. 1 [Pico
    W](https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-2-pico-w-datasheet.pdf),
    surface-mounted by its castellated pads, USB facing a board edge
-1. 3x 2x4 (24-pin) pin female header to the transmitter board (20 drive signals on GP0–19 + (VREF/5V, GND)+ (VM, GND))
+1. 3x 2x5 (30-pin) pin female header to the transmitter board (20 drive signals on GP0–19 + (VREF/5V, GND)+ (VM, GND))
 1. 1x5 female bus header (left): VM, GND, 5V, SYNC, CMD
 1. 1x5 male bus header (right): VM, GND, 5V, SYNC, CMD
 1. 2x 100 Ω series resistors (safety): GP26 → SYNC, GP21 (UART1 RX) → CMD
@@ -156,7 +156,7 @@ column pitch is continuous across modules. It's comprised of:
 1. 10 TB67H451AFNG H-bridges (RS tied to GND, exposed pad to GND pour)
 1. 10 0.1 µF 50 V bypass capacitors, one at each H-bridge VM pin
 1. 1 low-profile bulk capacitor (47–100 µF, >=35 V)
-1. 3x 2x4 (24-pin) male header to the control board (20 drive signals + (VREF/5V, GND) + (VM, GND))
+1. 3x 2x5 (30-pin) male header to the control board (20 drive signals + (VREF/5V, GND) + (VM, GND))
 
 Where $R$ is the number of rows of transducers we select for each transmitter board.
 Each **column** shares the same drive
@@ -200,11 +200,11 @@ For this board, I'm planning to make $R=1$ for simplicity and conservation of
 material. In the final project, a realistic scaling is $R\in \{2, 3, 4\}$ and
 up to 3 modules (at max 120 transmitters)
 
-### Headers
-I had to think a lot about headers for this design. Headers are weirdly
+### Headers and Sockets
+I had to think a lot about connectors for this design. These are weirdly
 confusing to me, even though they really just break into:
 1. SMD or THT
-1. Male or female
+1. Male (header) or female (socket)
 1. Vertical or horizontal
 1. Pitch (default `0.1in = 2.54mm`)
 1. Count
@@ -225,10 +225,60 @@ The best headers I found for the job in the lab were:
 ![Selecting the right headers from the lab](headers.png)
 
 
+## Later: Is This Better?
+It's been a day since I came up with this design and wrote about it *at length*,
+but at this point I'm wondering what it even buys me. I just made the module
+interlocking diagrams, where I drew the driving logic as simply being beneath
+all the transmitters. That way, horizontal extent builds right, and vertical
+extend (rows) build up. **There's nothing stopping us from using that space
+beneath the transmitters**. So then I wonder: why can't I just put the Pico's
+there and be done with it? 
+
+And more and more this turns out to be really valid. I thought I was being *so*
+clever with my z-layered design, but aside from board space (we are limited to
+`70mm x 100mm` stock) there's *no advantage* to this multi-level design with a
+single row (which is what I'll do this week). And with these new sober eyes, it feels like a lot more work to correctly align the two
+separate KiCad boards vertical headers, make standoffs, and solder all the
+headers. It's much easier if the mill can handle all my wiring with traces.
+
+The Pico is `51mm x 21mm`. Each row of transducers (interlaced) is `18.66mm`
+tall. So at three rows and a pico, that's `21mm + 3*18.66mm = 77mm` tall.
+Horizontally, though, the Pico still needs to fit. At 5 transducers, we'd have a
+`50mm` board extend, with a `51mm` Pico (god damn that extra mm). We'll still
+need inter-module headers, but those *could* go below the Pico at 16mm in
+length. With no gaps for traces, that's `93mm` vertically, which is about the
+max extent you could hope to mill safely in a `100mm` stock. So 3 rows is really
+pushing it, and traces would almost certainly bring us over the edge. 
+
+That being said, with one row that I'll test this week, it's a **no-brainer** to
+put this all onto one board. **The dual design may return for my final project,
+but for this week I will be combining the control and transmitter boards into
+one.**
+
+So much for that master plan...
+
 ---
 
 # PCB Design
-## Transducer Daughter Board
+In spite of everything I wrote above about the two separated boards, I will be
+building a flattened module for this week which contains **both the control and
+transmit boards**. That means that this board will contain the Pico + module
+syncing pins, and the transmitters + drivers all-in-one. 
+
+To make this board faster to build, I will be limiting the transducer count to a
+single row of 6 (2 half-rows of 3). 
+
+## KiCad Tips
+I collect my tips here while I work, so I can refer back.
+**Schematic Editor**
+1. ``` to highlight all items in a net
+
+**PCB Editor**
+1. `K` to toggle partially transparent "Sketch Tracks"
+1. Use custom grids for accurate placement, moving Grid Origin accordingly
+1. Change net appearance in right panel by layers > Nets and toggle "All" visible
+
+## Schematic
 ### D40P10 Footprint Creation
 I need a new footprint for the 10mm transducers, which maintain these
 dimensions:
@@ -247,16 +297,176 @@ larger. I'll set it to `1.6mm` so it's at least twice as big as the hole.
 Another thing I'll do is shrink the courtyard to just `0.05mm` past the can
 radius, so these cans can be *very* tightly packed. 
 
+Finally, I'll make one pin a square so we can be consistent about the 
+orientation of the transducers (which are polarized). 
+
 Tada!
 
 ![Completed footprint for the D40P10 transducers](d40p10-footprint.png)
 
-###
+### Power Protection
+Building for the future, I want to enable our modules to be powered by an
+external 24V. That external 24V will get buck converted to 5V, so that the Pico
+can be powered by the battery alone (no USB / computer required). That said, we
+must protect both the power conversion logic (buck) and USB power (my Mac) from
+backflow current in the event that both are plugged in (which is a feature I
+want available). To do so, we make use of Schottky diodes, like
+[these](https://www.digikey.com/en/products/detail/comchip-technology/CDBM1100-G/2021250).
+These are diodes with low forward voltage drop (faithful to incoming voltage)
+and fast switching time (which doesn't matter here, but is characteristic of
+Schottkys). 
 
+I add a single Schottky at the socket input of external 5V. There's another
+Schottky internal to the Pico W from VBUS (USB power source) to VSYS. The Pico W
+then uses whatever's at VSYS to power its 3V3 signals, which is the actual
+voltage we use for VREF for each H-bridge. To reiterate: 5V is not used
+anywhere, but is convenient to externally power the Pico W with because that's
+what USB uses. Here's what I wrote on my schematic to explain this wiring:
+
+> ~5.0V comes into socket from external buck, and we protect backflow into it with
+> a Schottky diode. That then becomes our V_sys, which can power our Pico alone.
+> If we had USB plugged in, then V_bus is ~5.0V, which Pico has internally
+> wired to V_sys with another diode that prevents V_sys from flowing back to V_bus
+> (in the case that V_sys was externally powered), protecting our USB.
+> Either way, V_sys sits at ~4.7V (5.0V minus one Schottky drop).
+
+### Transducer + Driver Sheet
+Following my week 5 design, I separated the speaker and driver into its own
+sheet, which all remain synced if I want to add more modules. These are simple
+and I don't expect to change this for the final project, except to add more
+speakers for a single H-bridge signal (more rows).
+
+![Sheet for a single transmitter. Note that I later wire the PAD to GND to help
+with layout](transmitter-sheet.png)
+
+### Complete Schematic
+The final schematic feels very similar to my week 5 board, with a swap of the
+MCU breakout board from XIAO -> Pico W, and the addition of the inter-module
+headers which supply high power. 
+![Completed schematic](complete-schematic.png)
+
+## Layout
+### Testing Transmitter Packing
+Before laying everything out, I wanted to check how well we can thread between
+these transducers with the H-bridges. Unfortunately the H-bridges are too big to
+go between transducers (they measure `6mm` in height and `8mm` in length), but
+we can still thread the traces up and "under" the transmitters since **the
+transmitters are on the other side of the board**
+
+![Separation of H-bridge zone and transmitter zone](transmitter-packing-test.png)
+
+### Design Rules
+I'm reusing the design rules from week 8, which define generous clearances to
+make milling fast. If I can't get it done with these design rules (setting
+`0.8mm` clearance whereever possible) then I'll decrease clearance padding.
+
+![Copying design rules from last week, with generous clearance](import-design-reules.png)
+
+Okay haha, immediately I couldn't wire to my H-bridges from the Pico. So I had
+to lower clearance from `0.8mm` trace-to-trace to `0.4mm`. This is still totally
+fine to mill, it's just going to take a little longer. Where I can still get
+massive savings over my week 6 attempt is by setting ground pour clearance to
+`0.8mm` so that room between traces and ground pour can be cut with a `1/32"`
+endmill (failing to do this adds *so* much time!)
+
+### H-bridge pattern
+Really struggling to see how I can repeatedly do this H-bridge wiring, given
+that I need GND, IN1 and IN2 on one side, as well as 3V3. A 1206 jumper can only
+span 2 traces, so I'd need at least 2 jumpers to get across... The challenge is
+that 3V3 will appear on the same side of the H-bridge each time, and I can't
+string it through the H-bridge. It's actually *really* hard to describe what the
+problem is, so I figure I'll just get back to trying to fix it. I'll know what I mean.
+![This 3V3 jumper can't span three traces](3v3-jumper.png)
+
+One thing I wasn't utilizing was the pad under the H-bridge (heat sink) as GND.
+Updating the schematic so that the PAD is used as GND let's us thread GND the
+whole way through. That'll help me a ton because I now don't need the third GND
+trace alongside IN1 and IN2 each time I hook up to an H-bridge from the Pico W.
+We can just have a string of GND between all the H-bridges which I then connect
+to a single source GND later at the end of the pattern.
+
+![Making use of the PAD as GND](gnd-pad.png)
+
+### Packing the Cans
+I defined a custom grid of `(x,y) = (5mm, 8.6603mm)` which matches the spacing
+of interlaced `10mm` cans. I used Place > Grid Origin to put the grid origin at
+the center of the first can that I placed. Then I could just drag cans so they
+were *just* touching at one point, which is the tightest configuration we can
+do. All the other grid shapes left some overlap, so this custom grid was
+necessary.
+
+In doing this I also realized I somehow made the can footprint diameter `8mm`
+instead of `10mm` (actually: `9.9mm` diameter with a `10mm` courtyard), so I
+corrected that. 
+
+![Perfectly packed cans on a custom grid](packed-cans.png)
+
+### Can Routing Attempt 1
+After laying out all the cans, here's one way I thought to route them. 
+
+{{group w=1 | Partially complete routing. Big problem: no VM power!}}
+![](partial-routing-v1.png)
+![](zoom-in-can-route.png)
+{{end group}}
+
+With the use of 6 jumpers (1 per can) we've got 3V3 to all of them. But *we're
+still missing VM power!* 
+
+I see a clear way to do it, just by adding 6 more jumpers — but I dread
+soldering these jumpers so I'm *tryinnng* to think through something better. 
+
+![VM net is colored in blue, which I need to connect](vm-net.png)
+
+I gave the VM net a blue appearance, which makes this oversight obvious.
+However, I think I can still thread traces between most of these transducers and
+make it happen. We won't get out of this without at least a few jumpers, though. 
+
+...
+
+Well, here it is...
+
+![VM wired, with four additional jumpers](vm-done.png)
+
+Four jumpers were used, added floating in the schematic.
+
+![Adding four jumpers for V ](four-jumpers.png "w=1/2")
+
+This routing seems almost abominable. And I *really* want to spend the time to
+improve it and clean it up. But I think more important is making a board and
+soldering some stuff on it. 
+
+I'm concerned that we *can* get this done, but that it will not scale as nicely
+as I thought it would. Leaves a lot of room for error. 
+
+### Major Problems
+![A layout I thought would work, however messy it looked](broken-layout.png)
+
+I thought I was done — uh oh...
+
+![Clearance violations everywhere!](drc-errors.png)
+
+I jumped 2 `0.4mm` traces all over the place, **completely ignoring** what I
+found out four weeks ago.
+
+![A younger, smarter me](r1206-jumper-warning.png)
+
+This feels like it puts be back to the drawing board, literally. 
+
+This may sound like I'm kinda panicking right now, but I don't want to end this
+week with nothing working like I did last week, and week 6. So I'm going to do
+something crazy: **I'm going to reuse my week 5 design and program that.**
+
+I believe there's *some* way to salvage the above design, but I frankly can't
+see it right now and I've only got a couple days left to get this working. So
+I'm going to go back to a design that at least can be milled and soldered to,
+code that up, and hope to get something functional there. 
 
 ---
 
-# Part 2
+# Starting Over
+Let's take stock of where we've gotten so far: 
+1. I came up with a "*genius*" new two-board design that will "solve all my
+   problems" for the final project, then proceeded to discard
 
 --- 
 

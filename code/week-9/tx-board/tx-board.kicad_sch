@@ -1474,7 +1474,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "fab:PinSocket_01x05_P2.54mm_Vertical_SMD"
+		(symbol "fab:PinHeader_02x05_P2.54mm_Vertical_SMD"
 			(pin_names
 				(hide yes)
 			)
@@ -1493,7 +1493,7 @@
 					)
 				)
 			)
-			(property "Value" "PinSocket_01x05_P2.54mm_Vertical_SMD"
+			(property "Value" "PinHeader_02x05_P2.54mm_Vertical_SMD"
 				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1503,7 +1503,7 @@
 					)
 				)
 			)
-			(property "Footprint" "PCM_fab:PinSocket_01x05_P2.54mm_Vertical_SMD"
+			(property "Footprint" "PCM_fab:PinHeader_02x05_P2.54mm_Vertical_SMD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1514,7 +1514,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://media.digikey.com/pdf/Data%20Sheets/Sullins%20PDFs/NPxCxx1KFXx-RC%2010487-D.pdf"
+			(property "Datasheet" "https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/95278.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1525,7 +1525,7 @@
 					)
 				)
 			)
-			(property "Description" "Top or Bottom Entry Connector 0.100\" (2.54mm) Surface Mount Tin"
+			(property "Description" "Connector Header Surface Mount 10 position 0.100\" (2.54mm)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1536,7 +1536,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "single row female connector Sullins Connector Solutions NPTC051KFXC-RC"
+			(property "ki_keywords" "connector"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1547,7 +1547,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "*PinSocket?1x05*"
+			(property "ki_fp_filters" "*PinHeader*2x05*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1558,145 +1558,21 @@
 					)
 				)
 			)
-			(symbol "PinSocket_01x05_P2.54mm_Vertical_SMD_0_0"
-				(polyline
-					(pts
-						(xy 0 4.445) (xy 0.635 5.08) (xy 0 5.715) (xy 0 4.445)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy -2.54 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.905) (xy -0.635 2.54) (xy 0 3.175) (xy 0 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -0.635) (xy 0.635 0) (xy 0 0.635) (xy 0 -0.635)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -2.54) (xy -2.54 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -3.175) (xy -0.635 -2.54) (xy 0 -1.905) (xy 0 -3.175)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -5.715) (xy 0.635 -5.08) (xy 0 -4.445) (xy 0 -5.715)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 5.08) (xy 0 5.08)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 0 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -5.08) (xy 0 -5.08)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "PinSocket_01x05_P2.54mm_Vertical_SMD_1_0"
+			(symbol "PinHeader_02x05_P2.54mm_Vertical_SMD_1_1"
 				(rectangle
-					(start -2.54 6.35)
-					(end 2.54 -6.35)
+					(start -3.81 6.35)
+					(end 3.81 -6.35)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type none)
+						(type background)
 					)
 				)
-			)
-			(symbol "PinSocket_01x05_P2.54mm_Vertical_SMD_1_1"
 				(pin passive line
-					(at 5.08 5.08 180)
-					(length 2.54)
+					(at -7.62 5.08 0)
+					(length 3.81)
 					(name "Pin_1"
 						(effects
 							(font
@@ -1713,8 +1589,8 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
-					(length 2.54)
+					(at 7.62 5.08 180)
+					(length 3.81)
 					(name "Pin_2"
 						(effects
 							(font
@@ -1731,9 +1607,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "Pin_1"
+					(at -7.62 2.54 0)
+					(length 3.81)
+					(name "Pin_3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1749,9 +1625,9 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 2.54)
-					(name "Pin_2"
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "Pin_4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1767,9 +1643,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -5.08 180)
-					(length 2.54)
-					(name "Pin_1"
+					(at -7.62 0 0)
+					(length 3.81)
+					(name "Pin_5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1777,6 +1653,303 @@
 						)
 					)
 					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -5.08 0)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "fab:PinSocket_01x06_P2.54mm_Horizontal_SMD"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PinSocket_01x06_P2.54mm_Horizontal_SMD"
+				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "PCM_fab:PinSocket_01x06_P2.54mm_Horizontal_SMD"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://gct.co/files/specs/2.54mm-socket-spec.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Horizontal SMD 2.54mm pitch pin socket connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "pin socket connector smd horizontal 2.54 2073-BG300-06-A-L-ACT-ND"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*PinSocket*1x06*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PinSocket_01x06_P2.54mm_Horizontal_SMD_0_0"
+				(polyline
+					(pts
+						(xy -2.286 1.524) (xy -2.286 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PinSocket_01x06_P2.54mm_Horizontal_SMD_1_1"
+				(pin passive line
+					(at -2.54 6.35 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 3.81 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 1.27 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -1.27 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -3.81 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -6.35 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2030,6 +2203,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "this is 2x5 chopped to \n2x4 (or partially unsoldered 2x5)"
+		(exclude_from_sim no)
+		(at 121.666 115.824 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "115678a2-d4a1-48ae-b437-e564e667cba5")
+	)
 	(junction
 		(at 34.29 74.93)
 		(diameter 0)
@@ -2041,6 +2224,52 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "80a33c5c-1816-4b78-a9eb-42c160a78001")
+	)
+	(junction
+		(at 59.69 110.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "97be40a1-3273-45bf-9260-c2998cf2c84c")
+	)
+	(wire
+		(pts
+			(xy 62.23 110.49) (xy 59.69 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17b366ed-e454-4be1-9320-c4639db3a0f3")
+	)
+	(wire
+		(pts
+			(xy 257.81 129.54) (xy 257.81 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21a1102a-c5bb-4d27-abfc-52a6e895e1ae")
+	)
+	(wire
+		(pts
+			(xy 59.69 110.49) (xy 48.26 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "325fab92-0dfb-48ff-87f3-0c84848e074a")
+	)
+	(wire
+		(pts
+			(xy 228.6 74.93) (xy 228.6 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "407eeffe-c0f8-4232-b735-d60a5d235616")
 	)
 	(wire
 		(pts
@@ -2054,6 +2283,26 @@
 	)
 	(wire
 		(pts
+			(xy 209.55 128.27) (xy 209.55 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71ee0462-0894-44e5-be4c-0e8cd4e4563c")
+	)
+	(wire
+		(pts
+			(xy 180.34 73.66) (xy 180.34 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "722bc832-df79-4fcd-880e-b2b454415433")
+	)
+	(wire
+		(pts
 			(xy 48.26 114.3) (xy 48.26 113.03)
 		)
 		(stroke
@@ -2061,6 +2310,66 @@
 			(type default)
 		)
 		(uuid "749eef48-f80f-4702-81ac-c4ed0353b96d")
+	)
+	(wire
+		(pts
+			(xy 255.27 129.54) (xy 255.27 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1c023ca-0a81-43ac-b82b-14b5f679b507")
+	)
+	(wire
+		(pts
+			(xy 207.01 128.27) (xy 207.01 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c68f8e38-1a7e-46d4-b8ab-285176a4a104")
+	)
+	(wire
+		(pts
+			(xy 111.76 99.06) (xy 114.3 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf5c1d5a-0909-4a6c-b98e-4670ef581aa5")
+	)
+	(wire
+		(pts
+			(xy 226.06 74.93) (xy 226.06 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d53648fd-7647-4428-baa4-5b6a725fe2d6")
+	)
+	(wire
+		(pts
+			(xy 177.8 73.66) (xy 177.8 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5516dc8-0018-4e00-8572-3d638ac00059")
+	)
+	(wire
+		(pts
+			(xy 111.76 101.6) (xy 114.3 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da6b7970-a099-4272-baba-11acda22d4c5")
 	)
 	(label "CMD"
 		(at 48.26 116.84 0)
@@ -2071,6 +2380,26 @@
 			(justify left bottom)
 		)
 		(uuid "113c79f8-2e46-48a2-94ab-3c6bd04e6c48")
+	)
+	(label "D16"
+		(at 111.76 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "45a1c7bf-e918-4a85-9286-e2e4ab6c90c3")
+	)
+	(label "D17"
+		(at 111.76 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9206c13a-01a2-4955-ba4c-3713c3b7da07")
 	)
 	(label "SYNC"
 		(at 48.26 114.3 0)
@@ -2184,14 +2513,15 @@
 				)
 			)
 		)
-		(property "Value" "PWR_24V"
-			(at 34.29 69.85 0)
+		(property "Value" "PWR_VM"
+			(at 36.83 73.6599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -2240,8 +2570,109 @@
 		)
 	)
 	(symbol
+		(lib_id "fab:MotorDriver_BrushedDC_Toshiba_TB67H451FNG")
+		(at 226.06 86.36 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "21f885a3-a307-4201-8ee6-fe3b23647042")
+		(property "Reference" "U2"
+			(at 194.31 83.4546 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MotorDriver_BrushedDC_Toshiba_TB67H451FNG"
+			(at 194.31 85.9946 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:HSOP-8"
+			(at 203.962 85.852 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://toshiba.semicon-storage.com/info/TB67H451FNG_datasheet_en_20201126.pdf?did=68598&prodName=TB67H451FNG"
+			(at 197.866 88.392 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50V/3A BRUSHED MOTOR DRIVER Toshiba TB67H451FNG,EL"
+			(at 200.914 84.074 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "82f0224c-f89e-47aa-a2c7-9e58828facd8")
+		)
+		(pin "5"
+			(uuid "ec6383b5-c591-412a-af81-4e2397e38b32")
+		)
+		(pin "1"
+			(uuid "9880def6-bbe1-49fd-8501-7b249a75180d")
+		)
+		(pin "3"
+			(uuid "3f9ad604-af07-4b80-bd7d-3cea2cda37f3")
+		)
+		(pin "2"
+			(uuid "f09e9754-18d7-402a-9eca-d3d7c753d096")
+		)
+		(pin "8"
+			(uuid "d18a6aa1-1036-44ff-ad43-5010fe246d05")
+		)
+		(pin "7"
+			(uuid "14369bd8-0d90-4ce6-83be-6f4917384a70")
+		)
+		(pin "6"
+			(uuid "035dc5d6-38a7-40a6-a38f-3925ce0cf96f")
+		)
+		(pin "9"
+			(uuid "e9bd0118-e1cc-4513-a6cf-7a478c20de70")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "fab:PWR_5V")
-		(at 48.26 110.49 270)
+		(at 62.23 110.49 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2252,7 +2683,7 @@
 		(fields_autoplaced yes)
 		(uuid "317e34c2-f427-4178-8717-0beeba88814f")
 		(property "Reference" "#PWR05"
-			(at 44.45 110.49 0)
+			(at 58.42 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2263,7 +2694,7 @@
 			)
 		)
 		(property "Value" "PWR_5V"
-			(at 52.07 110.4899 90)
+			(at 66.04 110.4899 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2274,7 +2705,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 110.49 0)
+			(at 62.23 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2285,7 +2716,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 110.49 0)
+			(at 62.23 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2296,7 +2727,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 48.26 110.49 0)
+			(at 62.23 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2401,6 +2832,88 @@
 		)
 	)
 	(symbol
+		(lib_id "hector:D40P10")
+		(at 256.54 127 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4a4b4351-6ac6-47ea-b068-e5d74a6bc754")
+		(property "Reference" "LS4"
+			(at 262.89 123.1899 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "D40P10"
+			(at 262.89 125.7299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "week-5:D40P10"
+			(at 256.54 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 256.54 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 256.54 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b528d97e-6151-4deb-b7fe-d35b8ef036bd")
+		)
+		(pin "2"
+			(uuid "7575e06c-9685-482c-acf6-ff3812f07b57")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "LS4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 34.29 85.09 90)
 		(unit 1)
@@ -2480,105 +2993,8 @@
 		)
 	)
 	(symbol
-		(lib_id "fab:PinHeader_02x04_P2.54mm_Vertical_SMD")
-		(at 127 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "59949e98-53db-4248-a170-265969e165a8")
-		(property "Reference" "J5"
-			(at 127 85.598 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PinHeader_02x04_P2.54mm_Vertical_SMD"
-			(at 126.746 92.964 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_fab:PinHeader_02x04_P2.54mm_Vertical_SMD"
-			(at 127 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/95278.pdf"
-			(at 127 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Connector Header Surface Mount 8 position 0.100\" (2.54mm)"
-			(at 127 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "47aeeee0-912c-4a6e-a0e1-65afddc12836")
-		)
-		(pin "3"
-			(uuid "64e287d9-a7ba-4910-be2e-6ee5ba7655a9")
-		)
-		(pin "5"
-			(uuid "12c7b54e-9df9-43f0-acb6-2c777da32daa")
-		)
-		(pin "7"
-			(uuid "0c245621-92dc-4a19-a917-18a8d2013054")
-		)
-		(pin "2"
-			(uuid "6e158a37-4ac4-41c7-869d-bd3d58265413")
-		)
-		(pin "6"
-			(uuid "e57bca31-6450-4b90-97e6-136495bf0b45")
-		)
-		(pin "1"
-			(uuid "c01d5021-0f3d-4d75-b130-ffaa71c50e13")
-		)
-		(pin "8"
-			(uuid "ba656b7b-0af5-431f-92bb-1c93cebdccca")
-		)
-		(instances
-			(project "tx-board"
-				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hector:D40P10")
-		(at 170.18 68.58 90)
+		(lib_id "fab:PWR_GND")
+		(at 129.54 101.6 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2587,9 +3003,20 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "77434ff4-12a6-4d65-ba8b-01891b8e8168")
-		(property "Reference" "LS1"
-			(at 176.53 64.7699 90)
+		(uuid "57c9bb33-f46b-4b8e-87cd-c347001781ea")
+		(property "Reference" "#PWR07"
+			(at 135.89 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_GND"
+			(at 133.35 101.5999 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2599,19 +3026,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "D40P10"
-			(at 176.53 67.3099 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "week-5:D40P10"
-			(at 170.18 68.58 0)
+		(property "Footprint" ""
+			(at 129.54 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2622,7 +3038,165 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 68.58 0)
+			(at 129.54 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 129.54 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "80ace812-2e56-41dc-a6d4-d2927890d843")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fab:PWR_5V")
+		(at 129.54 106.68 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5f46acf3-8455-459e-997c-8afe9e468eaf")
+		(property "Reference" "#PWR08"
+			(at 125.73 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_5V"
+			(at 133.35 106.6799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 129.54 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "85a5a241-4f1b-4c0b-8cd2-c55559606f3b")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "hector:D40P10")
+		(at 179.07 71.12 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "77434ff4-12a6-4d65-ba8b-01891b8e8168")
+		(property "Reference" "LS1"
+			(at 185.42 67.3099 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "D40P10"
+			(at 185.42 69.8499 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "week-5:D40P10"
+			(at 179.07 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2633,7 +3207,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 170.18 68.58 0)
+			(at 179.07 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2681,7 +3255,7 @@
 				)
 			)
 		)
-		(property "Value" "PWR_24V"
+		(property "Value" "PWR_VM"
 			(at 52.07 107.9499 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2738,8 +3312,8 @@
 		)
 	)
 	(symbol
-		(lib_id "fab:PinHeader_02x04_P2.54mm_Vertical_SMD")
-		(at 127 59.69 0)
+		(lib_id "fab:PinSocket_01x06_P2.54mm_Horizontal_SMD")
+		(at 45.72 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2747,29 +3321,32 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "838133d8-62f8-48f7-a31a-30aaa8160360")
-		(property "Reference" "J3"
-			(at 126.492 59.69 0)
+		(fields_autoplaced yes)
+		(uuid "80fd346d-905d-4e50-96c9-1649800509f7")
+		(property "Reference" "J2"
+			(at 46.99 128.2699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "PinHeader_02x04_P2.54mm_Vertical_SMD"
-			(at 127.254 51.054 0)
+		(property "Value" "PinSocket_01x06_P2.54mm_Horizontal_SMD"
+			(at 46.99 130.8099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_fab:PinHeader_02x04_P2.54mm_Vertical_SMD"
-			(at 127 59.69 0)
+		(property "Footprint" "PCM_fab:PinSocket_01x06_P2.54mm_Horizontal_SMD"
+			(at 45.72 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2779,8 +3356,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/95278.pdf"
-			(at 127 59.69 0)
+		(property "Datasheet" "https://gct.co/files/specs/2.54mm-socket-spec.pdf"
+			(at 45.72 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2790,8 +3367,8 @@
 				)
 			)
 		)
-		(property "Description" "Connector Header Surface Mount 8 position 0.100\" (2.54mm)"
-			(at 127 59.69 0)
+		(property "Description" "Horizontal SMD 2.54mm pitch pin socket connector"
+			(at 45.72 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2800,35 +3377,29 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "4"
-			(uuid "3a148d13-288b-47cc-b9cc-a2e6941e6e40")
-		)
-		(pin "3"
-			(uuid "499d5c73-6852-477e-94a8-98f642edb869")
-		)
-		(pin "5"
-			(uuid "c6e72502-3638-4962-a6df-3cc2c190a8b3")
-		)
-		(pin "7"
-			(uuid "96652273-e424-4303-9746-6d57021ee791")
-		)
-		(pin "2"
-			(uuid "b3f9c12d-7133-48c9-82a3-9a79dc6cc000")
 		)
 		(pin "6"
-			(uuid "58b099b6-fee0-44e9-a8b3-50898c880219")
+			(uuid "92e352f7-e60b-47e8-b9cb-8a6a5e1989ac")
+		)
+		(pin "5"
+			(uuid "dc9deed0-2aa6-4630-97ec-8ad82863fba0")
+		)
+		(pin "4"
+			(uuid "0a5a2c06-cf6a-48f7-a074-724f58f7412b")
+		)
+		(pin "3"
+			(uuid "1ff1dd8f-cd77-41e5-bad5-62e42bd2a41f")
+		)
+		(pin "2"
+			(uuid "a2a32ac8-b5c7-483e-8ab3-b1fc6bc5afd5")
 		)
 		(pin "1"
-			(uuid "fad453f5-3add-455a-b1be-bee4f944a9f0")
-		)
-		(pin "8"
-			(uuid "ebf74754-3b4c-44be-950c-3ec3a72fdedd")
+			(uuid "cc2569cb-c060-49f0-9682-2c325159b8ea")
 		)
 		(instances
 			(project "tx-board"
 				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
-					(reference "J3")
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -2836,7 +3407,7 @@
 	)
 	(symbol
 		(lib_id "fab:MotorDriver_BrushedDC_Toshiba_TB67H451FNG")
-		(at 171.45 88.9 0)
+		(at 177.8 85.09 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2847,29 +3418,27 @@
 		(fields_autoplaced yes)
 		(uuid "8e542006-b53a-49f6-8c77-5f32e1d533fb")
 		(property "Reference" "U1"
-			(at 171.0533 76.2 0)
+			(at 146.05 82.1846 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "MotorDriver_BrushedDC_Toshiba_TB67H451FNG"
-			(at 171.0533 78.74 0)
+			(at 146.05 84.7246 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "PCM_fab:HSOP-8"
-			(at 171.958 66.802 0)
+			(at 155.702 84.582 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2880,7 +3449,7 @@
 			)
 		)
 		(property "Datasheet" "https://toshiba.semicon-storage.com/info/TB67H451FNG_datasheet_en_20201126.pdf?did=68598&prodName=TB67H451FNG"
-			(at 169.418 60.706 0)
+			(at 149.606 87.122 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2891,7 +3460,7 @@
 			)
 		)
 		(property "Description" "50V/3A BRUSHED MOTOR DRIVER Toshiba TB67H451FNG,EL"
-			(at 173.736 63.754 0)
+			(at 152.654 82.804 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3105,6 +3674,164 @@
 		)
 	)
 	(symbol
+		(lib_id "fab:PWR_GND")
+		(at 129.54 109.22 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9b2c437d-97ae-48a8-b053-4fecf6376737")
+		(property "Reference" "#PWR09"
+			(at 135.89 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_GND"
+			(at 133.35 109.2199 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 129.54 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0bfd81e2-4fed-4491-a300-3f8bb6d910bf")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fab:PWR_24V")
+		(at 129.54 99.06 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a052aaee-cb0d-4f80-a921-0929909c1039")
+		(property "Reference" "#PWR06"
+			(at 125.73 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_VM"
+			(at 133.35 99.0599 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+24V\""
+			(at 129.54 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "77ea0cd1-24e6-4009-913f-0f8bf5a287d3")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "fab:CP_Elec_100uF_Panasonic_EEE-FN1E101UL")
 		(at 34.29 80.01 0)
 		(unit 1)
@@ -3266,8 +3993,8 @@
 		)
 	)
 	(symbol
-		(lib_id "fab:PinSocket_01x05_P2.54mm_Vertical_SMD")
-		(at 44.45 138.43 0)
+		(lib_id "hector:D40P10")
+		(at 208.28 125.73 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3276,29 +4003,31 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b0a08899-6959-43c4-90d8-a52fe41b0277")
-		(property "Reference" "J2"
-			(at 44.45 127 0)
+		(uuid "b90351c0-102c-4599-99f5-f92d6ff26f2d")
+		(property "Reference" "LS3"
+			(at 214.63 121.9199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
-		(property "Value" "PinSocket_01x05_P2.54mm_Vertical_SMD"
-			(at 44.45 129.54 0)
+		(property "Value" "D40P10"
+			(at 214.63 124.4599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
-		(property "Footprint" "PCM_fab:PinSocket_01x05_P2.54mm_Vertical_SMD"
-			(at 44.45 138.43 0)
+		(property "Footprint" "week-5:D40P10"
+			(at 208.28 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3308,8 +4037,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://media.digikey.com/pdf/Data%20Sheets/Sullins%20PDFs/NPxCxx1KFXx-RC%2010487-D.pdf"
-			(at 44.45 138.43 0)
+		(property "Datasheet" ""
+			(at 208.28 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3319,8 +4048,8 @@
 				)
 			)
 		)
-		(property "Description" "Top or Bottom Entry Connector 0.100\" (2.54mm) Surface Mount Tin"
-			(at 44.45 138.43 0)
+		(property "Description" ""
+			(at 208.28 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3329,26 +4058,17 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "2"
-			(uuid "130545d5-3ed6-409c-b95d-f2275f7b9eb2")
-		)
-		(pin "4"
-			(uuid "8c4bfacb-9402-494a-ad8a-a275bb846fe0")
-		)
-		(pin "3"
-			(uuid "9db33a34-9aea-409c-a7c5-e8dd854f3a90")
 		)
 		(pin "1"
-			(uuid "6324a4de-cf7d-4717-95a3-97f837df1293")
+			(uuid "9ebf9331-ef94-406a-ae90-aef374529a20")
 		)
-		(pin "5"
-			(uuid "71e383d8-a84a-40ca-9623-03a4eadaaa7e")
+		(pin "2"
+			(uuid "950f31ac-8010-4824-a7fe-4f09ba19fc51")
 		)
 		(instances
 			(project "tx-board"
 				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
-					(reference "J2")
+					(reference "LS3")
 					(unit 1)
 				)
 			)
@@ -3356,7 +4076,7 @@
 	)
 	(symbol
 		(lib_id "fab:PinHeader_02x04_P2.54mm_Vertical_SMD")
-		(at 127 72.39 0)
+		(at 121.92 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3364,9 +4084,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d5b5cf6c-3450-472b-a48b-aa422bf5317d")
-		(property "Reference" "J4"
-			(at 127 73.914 0)
+		(fields_autoplaced yes)
+		(uuid "c49ff5ad-d46d-4b55-8c79-62e564b2c901")
+		(property "Reference" "J3"
+			(at 121.92 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3376,7 +4097,7 @@
 			)
 		)
 		(property "Value" "PinHeader_02x04_P2.54mm_Vertical_SMD"
-			(at 127 71.374 0)
+			(at 121.92 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3386,7 +4107,7 @@
 			)
 		)
 		(property "Footprint" "PCM_fab:PinHeader_02x04_P2.54mm_Vertical_SMD"
-			(at 127 72.39 0)
+			(at 121.92 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3397,7 +4118,7 @@
 			)
 		)
 		(property "Datasheet" "https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/95278.pdf"
-			(at 127 72.39 0)
+			(at 121.92 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3408,7 +4129,7 @@
 			)
 		)
 		(property "Description" "Connector Header Surface Mount 8 position 0.100\" (2.54mm)"
-			(at 127 72.39 0)
+			(at 121.92 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3419,33 +4140,603 @@
 			)
 		)
 		(pin "4"
-			(uuid "d0b00a0c-53d8-4155-86e2-23dc0d019235")
-		)
-		(pin "3"
-			(uuid "f5a568b6-02eb-4bb3-9d8b-31509f36ce5b")
+			(uuid "9591449d-0ca9-49c9-aee5-c05aed762aa3")
 		)
 		(pin "5"
-			(uuid "d2c39f6d-efe8-457b-a4c1-798faff66c86")
-		)
-		(pin "7"
-			(uuid "1baaa220-93fa-42f2-823c-3d2977fe543c")
+			(uuid "0020d50e-ef44-44d6-b9a7-a1ef3e77ff1c")
 		)
 		(pin "2"
-			(uuid "7471fd4a-07ad-4861-8ffe-84d9cce99443")
+			(uuid "575a2d27-aa6a-42c7-981a-4e3227955564")
 		)
-		(pin "6"
-			(uuid "2d3a7f60-358c-42b9-a19a-540bf9eaeca0")
-		)
-		(pin "1"
-			(uuid "d3437836-8606-4759-971e-c4710bcaa260")
+		(pin "3"
+			(uuid "c81fa975-c819-4438-b1a0-16ba5ba3f4f6")
 		)
 		(pin "8"
-			(uuid "b2a5a796-2755-4f48-b9e3-85a7b7cdb1cf")
+			(uuid "62e4c9a1-0309-4071-abc5-388dd256d747")
+		)
+		(pin "7"
+			(uuid "93d377fb-7333-44b9-a80d-1dae879857ee")
+		)
+		(pin "1"
+			(uuid "bc2403a7-ab91-457f-9759-4d7a1d6da584")
+		)
+		(pin "6"
+			(uuid "3e8b06e5-5c53-420d-bb36-d90b596aa0ff")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 59.69 110.49 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c7c78761-83e4-4276-a15c-a498e0d2f2b6")
+		(property "Reference" "#FLG03"
+			(at 59.69 112.395 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 59.69 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 59.69 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5a2a22bf-b1fa-4fbd-a75c-dd399175909b")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fab:MotorDriver_BrushedDC_Toshiba_TB67H451FNG")
+		(at 207.01 139.7 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d9499659-d3e8-4822-9ec7-0dea4af35a40")
+		(property "Reference" "U3"
+			(at 175.26 136.7946 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MotorDriver_BrushedDC_Toshiba_TB67H451FNG"
+			(at 175.26 139.3346 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:HSOP-8"
+			(at 184.912 139.192 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://toshiba.semicon-storage.com/info/TB67H451FNG_datasheet_en_20201126.pdf?did=68598&prodName=TB67H451FNG"
+			(at 178.816 141.732 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50V/3A BRUSHED MOTOR DRIVER Toshiba TB67H451FNG,EL"
+			(at 181.864 137.414 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "39ab3374-6754-4368-9ad9-8e0e4eab8ab6")
+		)
+		(pin "5"
+			(uuid "97bf9c95-c53e-440d-9282-ef5165a245e4")
+		)
+		(pin "1"
+			(uuid "d4c26790-aac8-45eb-a318-583d18f1249a")
+		)
+		(pin "3"
+			(uuid "5982ecf1-50fa-4b53-9116-9c53c3dbb9f2")
+		)
+		(pin "2"
+			(uuid "f043ea9a-bb98-4f7c-a241-5538291279a3")
+		)
+		(pin "8"
+			(uuid "ef5e7c2a-3598-4d04-bc17-3bb12d6e0cf6")
+		)
+		(pin "7"
+			(uuid "c1620296-ab4f-4478-8bb2-a1b4742e35b1")
+		)
+		(pin "6"
+			(uuid "2be9a539-b880-4f2a-a05c-01eba3d149d6")
+		)
+		(pin "9"
+			(uuid "af3c92a3-74fb-4da1-b1de-39888899944d")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fab:MotorDriver_BrushedDC_Toshiba_TB67H451FNG")
+		(at 255.27 140.97 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "de523f29-2bf9-44d4-9d2d-4eed45733c75")
+		(property "Reference" "U4"
+			(at 223.52 138.0646 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MotorDriver_BrushedDC_Toshiba_TB67H451FNG"
+			(at 223.52 140.6046 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:HSOP-8"
+			(at 233.172 140.462 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://toshiba.semicon-storage.com/info/TB67H451FNG_datasheet_en_20201126.pdf?did=68598&prodName=TB67H451FNG"
+			(at 227.076 143.002 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50V/3A BRUSHED MOTOR DRIVER Toshiba TB67H451FNG,EL"
+			(at 230.124 138.684 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "94e9271e-02f5-4153-bc25-d94eb58cc953")
+		)
+		(pin "5"
+			(uuid "ded210f7-6dba-4cfb-88ca-a456cfcfe297")
+		)
+		(pin "1"
+			(uuid "cda27a13-68ba-4873-ab97-8a6e1cc7f9bb")
+		)
+		(pin "3"
+			(uuid "a3d724e6-056a-470f-9eb1-7bdb6a62b8d6")
+		)
+		(pin "2"
+			(uuid "83c097d4-3b65-4d14-af1f-fa04fecc3af7")
+		)
+		(pin "8"
+			(uuid "2484447f-12d2-4424-ac00-f76240f29b23")
+		)
+		(pin "7"
+			(uuid "3123a354-fdb1-42fd-b278-a169e8a55cb1")
+		)
+		(pin "6"
+			(uuid "ef9fcbeb-e4d4-444f-86d5-c60fd3ff32ff")
+		)
+		(pin "9"
+			(uuid "70065b32-66f3-43dd-97f9-4badd2103562")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fab:PinHeader_02x05_P2.54mm_Vertical_SMD")
+		(at 121.92 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e3e9f5c5-d198-4c0e-bb2f-e36b21e45efa")
+		(property "Reference" "J5"
+			(at 121.92 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PinHeader_02x05_P2.54mm_Vertical_SMD"
+			(at 121.92 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:PinHeader_02x05_P2.54mm_Vertical_SMD"
+			(at 121.92 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/95278.pdf"
+			(at 121.92 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Connector Header Surface Mount 10 position 0.100\" (2.54mm)"
+			(at 121.92 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "f76e2fbc-5d37-466b-b1eb-1eaa0b0107cd")
+		)
+		(pin "8"
+			(uuid "0cdae20d-7da7-4293-b1c8-b0e7b134e831")
+		)
+		(pin "3"
+			(uuid "5e15928f-df09-4fa0-bdcd-16cea4e5fc1b")
+		)
+		(pin "9"
+			(uuid "e248c72a-af82-42fc-a293-dae298362581")
+		)
+		(pin "4"
+			(uuid "4b9da579-5920-455c-93b1-df481b54e799")
+		)
+		(pin "1"
+			(uuid "10858a69-9c18-4119-b691-f365fb9afcb2")
+		)
+		(pin "6"
+			(uuid "5d3869ab-7e17-4299-8153-e9a074e8753b")
+		)
+		(pin "7"
+			(uuid "2f4c28f2-8dbb-45f2-a22d-184b8c648d2c")
+		)
+		(pin "2"
+			(uuid "c7436200-6840-42de-8610-104d4632286e")
+		)
+		(pin "10"
+			(uuid "1e50bd73-410b-47e2-a497-9e879514a7aa")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fab:PinHeader_02x05_P2.54mm_Vertical_SMD")
+		(at 121.92 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ef294c19-36fd-4213-8338-f495fa1fc840")
+		(property "Reference" "J4"
+			(at 121.92 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PinHeader_02x05_P2.54mm_Vertical_SMD"
+			(at 121.92 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:PinHeader_02x05_P2.54mm_Vertical_SMD"
+			(at 121.92 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/95278.pdf"
+			(at 121.92 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Connector Header Surface Mount 10 position 0.100\" (2.54mm)"
+			(at 121.92 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "48f16c0b-0edf-4ea6-a311-335d55bae5f6")
+		)
+		(pin "8"
+			(uuid "245a22aa-8739-4565-9107-abb611131fe3")
+		)
+		(pin "3"
+			(uuid "8405abab-a78d-40d2-8213-effa832e60a2")
+		)
+		(pin "9"
+			(uuid "42a6ca2e-e20a-4ae1-a05c-ce0f46211dc0")
+		)
+		(pin "4"
+			(uuid "5a4096ec-f456-4ec6-803d-e10e8efc4f42")
+		)
+		(pin "1"
+			(uuid "4dd662be-e97c-4274-bbaa-2fd799ffbe2d")
+		)
+		(pin "6"
+			(uuid "b67816b6-55a4-42c5-bbd1-a2416afe0363")
+		)
+		(pin "7"
+			(uuid "ea708f74-a515-4b26-8a26-cde6aacdbd50")
+		)
+		(pin "2"
+			(uuid "ad9be955-20e6-41ae-bd2b-70eb3194ecf9")
+		)
+		(pin "10"
+			(uuid "4639c9de-b8eb-4232-aa70-7a995c1316fc")
 		)
 		(instances
 			(project "tx-board"
 				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
 					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "hector:D40P10")
+		(at 227.33 72.39 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fcb4773f-9b7c-41d9-b509-8d303f90ab15")
+		(property "Reference" "LS2"
+			(at 233.68 68.5799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "D40P10"
+			(at 233.68 71.1199 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "week-5:D40P10"
+			(at 227.33 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 227.33 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 227.33 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3f9a538-8180-4835-b9b1-8191f65607a6")
+		)
+		(pin "2"
+			(uuid "bfc72167-017d-4a08-b903-2d5b6f49a8f7")
+		)
+		(instances
+			(project "tx-board"
+				(path "/6caea7e6-ef51-495c-b1f0-b2b3294aad68"
+					(reference "LS2")
 					(unit 1)
 				)
 			)

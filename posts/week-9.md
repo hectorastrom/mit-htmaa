@@ -277,6 +277,11 @@ I collect my tips here while I work, so I can refer back.
 1. `K` to toggle partially transparent "Sketch Tracks"
 1. Use custom grids for accurate placement, moving Grid Origin accordingly
 1. Change net appearance in right panel by layers > Nets and toggle "All" visible
+1. `L` locks something (don't accidentally do this! It highlights pink)
+1. Shift click shape 1, shape 2, then right click > Shape Modification >
+   Subtract Polygons lets us easily cutout a USB-C port from an larger frame
+1. Edit > Set Track and Via Properties > Select > Set to net class / custom rule
+   values lets us bulk resync our via (or trace) dimensions to netclass defaults
 
 ## Schematic
 ### D40P10 Footprint Creation
@@ -452,30 +457,76 @@ found out four weeks ago.
 
 This feels like it puts be back to the drawing board, literally. 
 
-This may sound like I'm kinda panicking right now, but I don't want to end this
-week with nothing working like I did last week, and week 6. So I'm going to do
-something crazy: **I'm going to reuse my week 5 design and program that.**
+## Going Double Sided
+Fan (TA) recommended that instead of trying to do this all with jumpers, that I
+try to make a double sided board. My hate for jumpers far outweighs my fear of a
+more complicated design, so I was eager to try.
 
-I believe there's *some* way to salvage the above design, but I frankly can't
-see it right now and I've only got a couple days left to get this working. So
-I'm going to go back to a design that at least can be milled and soldered to,
-code that up, and hope to get something functional there. 
+I created a copy of my board, deleted all jumpers, and got to routing with vias.
+Routing with vias is a pleasure compared to 1D design. It's TBD how annoying the
+rivets will be to hammer in and solder, but at the moment I'm very pro-2D. 
 
----
+![Double-sided version, using vias everywhere I used a jumper](2d-module.svg)
 
-# Starting Over
-Let's take stock of where we've gotten so far: 
-1. I came up with a "*genius*" new two-board design that will "solve all my
-   problems" for the final project, then proceeded to discard
+I'll be using `0.6mm` internal diameter rivets available in EDS. For this, Fan
+recommended a `36mil` hole. I made a generously sized `1.6mm` via so that the
+annular width (width of the copper that we can solder to) was large. Here are my
+updated design rules and defaults:
+{{group w=1 | Via design rules and defaults}}
+![](via-constraints.png)
+![](via-defaults.png)
+{{end group}}
+
+I had some DRC complaints about clearance between vias and traces, as well as
+ground fill (which is set to a `0.8mm` clearance) not being able to fully fill
+in some pads of the Pico W. I fixed the via clearnaces, and largely ignored the
+ground fill complaints (though I was able to fix most of them by adding
+additional traces).
 
 --- 
 
-# Other work
-## Website improvements
+# Fabrication
+## Milling
+This time we were milling a two-sided board. First, Jesse found some double
+sided Cu-Fr1-Cu boards that we can use as stock. Fan and I then mounted the
+mounting bracket helps us do alignment for two-sided boards. The Bantam Tools
+GUI has an option to probe this bracket, dragging a flat `1/8"` endmill
+(literally an endmill inserted upside down) to make lateral contact with many
+parts of this bracket. 
 
-## Final project updates
+It complained a couple times that the bracket was an unknown size, but on the
+third retry it worked.
+
+I uploaded all four of my files:
+1. F.Cu
+2. B.Cu (NEW!)
+3. PTH.drl
+4. Edge.Cuts
+
+Remember to always load the `1/64"` endmill first, since that's what the mill
+will want to use. Otherwise we'd be cutting out the outline which would dislodge
+our board and lead to worse cuts. So just save time by loading this first (this
+is a real note to self). 
+
+I deselected the Outline for the F.Cu cuts, since we only need to cut that once
+and we want to cut it when the board is finished. Holes and traces remain,
+though we'll deselect holes for the second layer. 
+
+{{group w=1/2 | Front and back of the board}}
+![](mill-front.png)
+![](mill-back.png)
+{{end group}}
+
+## Soldering
+
+
 
 ---
+
+# Other work
+
+## Final project updates
+- Final board design thought out, will probably be double sided
 
 ---
 

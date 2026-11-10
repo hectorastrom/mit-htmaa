@@ -517,8 +517,102 @@ though we'll deselect holes for the second layer.
 ![](mill-back.png)
 {{end group}}
 
-## Soldering
+### Result
 
+{{group w=1/2 | Milled front and back. Notice the via hole misalignment relative
+to their pads on the back side.}}
+![](board-front.jpeg)
+![](board-back.jpeg)
+{{end group}}
+
+The top of the board was relatively rough, as it seems my `1/32"` was a bit
+worn. I was initially worried that it'd be such a pain to clean up, and was
+considering redoing it all together, but I figured I'd proceed anyway. This
+seems to have been the right choice.
+
+![](rough-top.jpeg)
+
+One **mistake** I made in milling this two sided board was aligning *both* sides
+to the bottom left of the bracket. The software expects us to flip the stock
+such that the back side aligns with the bottom right bracket. Thankfully, the
+difference between the left and right bracket and the length of the board is
+small enough that my rivets were still successful (just barely didn't spill over
+to the trace next to it). 
+
+Cleanup was relatively simple: deburr, sever a few extra traces with tweezers,
+and run everything once over in a microscope. 
+
+### Rivets
+New to this board are the use of rivets, which form the copper bridge in our via
+to connect the top and bottom layers. Rivets are "mushroomed" on one side to
+stay in place, and we manually mushroom the other side to lock it in place
+between the two faces of the board. 
+
+These were extremely simple to use:
+1. Insert into hole with the pre-mushroomed side on the whatever side you think
+   needs better tolerance (my back, since my via holes were misaligned)
+1. Flip the board, ensuring the rivet doesn't fall out
+1. Use a hammer and two metal rods to mushroom the other side of the via
+1. Later: solder the via on both sides (fine if solder goes in the hole) to
+   complete the electrical connection
+
+![One rivet inserted into a via (top)](one-via.jpeg)
+
+You can bang these out in one go by putting all the rivets in place, flipping,
+then hammering them one-after-another. 
+
+I accidentally inserted a rivet into a pin hole for one of my transducers. I was
+able to remove this by cutting one side of the mushroom with an ultrasonic
+knife, then using tweezers to pop it out. 
+
+![Removing a misplaced rivet](removing-rivet.jpeg)
+
+## Soldering
+### Board Overview!
+{{group w=1 | Board front and back in KiCad}}
+![](3d-model-1.png)
+[](3d-model-2.png)
+{{end group}}
+
+Here are all the parts I'll need collected:
+![Unsoldered components](parts.jpeg)
+
+### Solder Paste
+I've decided that the best way to build a board like this, with my many
+H-bridges, is solder paste. This was something I learned quickly in week 6 when
+I tried soldering everything by hand. So let's get to it!
+
+{{group w=1 | Solder paste applied for my H-bridges; all H-bridges complete!}}
+![](solder-paste-h-bridge.jpeg)
+![](h-bridges-done.jpeg)
+{{end group}}
+
+The main parts paste was useful for are the H-bridges (narrow pin pitch), and caps
+(small, easy to push around with iron). The rest of the components I
+hand-soldered. 
+
+> While I was doing the transducers, I thought for a moment that, because this was
+> a double-sided board, I could be clever and have the transducers face the same
+> side as the rest of the logic (wouldn't that be nice! it's all in one place). That is, because the double-sided board exposed
+> copper pads on the back, I could solder to that instead!
+> 
+> Problem is, those pads on the back are just floating. They aren't connected to
+> the H-bridge OUTs driving them, so soldering these fails to complete the
+> electrical circuit. Here's a photo of me unsoldering one transducer I
+> accidentally did this for.
+
+![Removing a transducer I soldered right-side-up](unsolder-tx.jpeg "w=1/2")
+
+Here are the finished results (sans headers, which I did later, and Schottky,
+which this version doesn't need)
+{{group w=1 | Front and backs soldered}}
+![](front-soldered.jpeg)
+![](back-soldered.jpeg)
+{{end group}}
+
+---
+
+# Coding
 
 
 ---

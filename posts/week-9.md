@@ -4,11 +4,14 @@ post-created: 2026-10-05
 post-updated: 2026-10-05
 source: https://academy.cba.mit.edu/classes/output_devices/index.html
 ---
-{{hide}}
-![Description of final result](final-result)
-{{end hide}}
 
-The goal of this week was to...
+![Playing a little tune through the properties of non-linear acoustics](https://drive.google.com/file/d/1J3COkij2fkRj281uvxbTjRwjHFHnqR6Y/view?usp=drive_link)
+
+The goal of this week was to build a device with a microcontroller that drives
+some output device. I used this week to make direct progress toward my final
+project. First I ideate ideas for an improved phased array board. Next I design a
+simpler 2-layer version that I can produce this week. Finally, I fabricate, assemble, and
+test the board. 
 
 {{hide}}
 ### Peer highlights
@@ -19,6 +22,10 @@ other students in the class made that I found to be *astonishing*.
 {{end hide}}
 
 ## Learnings
+1. Check "Unconnected Items" in the PCB editor for missing connections
+1. Two layer boards are not hard! And much easier to design
+1. Leaded solder works so much better than unleaded (it's worth it)
+1. Pico W's are programmed in a mix of Python and assembly (for the PIOs)
 
 ---
 
@@ -724,8 +731,31 @@ test that we were actually getting signal out of these transducer I:
 1. Hooked a receiver transducer from the same brand to the scope to watch the
    signal intensity change as I steered the beam toward it
 
+!["Hearing" in ultrasound using a 40kHz receiver hooked up to a scope](https://drive.google.com/file/d/1g2urjAWqYSadkTrbkjl5zP7WZHs9nHAJ/view?usp=drive_link)
 
+And for a final test, I wanted to see if this principle of non-linear acoustics
+(which I'm basing my whole project upon) really held up. While I intend to
+properly write this code myself, Claude is a helpful sanity-checker that can often
+one-shot little experiments like this. So I had Claude write a version of our
+program to send variable pulse widths over the same 40kHz signal, inducing
+braking in our H-bridge (from HI-HI IN1-IN2 pairs) that results in an AM signal
+(since the duty cycle of a pulse wave is the digital approximation to an analog
+amplitude).
 
+And the result was quite astonishing:
+
+![Playing a little tune through the properties of non-linear acoustics](https://drive.google.com/file/d/1J3COkij2fkRj281uvxbTjRwjHFHnqR6Y/view?usp=drive_link)
+
+I'm so pleased with this result. The sound was clear (it sounds distorted on
+video due to mic sensitivity to ultrasound, but in person it's very clean), but
+it wasn't very directed. It was certainly more directed than a traditional
+speaker, but a far cry from a "sound laser". This directivity will come from
+more scaling (from 6 elements to 90-120!).
+
+This week I design and fabricated a functional board, code that works, and a
+live demonstration of my projects most vital component (sound from ultrasound). I'm excited to scale
+this all up, understand and design the physics, and write the phase steering and
+AM code myself for my final project. Onward!
 
 ---
 
@@ -737,3 +767,12 @@ test that we were actually getting signal out of these transducer I:
 ---
 
 # Artifacts
+
+{{downloads}}
+[flattened-module KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/flattened-module)
+[2d-module KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/2d-module)
+[tx-board KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/tx-board)
+[2d-module fabrication cuts (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/cuts/2d-module)
+[wave-test scripts (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/wave-test)
+[10mm-can.step](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/10mm-can.step)
+{{end downloads}}

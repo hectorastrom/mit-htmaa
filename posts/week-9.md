@@ -614,6 +614,118 @@ which this version doesn't need)
 
 # Coding
 
+Pico W's are programmed in MicroPython. We can also use C++, but Python is the
+simplest to set up and the simplest to program, as I have much more experience
+in Python than C. 
+
+We prep the Pico by uploading the MicroPython `.uf2` firmware ([link](https://micropython.org/download/RPI_PICO_W/)) to the mounted
+disk that the Pico shows up as. Then, we can use the [MicroPico
+extension](https://marketplace.visualstudio.com/items?itemName=paulober.pico-w-go)
+to flash py programs in one step. I also used `mpremote` which is a cli tool to
+do the same thing.
+
+The Pico thus far has been a much more enjoyable experience to program than the XIAOs.
+
+Claude stubbed a program to generate a 40kHz wave along two GPIOs: 0 and 1 which
+drive the first transducer. It works by running a 2-cycle assembly routine on a
+PIO that simply toggles the values of each pin differentially. This produces a
+differential pair of 40kHz signals. To ensure that a complete period happens
+at a frequency of 40kHz, we change the clock of the PIO to 2x40kHz, so both
+instructions can be run within the 1/40kHz window.
+
+**Abbreviated code**
+```python
+import rp2
+from machine import Pin
+import time
+
+FREQ = 40_000      # Hz
+ON_MS = 10000
+OFF_MS = 1000
+BLINK_MS = 100     # LED toggle interval while on
+
+# decorator to compile function body into PIO assembly code
+@rp2.asm_pio(set_init=(rp2.PIO.OUT_LOW,) * 2)  # GP0..GP1
+def diff_square():
+    # Each Python method gets assembled into one assembly instruction
+    wrap_target()
+    set(pins, 0b01)  # GP0 high; GP1 low
+    set(pins, 0b10)  # GP0 low;  GP1 high
+    wrap()
+
+# Initialize new state machine 0 (0-7 available), have it run the diff_square
+# routine, and since it's two instructinos we run at a 2*40KHz clock. Pin root
+# reference (for the set commands) is 0, so LSB is pin 0
+sm = rp2.StateMachine(0, diff_square, freq=2 * FREQ, set_base=Pin(0))
+led = Pin("LED", Pin.OUT)
+
+try:
+    print("Starting 10s/1s ON/OFF square wave")
+    while True:
+        # ON: 40 kHz differential
+        sm.active(1) # SM runs in parallel to CPU code
+        t0 = time.ticks_ms()
+
+        # OFF: all pins low
+        stop_sm()
+        time.sleep_ms(OFF_MS)
+except KeyboardInterrupt:
+    stop_sm()
+    led.off()
+```
+
+Using 12V was nerve-wracking, and I find it especially dumb that we placed VM
+right next to GND on the socket, making it quite easy to short with my electrode
+tips when I was probing around them (yes, I did this). 
+
+NOTE: multimeter will say PWR_VM and GND are shorted for 1/2 second, just
+because there's a 100uF bulk cap that gets charged up in that period. After that
+it will report no short, which is what we want.
+
+Somehow I left VM to the first transducer (GP0 and GP1) unconnected? And KiCad
+didn't even complain? 
+
+![I forgot to connect PWR_VM to the VM pin on the first
+H-bridge](vm-unconnected.png)
+
+Oh never mind: it definitely did:
+![KiCad throws an Unconnected Items error in a separate tab in the
+DRC](vm-error.png)
+
+To much habitual ignoring of errors, like thermal relief connections from the
+ground pour being partially incomplete. But this one mattered!
+
+Okay: so that's one transducer down. We can totally solder some magnet wire to
+hack this together, but for now I just want to see something work, so I'll move
+to trying GP2 and GP3 to control transducer 2.
+
+```python
+# Increasing count to four pins
+@rp2.asm_pio(set_init=(rp2.PIO.OUT_LOW,) * 4)  # GP0..GP3
+def diff_square():
+    wrap_target()
+    set(pins, 0b0101)  # GP0, GP2 high; GP1, GP3 low
+    set(pins, 0b1010)  # GP0, GP2 low;  GP1, GP3 high
+    wrap()
+```
+
+And it worked!! Hallelujah: the first functioning circuit I've built this class. 
+
+I quickly made the repair to the circuit board by bridging the VM connection,
+and that now made the first transducer work as well.
+
+![Bridging the missing VM trace with a piece of wire](vm-bridge.png)
+
+I made a slight modification to the script to drive all six speakers at once. To
+test that we were actually getting signal out of these transducer I:
+1. Probed their pins with the scope, both at the IN1, IN2 and OUT1, OUT2
+1. Could hear it on my AirPods (the noise cancellation is sensitive to high
+   ultrasound!)
+1. Hooked a receiver transducer from the same brand to the scope to watch the
+   signal intensity change as I steered the beam toward it
+
+
+
 
 ---
 

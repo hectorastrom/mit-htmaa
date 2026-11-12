@@ -1,7 +1,7 @@
 ---
 title: Final Project - Sound Laser Planning
 post-created: 2026-09-26
-post-updated: 2026-11-03
+post-updated: 2026-11-12
 ---
 # Overview
 
@@ -37,7 +37,7 @@ make progress toward this final project.
 1. **Week 7** (CNC): side quest: wood not useful to us
 1. **Week 8** (input devices): camera localization/tracking system
 1. **Week 9** (output devices): driving speakers; math
-1. **Week 10** (wildcard week, molding/casting): 
+1. **Week 10** (wildcard week, molding/casting): XTool laser, 
 1. **Week 11** (mechanical, machine design): group project side quest
 1. **Week 12** (networking, communications): syncing multiple modular units
 1. **Week 13** (system integration)
@@ -139,6 +139,39 @@ design:
       of some kind to time-share PWM generation across many units
 - Really leaning toward planar array geometry rather than 2D array for more
   precision on that axis
+  
+### Week 8
+Early development for camera tracking system. By the end we had face tracking
+using an ESP-S3 Sense with a camera module. However, the face tracking
+happened on the laptop end, using OpenCV with a powerful processor.
+
+I don't think it'll be impossible to do face tracking on the ESP-S3 alone, but
+it may be more trouble than it's worth. After all, face tracking is very
+imperfect horizontally and depth estimation is done with heuristics, like
+inter-eye distance. Thus, relying on the camera to do the steering may not be
+effective. 
+
+Another design for beam steering is then perhaps a touch screen, or capacitive
+touch pad. Since we can only steer horizontally, and focus in depth, this is a
+native 2D interface for our control system. The 3D printed base / housing needs
+to support vertical tilt for mechanical leveling to the head plane. Perhaps we
+put this on a servo, but a mechanical fixture I'm also happy with.  
+
+![The three axes of steering. By adjusting phase, we have full control of the X
+and Z ](steering-axes.png)
+
+We control x (horizontal) steering through a linear phase delay between
+consecutive transducers. We control z (depth) focusing through a quadratic
+phase shift, which bends a closing arc to the center by starting the exterior
+transducers earlier than the interior ones. 
+
+![The two types of steering: horizontal and depth](steering-arrays.png)
+
+For more ideas on UI, see ![this page](ui.md).
+
+### Week 9
+
+
 
 ---
 # Theory

@@ -4,6 +4,7 @@ post-created: 2026-10-05
 post-updated: 2026-10-05
 source: https://academy.cba.mit.edu/classes/output_devices/index.html
 ---
+# Overview
 
 ![Playing a little tune through the properties of non-linear acoustics](https://drive.google.com/file/d/1J3COkij2fkRj281uvxbTjRwjHFHnqR6Y/view?usp=drive_link)
 
@@ -12,6 +13,11 @@ some output device. I used this week to make direct progress toward my final
 project. First I ideate ideas for an improved phased array board. Next I design a
 simpler 2-layer version that I can produce this week. Finally, I fabricate, assemble, and
 test the board. 
+
+{{group w=1 | Front and back of finished board}}
+![](front-soldered.jpeg)
+![](back-soldered.jpeg)
+{{end group}}
 
 {{hide}}
 ### Peer highlights
@@ -473,7 +479,7 @@ I created a copy of my board, deleted all jumpers, and got to routing with vias.
 Routing with vias is a pleasure compared to 1D design. It's TBD how annoying the
 rivets will be to hammer in and solder, but at the moment I'm very pro-2D. 
 
-![Double-sided version, using vias everywhere I used a jumper](2d-module.svg)
+![Double-sided version, using vias everywhere I used a jumper](2d-module-cropped.svg)
 
 I'll be using `0.6mm` internal diameter rivets available in EDS. For this, Fan
 recommended a `36mil` hole. I made a generously sized `1.6mm` via so that the

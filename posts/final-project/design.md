@@ -28,7 +28,6 @@ hexagonal bundle. This is highly space efficient and places transmitter point
 sources as close as possible to each other, with 3-fold symmetry that balances
 transmission lobes. 
 
-TODO: don't really know why hexagons are the best
 
 [Hexagon bundles](https://leancrew.com/all-this/2017/01/hexagonal-bundle-math/) (one hexagon packed with many uniform smaller hexagons) can fit
 $3n(n-1)+1$ hexagons, where $n$ is the number of hexagons along the outer edge.

@@ -57,8 +57,3 @@ with phase shifts...
    H-bridge drivers - $1.69 * 61 
 1. [XIAO RP2040](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) - $4
    × 1
-
-
-TODO: more to parse
-1. https://www.youtube.com/watch?v=Be5woNXoiBs
-1. [hackaday linked above](https://hackaday.io/project/159467-open-source-ultrasonic-phased-array)

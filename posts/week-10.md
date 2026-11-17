@@ -78,7 +78,7 @@ acrylic panes shaped roughly like a triangle: the lead screw drives one vertex,
 and the other two vertices ride on linear bearings along metal support rods so
 the holder stays level as it travels.
 
-![Labeled diagram of the syringe and its parts: barrel, plunger, and plunger handle](syringe-parts-diagram.jpg)
+![Labeled diagram of the syringe and its parts: barrel, plunger, and plunger handle](syringe-diagram.jpg)
 
 ## V1 assembly
 Eunice designed the first version of the three-syringe rig the night before. My
@@ -86,31 +86,59 @@ first job of the day was to finish the CAD assembly and build it: adding the two
 remaining steppers and their plunger mounts, plus all the lead screws and
 support rods that make the contraption fit together.
 
-![V1 complete machine assembly, photo 1](v1-assembly-1.jpg)
-![V1 complete machine assembly, photo 2](v1-assembly-2.jpg)
-![V1 complete machine assembly, photo 3](v1-assembly-3.jpg)
-<!-- ~10 photos total of the V1 assembly -->
+### Plunger mount
+Each extruder starts with a plunger mount cut from stacked acrylic panes.
+
+{{group w=1 | Laser-cut pieces for all three mounts, and a blank pane before stacking.}}
+![](4-three-plunger-mount-pieces.jpeg)
+![](5-plunger-mount-blank.jpeg)
+{{end group}}
+
+{{group w=1 | Stacked layers, the screws that clamp them, and the finished mount.}}
+![](2-plunger-mount.jpeg)
+![](1-plunger-mount-screws.jpeg)
+![](7-assembled-plunger-mount.jpeg)
+{{end group}}
+
+### Stepper, backpack, and limit switch
+Every extruder needs its own stepper, backpack, limit switch, and plunger mount
+before it can be bolted together.
+
+{{group w=1 | One extruder's parts laid out, the limit switch assembly, and the backpack on its stepper.}}
+![](6-pieces-for-one-extruder.jpeg)
+![](3-limit-switch-assembly.jpeg)
+![](8-stepper-backpack.jpeg)
+{{end group}}
+
+{{group w=1 | Stepper seated in the frame, with the 45 mm screws for the backpack and the 12 mm screws for the limit switch.}}
+![](9-stepper-inserted.jpeg)
+![](91-45mm-backpack-screws.jpeg)
+![](92-limit-switch-12mm-screws.jpeg)
+{{end group}}
 
 Assembly wasn't perfectly smooth. One stepper came out loose in its mount,
 which is a problem when the whole point of the mount is to transfer force from
 the motor into the lead screw.
 
-![Problem with V1 assembly: a loose stepper motor in its mount](v1-loose-stepper.jpg)
+![The stepper wobbling in its mount when inserted into the extruder](https://drive.google.com/file/d/1QU78O0-oGp9KEVikjVwRt1d45np8V7ci/view?usp=drive_link)
 
 TODO: describe the fix for the loose stepper.
 
-![Fix for the loose stepper motor](v1-loose-stepper-fix.jpg)
+![The same stepper after the fix: the lead screw now spins smoothly](https://drive.google.com/file/d/1hFvvK1EkiQiexO2R-4zjyXDB4gfN7bh5/view?usp=drive_link)
 
 With that sorted, all three motors were mounted.
 
-![All three steppers assembled on the extruder](v1-three-motors.jpg)
+{{group w=1/2 | All three steppers, then all three extruders assembled.}}
+![](93-all-three-steppers.jpeg)
+![](94-all-extruders-assembled.jpeg)
+{{end group}}
 
 ## Support rods with heat-set inserts
 Jeanie designed 3D-printed PLA support rods to hold the rig together. I melted
 heat-set inserts into the ends of each rod so they could be bolted into the
 frame and taken apart again without stripping the plastic.
 
-![Making the PLA support rods: pressing heat-set inserts into the printed rods](pla-rods-heat-set.jpg)
+![A heat-set insert melted into the end of a PLA support rod](95-heat-set-insert.jpeg)
 
 ## Syringe fit
 The slot that locks the syringe's plunger handle is cut from 0.125" acrylic,
@@ -119,11 +147,11 @@ That's small, but it means the handle can wiggle before the plunger moves, which
 is exactly the kind of slack that ruins a calibrated extrusion. A thin shim took
 up the gap and locked the syringe in place.
 
-![Shim sized to take up the ~12 mil of slack between the 0.125" acrylic and the syringe plunger handle](syringe-shim.jpg)
+![The 12 mil shim sitting in the plunger handle slot](99-12-mm-shim.jpeg)
 
 ## Testing plunger force
 Once the rig was assembled, I wanted to know how strong it actually was. With
-Anthony, our TA, we loaded the syringes and had him cover the outlet with his
+Anthony (TA), we loaded the syringes and had him cover the outlet with his
 finger, right where the batter would come out, to see how much back-pressure the
 stepper could push against.
 
@@ -149,7 +177,7 @@ travel, which we need for a calibrated system. The weakest point was the grip
 around the linear bearings. The acrylic there was thin and brittle, and while
 adjusting one of the bearings, a piece of it broke right off.
 
-![Fault with the V1 plunger holder: loose grip around the linear bearings, with a brittle piece of acrylic breaking off while adjusting the bearing](v1-bearing-crack.jpg)
+![Cracked acrylic around a linear bearing in the V1 plunger holder](991-cracked-acrylic-linear-bearing.jpeg)
 
 ## Quick fix: glue
 The plunger holder is three 1/8" acrylic panes, but in V1 they were only screwed
@@ -158,7 +186,7 @@ those missing fasteners without a redesign, we super-glued the panes together
 into a single rigid piece. This made a decent improvement in both stability and
 plunger force.
 
-![Gluing the acrylic panes of the plunger holder together](plunger-gluing.jpg)
+![Super glue applied between the acrylic panes](98-superglue.jpeg)
 
 ## V2 plunger holder
 Even glued, there was still a lot of play around the support rods, so we
@@ -171,7 +199,7 @@ The main changes:
 
 The difference is easy to feel by hand:
 
-![Video: V1 vs. V2 rigidity around the linear bearings](v1-vs-v2-rigidity.mp4)
+![V1 vs. V2 plunger holder: the redesign has much less wobble around the linear bearings](https://drive.google.com/file/d/1hLDxYc53WAopmpjPPAa6FYUiZIMeN1RV/view?usp=drive_link)
 
 ## Extrusion tests
 We ran batter extrusion tests on the V1 mechanism, and it all worked! The only
@@ -179,7 +207,7 @@ issue was calibration: the volume coming out didn't quite match what the
 firmware should produce based on the lead screw travel. I'd expect a good part
 of that gap is the slack described above, which V2 should help close.
 
-![Syringe batter extrusion tests](batter-extrusion-tests.jpg)
+![Batter extruded from the V1 rig during testing](992-batter-extrusion-test.jpeg)
 
 TODO: V2 extrusion results and calibration.
 
@@ -194,7 +222,7 @@ back of the motor, with an RP2040 and two dual H-bridges (Toshiba) to drive the
 stepper's coils. It's the only PCB we work with on the extruder, and each one
 gets its own USB connection back to my computer through a hub.
 
-![The backpack PCB: RP2040 and the stepper's H-bridges, mounted on the back of the motor](backpack-pcb.jpg)
+![Close-up of the backpack PCB with the RP2040 and H-bridges](96-backpack-pcb.jpeg)
 
 ## Single stepper control
 I started with a script to control one stepper, which converts a requested
@@ -203,6 +231,8 @@ volume of batter (in cc) into stepper motion through the lead screw.
 ```python
 # TODO: single stepper control code
 ```
+
+![Dry firmware test on the assembled rig with empty syringes](https://drive.google.com/file/d/1nVhoHBupCs_ro1-HiEsf3XGs7X9rVEXM/view?usp=drive_link)
 
 In my extruder testing, I was experiencing a bug where the stepper does several
 rotations at very low volume (e.g. for 0.1cc, it might rotate 8 full times). My
@@ -251,9 +281,9 @@ so we swapped the sense resistor on both H-bridges (you need two dual H-bridges
 to drive one stepper) from 0.3 Ω to 0.1 Ω. That raises the limit to about
 3.3 A, just under the chip's 3.5 A maximum, so we stopped there.
 
-![Video: desoldering the 0.3 Ω sense resistor from the backpack](resistor-desolder.mp4)
+![Desoldering the 0.3 Ω sense resistor from the backpack](https://drive.google.com/file/d/14-GJ9rLeqwKcz4c4ZvQroPF2FiLCiIyJ/view?usp=drive_link)
 
-![The new 0.1 Ω resistor next to the 0.3 Ω spot it replaces](resistor-swap.jpg)
+![The new 0.1 Ω sense resistor soldered in, raising the current limit](new-hbridge-r100-current-limit.jpeg)
 
 Raising the limit only helps if the supply can actually push that much current
 through the coil. Anthony estimated the coil resistance at around 2.5 Ω, so from
@@ -275,7 +305,7 @@ which lets you request up to 20 V from the supply. We powered it from our
 high-voltage USB hub, and the stepper did seem to have slightly more torque. But
 it wasn't an obviously huge improvement.
 
-![Adding external power to the backpack with a USB-C PD trigger board](backpack-usbc-pd.jpg)
+![USB-C PD trigger board soldered onto a backpack](97-usbpd-trigger.jpeg)
 
 So I made the call, both then and again later in the night, that plain USB-C
 power is probably enough. It's much simpler to wire: no extra trigger board per

@@ -2,7 +2,7 @@
 title: Week 10 - Pancake Printer
 post-created: 2026-10-13
 post-updated: 2026-10-18
-source: 
+source: https://academy.cba.mit.edu/classes/machine_design/index.html
 ---
 
 ![Anthony relishing in the successful drawing from our pancake

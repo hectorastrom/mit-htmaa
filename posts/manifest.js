@@ -36,6 +36,10 @@ export const posts = [
     slug: "week-10",
     title: "Week 10: Machine Building",
   },
+  {
+    slug: "week-11",
+    title: "Week 11: Wildcard Week",
+  },
 ];
 
 // Final project: index is the parent link, the rest are its sub-bullets

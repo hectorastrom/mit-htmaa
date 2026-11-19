@@ -5,12 +5,13 @@ post-updated: 2026-11-12
 ---
 # Overview
 
-![Example of what one 19-unit ultrasonic phased array might look like](10mm-19-hexagon)
+![Abstract system diagram, depicting the links from UI -> source board ->
+modules](system-diagram.png)
 
 ## Description
 For my HTMAA final project, I will be building a "sound laser," capable
 of tracking individuals and directing a beam of sound to only one person out of
-two separated by <1m. There are two main parts to this project:
+two separated by <50cm. There are two main parts to this project:
 
 1. Steerable acoustic phase array
 2. 2D steering interface
@@ -33,10 +34,11 @@ make progress toward this final project.
 1. **Week 7** (CNC): side quest: wood not useful to us
 1. **Week 8** (input devices): camera localization/tracking system
 1. **Week 9** (output devices): driving speakers; math
-1. **Week 10** (mechanical, machine design): group project: pancake printer
-1. **Week 11** (wildcard week, molding/casting): XTool laser? 
+1. **Week 10** (mechanical, machine design): side quest - pancake printer
+1. **Week 11** (wildcard week, molding/casting): XTool laser, PCB iteration, and
+   learning the pick & place machine
 1. **Week 12** (networking, communications): syncing multiple modular units
-1. **Week 13** (system integration): 
+1. **Week 13** (system integration): finishing the project
 
 ## Week-by-week Progress
 ### Week 1
@@ -188,6 +190,30 @@ final board, we may separate the functions of control and transmission into two
 vertically stacked boards — a design I discussed in detail at the planning phase
 of [week 9](week-9.md). The primary purpose for this is to increase board space,
 enabling a larger grid of transducers per module. 
+
+### Week 10
+I found no time for final project work during the group project week. I had too
+much fun working with the group that I wanted to use it as a week to concentrate
+fully on something other than the final project.
+
+# Tasks Remaining
+1. Python wave simulation software
+1. Final module design (5 rows x 20 channels)
+1. Final module fabricated
+1. Driving firmware for arbitrary sounds
+1. 2D control [UI](ui.md)
+    1. Display for where we're directing beam
+1. 3D printed enclosure
+1. Non-linear acoustics processing to improve audio
+
+## Timeline
+| Task | Due Date | Designated Week|
+| ------------- | ----- | ---- |
+| Python wave simulation | Nov 23 | Alongside wildcard week |
+| Final module design | Nov 
+
+
+---
 
 # Demo Ideas
 - Mosquito buzzing ear-to-ear

@@ -144,13 +144,13 @@ const isSvg = (href) => /\.svg$/i.test(href);
 const imgSrc = (href) => isSvg(href) ? `assets/img/${imgDir}/${href}` : `assets/img/${imgDir}/${href.split(".")[0]}.webp`;
 // If the .webp isn't there yet (not compressed), fall back to the extension written
 // in the markdown, or png/jpg/jpeg/svg when none was written. Last resort: the draft
-// copy in posts/ (the pre-commit hook moves those into assets/img/<slug>/).
+// copy in posts/ or posts/<folder>/ (the pre-commit hook moves those into assets/img/<slug>/).
 const imgFallbacks = (href) => {
-  if (isSvg(href)) return [`posts/${href}`];
+  if (isSvg(href)) return [`posts/${href}`, `posts/${imgDir}/${href}`];
   const name = href.split(".")[0];
   const ext = href.includes(".") ? href.split(".").pop().toLowerCase() : "";
   const exts = ext && ext !== "webp" ? [ext] : ["png", "jpg", "jpeg", "svg"];
-  return [`assets/img/${imgDir}/${name}`, `posts/${name}`].flatMap((b) => exts.map((e) => `${b}.${e}`));
+  return [`assets/img/${imgDir}/${name}`, `posts/${name}`, `posts/${imgDir}/${name}`].flatMap((b) => exts.map((e) => `${b}.${e}`));
 };
 const onImgError =
   "const f=(this.dataset.fb||'').split('|').filter(Boolean);" +

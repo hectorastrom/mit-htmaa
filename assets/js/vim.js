@@ -30,7 +30,7 @@ export const pushJump = () => {
 const goTo = (j) => {
   if (j.url.split("#")[0] === page()) {
     history.replaceState(null, "", j.url);
-    target = null; // drop any in-flight j/k glide
+    stopGlide(); // drop any in-flight j/k glide
     scrollTo(0, j.y);
   } else {
     store.set("restore", j.y);
@@ -74,15 +74,23 @@ if (restore != null) {
 const STEP = 160;
 let target = null;
 let raf = 0;
+let expectedY = null; // where our last glide step left us; anything else is the user scrolling
+const stopGlide = () => { target = null; expectedY = null; };
 const glide = () => {
   if (target == null) return (raf = 0);
+  if (expectedY != null && Math.abs(scrollY - expectedY) > 1.5) return (raf = 0), stopGlide();
   const max = document.documentElement.scrollHeight - innerHeight;
   target = Math.max(0, Math.min(max, target));
   const d = target - scrollY;
-  if (Math.abs(d) < 0.5) return (raf = 0), (target = null);
+  if (Math.abs(d) < 0.5) return (raf = 0), stopGlide();
   scrollTo(0, scrollY + d * 0.25);
+  expectedY = scrollY;
   raf = requestAnimationFrame(glide);
 };
+
+// Any other way of scrolling (wheel, touch, TOC/anchor click, scroll keys) takes over
+for (const ev of ["wheel", "touchstart", "mousedown", "hashchange"]) addEventListener(ev, stopGlide, { passive: true });
+addEventListener("click", (e) => { if (e.target.closest?.("a[href]")) stopGlide(); });
 
 // ===== : command line ========================================================
 
@@ -132,6 +140,7 @@ addEventListener("keydown", (e) => {
     return e.key === "o" ? jumpBack() : jumpForward();
   }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key)) stopGlide();
   const wasG = pendingG;
   pendingG = false;
   if (e.key === "G" || (e.key === "g" && wasG)) {

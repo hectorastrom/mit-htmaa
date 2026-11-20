@@ -1,13 +1,12 @@
 ---
 title: Final Project - Sound Laser Planning
 post-created: 2026-09-26
-post-updated: 2026-11-12
+post-updated: 2026-11-19
 ---
 # Overview
 
 ![Abstract system diagram, depicting the links from UI -> source board ->
 modules](system-diagram.png)
-
 ## Description
 For my HTMAA final project, I will be building a "sound laser," capable
 of tracking individuals and directing a beam of sound to only one person out of
@@ -196,22 +195,71 @@ I found no time for final project work during the group project week. I had too
 much fun working with the group that I wanted to use it as a week to concentrate
 fully on something other than the final project.
 
+# Design Overview
+The system is a **source board** plus one or more identical **modules**.
+
+- **Source board**: joystick + OLED for steering, and the power conversion (PD
+  or barrel jack to `VM` and `5V`). It generates the shared sync line and the
+  steering command.
+- **Module**: two boards stacked on standoffs and linked by headers.
+    - *Control board*: a Pico W, flashed with the module's identity.
+    - *Transmitter board*: H-bridges and the transducers. Each module is 5 rows
+      (sharing a signal) x 10 channel columns.
+
+Modules chain to each other, and the first one connects to the source, with five
+lines: `VM`, `5V`, `GND`, `CMD`, `SYNC`.
+
+- **`SYNC`** is a 40kHz square wave. The **audio is encoded in its duty cycle**,
+  so one line carries both the carrier timing and the sound.
+- **`CMD`** carries the steering target (x, z) and global state. The source
+  broadcasts one target. It doesn't send anything per module.
+
+**Syncing** works by treating `SYNC` as a clock to re-trigger from, not
+something to phase-lock to. On each cycle, a Pico PIO state machine measures the
+incoming pulse width, then replays it on each channel with that channel's delay.
+Because it re-syncs every cycle, there is no drift to correct, and the added
+cycle of latency is identical on every module. A module's identity gives the
+position of each of its transducers, and from that and the target in `CMD` it
+computes its own delays: linear across columns for horizontal steering, and
+quadratic for depth focus.
+
 # Tasks Remaining
 1. Python wave simulation software
-1. Final module design (5 rows x 20 channels)
-1. Final module fabricated
-1. Driving firmware for arbitrary sounds
-1. 2D control [UI](ui.md)
+1. Max power drive test (find how hard the transducers can be driven continuously)
+1. Double-board stack test (header / standoff fit and Pico clearance)
+1. Final module design (5 rows x 10 channel columns per module, two modules)
+1. Power conversion design (on the source board)
+1. Sync + `CMD` test between Picos, and the protocol between source and modules
+1. Final modules fabricated and assembled (about a day each)
+1. Driving firmware for arbitrary sounds (PIO sync, audio in duty cycle)
+1. 2D control [UI](ui.md) and source board
     1. Display for where we're directing beam
 1. 3D printed enclosure
-1. Non-linear acoustics processing to improve audio
+1. Non-linear audio pre-processing to improve quality
 
 ## Timeline
+I'm trying to make tasks week-relevant. I also want to respect that I have
+final projects for two other classes due on the 10th, so I know that leading up to the 10th I will be
+incredibly busy with those. 
 | Task | Due Date | Designated Week|
 | ------------- | ----- | ---- |
-| Python wave simulation | Nov 23 | Alongside wildcard week |
-| Final module design | Nov 
-
+| Python wave simulation | Nov 21 | Wildcard |
+| Max power drive test (baby board) | Nov 22 | Wildcard |
+| Final module parameters (rows & channels) | Nov 23 | Wildcard |
+| Double-board stack test | Nov 24 | Wildcard |
+| Final module design v1 | Nov 25 | Wildcard |
+| 2D control UI decided | Nov 27 | Networking |
+| Sync + CMD test between Picos, source <-> module protocol | Nov 28 | Networking |
+| Final module design v2 + power conversion design | Nov 29 | Networking |
+| 2D control UI board made | Dec 1 | Networking |
+| Module firmware (knows its transducer count) | Dec 1 | Networking |
+| Module 1 fabricated and assembled | Dec 6 | System integration |
+| Driving firmware for arbitrary sounds | Dec 9 | Project Development |
+| Source board with power conversion | Dec 9 | Project Development |
+| Module 2 fabricated and assembled | Dec 12 | Project Development |
+| 3D printed enclosure | Dec 12 | Project Development |
+| Non-linear audio preprocessing | Dec 12 | Project Development |
+| Integration, demos, presentation | Dec 15 | Project Development |
 
 ---
 

@@ -1,6 +1,7 @@
 {
   "final-project/10mm-19-hexagon": [1800, 2400, "887055", "776F65", "B5A993", "0D191F"],
   "final-project/10mm-vs-16mm": [1800, 2400, "8E877D", "817B73", "B5ADA4", "5B544A"],
+  "final-project/1d-wave-interference": [640, 480, "EDEDED", "EDEDED", "FFFFFF", "FFFFFF"],
   "final-project/connecting-to-HV583": [1600, 1032, "54515F", "7B6C5F", "69676F", "796A60"],
   "final-project/D40P10-datasheet": [1670, 2260, "FFFFFF", "FFFFFF", "FAFAFA", "FAFAFA"],
   "final-project/double-slit": [250, 256, "9CD105", "6FEF8B", "ADDB8E", "C4E3AC"],
@@ -9,6 +10,7 @@
   "final-project/pcb-precedent": [2400, 1409, "FFFFFF", "FFFFFF", "FFFFFF", "FFFFFF"],
   "final-project/phased-array-animation": [371, 400, "FEFEFE", "F8E7E7", "FEFDFD", "FEFEFE"],
   "final-project/regular-tiling-shapes": [1850, 734, "303541", "313642", "2F3440", "2F3440"],
+  "final-project/sound-mechanical-wave": [435, 343, "E2E2E2", "E0E0E0", "DADADA", "F8F8F8"],
   "final-project/steering-arrays": [1865, 579, "FCFCFC", "FDFDFD", "FFFFFF", "FFFFFF"],
   "final-project/steering-axes": [322, 295, "FFFFFF", "FFFFFF", "FFFFFF", "FFFFFF"],
   "final-project/system-diagram": [1311, 806, "FDFDFD", "FDF6F6", "FAFAFA", "FBF1F1"],

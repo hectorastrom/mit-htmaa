@@ -56,7 +56,10 @@ for f in "${changed[@]}"; do
   
   # Windows/Git Bash uses GNU stat (-c%s gets size in bytes)
   size=$(stat -c%s "$f")
-  magick "$f" -quality $QUALITY "$out" || continue
+  # GIFs are flat-color/palette animations: lossy WebP bloats them, so go lossless
+  extra=()
+  [[ "${f,,}" == *.gif ]] && extra=(-define webp:lossless=true)
+  magick "$f" "${extra[@]}" -quality $QUALITY "$out" || continue
   new=$(stat -c%s "$out")
   
   (( before += size, after += new ))

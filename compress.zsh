@@ -23,7 +23,10 @@ for f in ${(M)changed:#*.(png|PNG|jpg|JPG|jpeg|JPEG|heic|HEIC|tif|tiff|gif)}; do
   (( skip )) && { echo "skip $f"; continue; }
   out="${f:r}.webp"
   size=$(stat -f%z "$f")
-  magick "$f" -auto-orient -resize "${MAX_EDGE}x${MAX_EDGE}>" -quality $QUALITY "$out" || continue
+  # GIFs are flat-color/palette animations: lossy WebP bloats them, so go lossless
+  extra=()
+  [[ ${f:e:l} == gif ]] && extra=(-define webp:lossless=true)
+  magick "$f" -auto-orient -resize "${MAX_EDGE}x${MAX_EDGE}>" $extra -quality $QUALITY "$out" || continue
   new=$(stat -f%z "$out")
   (( before += size, after += new ))
   printf "%-50s %8dK -> %8dK\n" "$f" $((size/1024)) $((new/1024))

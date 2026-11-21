@@ -244,9 +244,9 @@ incredibly busy with those.
 | Task | Due Date | Designated Week|
 | ------------- | ----- | ---- |
 | Python wave simulation | Nov 21 | Wildcard |
-| Max power drive test (baby board) | Nov 22 | Wildcard |
+| --Max power drive test (baby board)-- | Nov 22 | Wildcard |
 | Final module parameters (rows & channels) | Nov 23 | Wildcard |
-| Double-board stack test | Nov 24 | Wildcard |
+| --Double-board stack test-- | Nov 24 | Wildcard |
 | Final module design v1 | Nov 25 | Wildcard |
 | 2D control UI decided | Nov 27 | Networking |
 | Sync + CMD test between Picos, source <-> module protocol | Nov 28 | Networking |

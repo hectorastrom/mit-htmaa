@@ -1,5 +1,5 @@
 ---
-title: Final Project - Design
+title: Final Project - Physical Design
 post-created: 2026-10-19
 post-updated: 2026-11-03
 ---

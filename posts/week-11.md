@@ -77,7 +77,7 @@ undecided on. Here are the biggest takeaways:
    mobile power management is not a priority: go with a fixed PSU
    1. Fixed PSU can either be a USB-C PD supply + trigger board (max 20V input)
       or some DC 12V supply with a boost converter to bring up to 24V  
-1. Touchscreen might be the easiest approach to 2D, but decoupling display from
+1. Touchscreen LCD might be the easiest approach to 2D, but decoupling display from
    control improves our steering resolution
     1. Anthony has several cheap touchscreens
        ([1](https://www.sparkfun.com/color-320x240-touchscreen-2-8-inch-ili9341-controller.html?gad_campaignid=17479024039&gbraid=0AAAAADsj4EQ6Yv7Y0X-OOvDo33ENT49kr)),
@@ -112,7 +112,6 @@ which is what I'm building now.
        under 25us -- will work?
 1. Affirmation: definitely interlace the transducers to halve the effective
    horizontal pitch
-1. 
 
 He also showed me an alternative ultrasonic transducer called an [electrostatic
 transducer](https://www.senscomp.com/product/pid-604142-series-600-instrument-grade-ultrasonic-transducer/).

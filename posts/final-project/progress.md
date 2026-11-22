@@ -180,34 +180,6 @@ I found no time for final project work during the group project week. I had too
 much fun working with the group that I wanted to use it as a week to concentrate
 fully on something other than the final project.
 
-# Design Overview
-The system is a **source board** plus one or more identical **modules**.
-
-- **Source board**: joystick + OLED for steering, and the power conversion (PD
-  or barrel jack to `VM` and `5V`). It generates the shared sync line and the
-  steering command.
-- **Module**: two boards stacked on standoffs and linked by headers.
-    - *Control board*: a Pico W, flashed with the module's identity.
-    - *Transmitter board*: H-bridges and the transducers. Each module is 5 rows
-      (sharing a signal) x 10 channel columns.
-
-Modules chain to each other, and the first one connects to the source, with five
-lines: `VM`, `5V`, `GND`, `CMD`, `SYNC`.
-
-- **`SYNC`** is a 40kHz square wave. The **audio is encoded in its duty cycle**,
-  so one line carries both the carrier timing and the sound.
-- **`CMD`** carries the steering target (x, z) and global state. The source
-  broadcasts one target. It doesn't send anything per module.
-
-**Syncing** works by treating `SYNC` as a clock to re-trigger from, not
-something to phase-lock to. On each cycle, a Pico PIO state machine measures the
-incoming pulse width, then replays it on each channel with that channel's delay.
-Because it re-syncs every cycle, there is no drift to correct, and the added
-cycle of latency is identical on every module. A module's identity gives the
-position of each of its transducers, and from that and the target in `CMD` it
-computes its own delays: linear across columns for horizontal steering, and
-quadratic for depth focus.
-
 # Tasks Remaining
 1. Python wave simulation software
 1. Max power drive test (find how hard the transducers can be driven continuously)

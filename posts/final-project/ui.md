@@ -1,7 +1,7 @@
 ---
 title: Final Project - User Interface
 post-created: 2026-11-12
-post-updated: 2026-11-12
+post-updated: 2026-11-21
 ---
 
 # Overview
@@ -93,3 +93,16 @@ Look into:
 
 ## Electrical
 Servo to hold position and steer it with potentiometer or some other dial. 
+
+# Audio Input
+The [XIAO ESP32-S3
+Sense](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/), which we
+worked with during [week 8](week-8.md), has *everything* we could ask for with
+respect to sound:
+1. A microphone
+1. 8MB Flash (91s of 44.1kHz 16-bit sound)
+1. [microSD](https://wiki.seeedstudio.com/xiao_esp32s3_sense_filesystem/) card slot (GBs unlocked!)
+1. WiFi (possibly streaming from phone, as an alternative interface for control
+   signals or audio inputs)
+
+It's really the perfect brains for the source board. 

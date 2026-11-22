@@ -284,7 +284,7 @@ single row of 6 (2 half-rows of 3).
 ## KiCad Tips
 I collect my tips here while I work, so I can refer back.
 **Schematic Editor**
-1. ``` to highlight all items in a net
+1. "`" to highlight all items in a net
 
 **PCB Editor**
 1. `K` to toggle partially transparent "Sketch Tracks"

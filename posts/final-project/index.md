@@ -267,7 +267,10 @@ incredibly busy with those.
 - Mosquito buzzing ear-to-ear
 - Long distance
 - Reflections
-- [Cymatics](https://en.wikipedia.org/wiki/Cymatics): Baby powder to see sound waves midair
+- [Cymatics](https://en.wikipedia.org/wiki/Cymatics): Baby powder to see sound
+  waves midair
+- Sweeping a sound across a semi-circle of people, and having people raise their
+  hand when they can hear it 
 
 ---
 

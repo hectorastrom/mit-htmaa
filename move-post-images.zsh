@@ -1,8 +1,27 @@
-# Moves draft images from posts/ into assets/img/<post-slug>/ for the post being
+# Moves draft images from posts/ (and posts/<slug>/) into assets/img/<post-slug>/ for the post being
 # edited, so compress.zsh can pick them up. Runs from the pre-commit hook.
 # One edited post -> images go there. Several -> asks which one (via /dev/tty).
 # While drafting, render.js falls back to posts/<name>.<ext> for missing assets.
 exts='(png|PNG|jpg|JPG|jpeg|JPEG|svg|SVG|gif|GIF|webp|WEBP|heic|HEIC|tif|tiff)'
+
+# Images in a post's own folder (posts/<slug>/x.png) go to assets/img/<slug>/
+# automatically, no prompt needed since the folder names the post.
+subimgs=(${(f)"$(git -c core.quotepath=off ls-files -co --exclude-standard -- posts | grep -E "^posts/[^/]+/[^/]+\.${exts}\$")"})
+for f in $subimgs; do
+  [[ -f $f ]] || continue
+  target=assets/img/${${f:h}:t}/${f:t}
+  if [[ -e $target ]]; then
+    echo "skip $f ($target already exists)"
+    continue
+  fi
+  mkdir -p ${target:h}
+  if git ls-files --error-unmatch -- "$f" >/dev/null 2>&1; then
+    git mv -- "$f" "$target"
+  else
+    mv -- "$f" "$target"
+  fi
+  echo "moved $f -> $target"
+done
 
 imgs=(${(f)"$(git -c core.quotepath=off ls-files -co --exclude-standard -- posts | grep -E "^posts/[^/]+\.${exts}\$")"})
 (( ${#imgs} )) || exit 0

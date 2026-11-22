@@ -44,7 +44,8 @@ export const posts = [
 
 // Final project: index is the parent link, the rest are its sub-bullets
 export const finalProject = [
-  { slug: "final-project/index", title: "Final Project Planning" },
+  { slug: "final-project/index", title: "Final Project Overview" },
+  { slug: "final-project/progress", title: "Progress" },
   { slug: "final-project/theory", title: "Theory" },
   { slug: "final-project/design", title: "Design" },
   { slug: "final-project/circuit", title: "Circuit" },

@@ -1,0 +1,4 @@
+(version 1)
+(rule "Pico W pad clearance"
+  (constraint clearance (min 0.4mm))
+  (condition "A.memberOfFootprint('M1') && B.memberOfFootprint('M1')"))

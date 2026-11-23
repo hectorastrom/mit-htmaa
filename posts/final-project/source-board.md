@@ -318,6 +318,9 @@ The components we need are:
 The USB-C PD trigger boards were easy to find on Amazon. [These $2 boards](https://www.amazon.com/gp/product/B0CPDRY45Q?smid=A6DS8EPUNWIZT) look easy to
 mount and adjust the voltage on, and arrive in a day. 
 
+![Dimensions of USB-C PD trigger board, measured by some kind Amazon reviewer on
+a Keyence IM-8000 optical measurement tool](usbc-pd-trigger-dimensions.jpg "w=1/2")
+
 [This tiny $16 Anker
 charger](https://www.amazon.com/gp/product/B0H7C6M5R6?smid=A294P4X9EWVXLJ)
 supports up to 65W. It claims its outputs are 5V⎓3A / 9V⎓3A / 15V⎓3A / 20V⎓3.25A
@@ -327,6 +330,15 @@ supports up to 65W. It claims its outputs are 5V⎓3A / 9V⎓3A / 15V⎓3A / 20V
 For the buck converter I'll ask Anthony what we have available. This
 [TPS543021DRLR](https://www.digikey.com/en/products/detail/texas-instruments/TPS543021DRLR/28738761?s=N4IgTCBcDaICoAUDKBWALAZgAwgLoF8g)
 4.5-28V buck converter seems like a good option, though. 
+
+Okay I'm back: turns out Anthony only has linear regulators like the 7805 for
+me, or very large, very high power bucks. I just want something small that I can
+mount on a board and dissipate the ~0.5W that it takes to go from `x -> 2W` at
+90% efficiency. Because I care about shipping times, I returned to Amazon. I
+found this simple $8 [pack of six 5-30V -> 5V buck converters](https://www.amazon.com/Converter-Voltage-Regulator-MP1584EN-Adjustable/dp/B0GHRPDKHW?sr=8-4) that look super
+easy to mount on a board. 
+
+![Dimensions of 5V buck](5v-buck-dims.png "w=1/2")
 
 > Note: Buck vs. boost vs. buck boost
 > 

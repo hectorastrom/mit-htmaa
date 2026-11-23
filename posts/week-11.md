@@ -26,18 +26,228 @@ other students in the class made that I found to be *astonishing*.
 
 ---
 
-# Part 1
+# Pick and Place
+
+The pick and place training was very fast and straightforward. Frankly, I didn't
+do much wildcard work in wildcard week, and instead took the time to develop my
+final project. I maintain this is a better use of my time than doing more
+trainings on machines I don't hope to use for my final project. 
+
+Don't get me wrong: there was a lot of cool things to do this week! Multi-axis
+machining, water jets, engraving 3D images into acrylic, embroidery... All are
+things that may come up in the future of my career in building, but in every
+case it feels like I'd *want the proper training again* to use it. These are big
+machines that should be respected, and so spending a couple hours with them this
+week toward some product that won't be used in my final project didn't seem like
+the best use of my time. 
+
+With that caveat all aside, I will describe my training on the pick and place
+machine led by Dimitar. He helpfully prepared a [usage
+guide](https://pub.cba.mit.edu/dimitar.dimitrov/home/misc/_pnp/index.html) that
+we followed during the hour long training. 
+
+![Pick and place doing it's thing: placing a 1 accelerometer and 1
+cap](https://drive.google.com/file/d/1jxzHTV_0KceTEsJksadMWjnAGBWQGK7M/view?usp=drive_link) 
+
+## The Machine
+We were trained on the [LumenPnP V3](https://www.opulo.io/), an **open-source**
+(that should scare you) pick and place machine. This device, as the name would
+suggest, is built to pick up tiny SMD components with small vacuum tips and
+exactly position them on your board. It does **not** (unlike nicer pick and
+place machines) dispense solder paste, so this is something you apply
+beforehand. 
+
+The docs are found [here](https://docs.opulo.io/openpnp/v4/ftp/).
+
+In our testing, the machine was configured for strip / tray feeding, where we
+manually slide one part of the tape into a slot on the machine bed, tell it
+where to find it and the spacing between consecutive components, so that the
+machine can automatically go find the right component. It also supports tape
+feeders, where we place the complete roll of tape at the front of the machine
+and it'll automatically roll as we collect more components. We'll definitely
+need these if we want to place more than 5-10 components, because the strip
+simply can't expose that many at once. 
+
+![Our test board mounted on the bed of the pick and place](board-mounted.png)
+
+Pick and place machines work optically, with two very high quality cameras. One
+camera is the end effector, and is used for collecting all positions: the board
+corners, the components, and the points where they will be placed. The second
+camera is used after pick and before the place. The machine moves the end
+effector centered over the second camera, located in the bed itself, to view the
+orientation of the component it just picked it. It can then draw an outline
+around the component its holding, determine its rotation and offset from center,
+and adjust accordingly in its place. As simple as these machines may seem in
+operation, they are awesome in design!
+
+> I also gained so much more respect for any precise XY machine after machine
+> week, where our CoreXY gantry wobbled and stalled all over the place (granted,
+> we were moving a very top heavy load). 
+
+## The Process
+![Software interface of the LumenPnP](pnp-software.png)
+
+The software was a bit clunky for what its meant to do. In sum, we use the
+software to home the machine, locate the edges or alignment markers of our board
+(called *fiducials*), specify the source trays for each component, and start the
+process. As mentioned earlier, we mount the trays of our components on the board
+itself with little 3D printed holders. We register the location of these holders
+in the software, then link components from the `positions.csv` file (more on
+this file below). We then register at least three known locations on the board (three
+points gives location and orientation) with their position on the bed using the
+camera and manual movement. Then the rest is automatic and placed. 
+
+### Getting Our Component Positions
+
+The `positions.csv` file needed for any pick and place (including when sent to a
+board house) can be generated in KiCad. Here's the process:
+1. Set the Drill/Place File Origin
+    1. All positions will be defined relative to this point, so it **must be
+       identifiable on our board** because we'll have to find it on the PNP
+    1. That means it should be some corner (typically bottom left) or a marker
+       on the board
+1. File -> Fabrication Outputs -> Component Placement (.pos, .gbr)
+1. Set the options according to your board house. Here's a good start:
+    1. Format: CSV
+    1. Units: Millimeters
+    1. Files: "Single file for board" 
+    1. Include only SMD footprints: **on**
+    1. Exclude all footprints with the Do Not Populate flag: on, if you use DNP.
+    1. Use drill/place file origin: **on**
+1. Generate Position File
+
+These settings should be adjusted for the board house you're ordering from. For
+example, JLCPCB lists their file format [here](https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly).
+
+Here's a table (made from the CSV) of what the actual content of one of these
+files looks like. I generated this automatically using the "Fabrication Toolkit" library
+JLCPCB recommends for KiCad exports. 
+
+| Designator | Mid X | Mid Y | Rotation | Layer |
+|---|---|---|---|---|
+| C2 | 112.25 | -115.5 | 90.0 | top |
+| C3 | 154.595 | -122.0 | 180.0 | top |
+| C4 | 145.75 | -122.0 | 180.0 | top |
+| C5 | 138.905 | -121.9 | 180.0 | top |
+| C6 | 132.405 | -121.65 | 180.0 | top |
+| C7 | 126.25 | -122.25 | 180.0 | top |
+| C8 | 120.0 | -122.25 | 180.0 | top |
+| D1 | 153.5 | -168.25 | 270.0 | top |
+| J1 | 160.0 | -125.38 | 0.0 | top |
+| J2 | 112.5 | -135.54 | 180.0 | top |
+| LS10 | 130.0 | -105.339746 | 90.0 | bottom |
+| LS5 | 155.0 | -114.0 | 90.0 | bottom |
+| LS6 | 145.0 | -114.0 | 90.0 | bottom |
+| LS7 | 135.0 | -114.0 | 90.0 | bottom |
+| LS8 | 150.0 | -105.339746 | 90.0 | bottom |
+| LS9 | 140.0 | -105.339746 | 90.0 | bottom |
+| M1 | 131.95 | -152.11 | 270.0 | top |
+| U10 | 119.75 | -128.25 | 90.0 | top |
+| U5 | 153.595 | -128.0 | 90.0 | top |
+| U6 | 145.5 | -127.75 | 90.0 | top |
+| U7 | 138.655 | -127.9 | 90.0 | top |
+| U8 | 132.405 | -128.15 | 90.0 | top |
+| U9 | 126.155 | -128.1 | 90.0 | top |
+
+This comes from my week 9 board. I didn't take much care to set the origin on
+this board, so X and Y's are kinda random. 
+
+## The Board
+We tested on some old boards that Quentin had made. These were built with a
+single 1206 cap, a **very small** [LSM6DSV16XTR](https://www.digikey.com/en/products/detail/stmicroelectronics/LSM6DSV16XTR/16841485?gad_campaignid=17922795960&gbraid=0AAAAADrbLlh5wpSdB-5TFkj-cjFW-yZQz) accelerometer, and a XIAO. We don't place the
+XIAO because it's too heavy for the machine, so we just tested with the cap and
+accelerometer. 
+
+The first step, since our pnp doesn't apply solder paste, is to apply solder
+paste ourselves. These boards were made in a board house, so we can request (for
+very cheap) a solder mask to be sent with them. 
+
+> Aside: I have wanted to try the DIY
+> solder mask that Neil suggests by using a cut up soda can, but have yet to get a
+> chance. In all likelihood I will be ordering my final boards from JLCPCB, so I
+> suppose I don't need to ever try this. But I feel this strong pull toward
+> making **more automated DIY PCB fabrication**, and this would definitely be
+> part of that effort. 
+
+![The blank boards and their solder mask](board-and-mask.png)
+
+Applying the solder mask was surprisingly tricky since the accelerometer pads
+were so tiny. I found that spreading the paste like butter, but with additional
+downward press to push the paste through the holes aggressively, was a good
+strategy. We used an old credit card to do this. 
+
+After placing the components, we threw the board in a literal toaster oven at
+425° to reflow, and tada!
+
+![The fruits of our labor: Quentin's board with the two pnp components placed on
+top and reflowed](finished-board.png)
+
+## The Limitations
+Dimitar was, on the net, pretty negative about the LumenPnP. In particular, he
+thought it was bad because:
+
+1. Setup took 15 hours (a lengthy process)
+1. The software is highly manual and error-prone
+1. Rehoming the machine is very aggressive, and will knock small components out
+   of their open tape containers
+1. It doesn't dispense solder paste
+1. Positioning is done with a D-pad set of buttons, not a continuous joystick
+1. Tape-feeder setup, part of any respectable pick and place, is complicated and
+   not worth the hassle to him yet (I would need this for my 20+ components of
+   one type)
+1. Vacuum, in his testing, was too weak for heavy components (like a XIAO)
+
+But for picking a thing and placing it, it works great!
+
+## Should I Use This in My Final Project?
+Here's the question: now that I've been trained, and have access to this
+machine, is it worth to use for my final project?
+
+For my final project, I'm effectively making a larger version of my [output devices](week-9.md) board,
+which requires 1 H-bridge + 1 1206 cap per channel. In the final design I'll
+have 20-30 channels. That means 20-30 H-bridges, and 20-30 caps. So 40-60 small
+items to carefully place and reflow. Is that hard to do by hand? Not *really*.
+I estimate it would take around an hour to get everything placed, and I'd have
+to be very careful not to bump into them as I bring it to a hotplate. If I order
+from JLCPCB, then the solder mask comes essentially for free, and renders
+paste application (a feature this pnp lacks) a non-issue. So actually, all the
+time of assembly goes in careful placement of these 40-60 components. In which
+case, the answer actually feels like **yes**, this would be worth it. 
+
+There are two main caveats to this yes that I'll mention now. 
+1. Setup for a new design seems pretty time-consuming, as Dimitar did a lot of
+   work ahead of time so that our training was smooth
+2. The trays currently configured for feeding are not long, maybe `5"`. That's
+   about half the length of the tape strip with all my H-bridges, so we'll need
+   to program in some manual stop halfway to readjust it, or get those tape
+   feeders setup
+
+But all-in-all, I could see this pnp being a useful machine for me. My final
+board isn't crazy, but this thing is highly precise once everything is setup.
+And I like the idea of my board assembly being so automated: it makes me feel
+futuristic. So yes: **I'll revisit this machine in a couple weeks when I assemble
+my final board**
 
 ---
 
-# Part 2
+# Final Project Work
 
---- 
+## Understanding Theory
+A large chunk of my weekend (most of Saturday) was spent better understanding
+the theory of my device. 
 
-# Other work
-## Website improvements
+## Source Board Design
 
-## Final project updates
+## Small Tests
+
+### Max Voltage to Transducers
+
+
+### Inter-Module Connection Headers and Transducer Spacing
+I rely on my modules being connected
+
+---
+# Final Project Feedback
 I got lots of feedback on my final project this week as I begin to focus all my
 energy toward it. We have three weeks left, so all the things I've meant to
 leave flexible up to this point (i.e. the exact array config, the sound source,

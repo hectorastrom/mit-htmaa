@@ -295,6 +295,8 @@ I collect my tips here while I work, so I can refer back.
    Subtract Polygons lets us easily cutout a USB-C port from an larger frame
 1. Edit > Set Track and Via Properties > Select > Set to net class / custom rule
    values lets us bulk resync our via (or trace) dimensions to netclass defaults
+1. `F` to "attempt auto route" — good for drawing straight line traces or first
+   pass for single traces
 
 ## Schematic
 ### D40P10 Footprint Creation

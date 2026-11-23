@@ -1,7 +1,7 @@
 ---
-title: Final Project - Circuit
+title: Final Project - Module Circuit
 post-created: 2026-10-31
-post-updated: 2026-11-03
+post-updated: 2026-11-23
 ---
 # Circuit for an Ultrasonic Phased Array
 ## Precedent: non-phased array

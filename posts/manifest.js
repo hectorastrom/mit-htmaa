@@ -48,7 +48,7 @@ export const finalProject = [
   { slug: "final-project/progress", title: "Progress" },
   { slug: "final-project/theory", title: "Theory" },
   { slug: "final-project/design", title: "Design" },
-  { slug: "final-project/circuit", title: "Circuit" },
-  { slug: "final-project/ui", title: "User Interface" },
+  { slug: "final-project/module-circuit", title: "Module Circuit" },
+  { slug: "final-project/source-board", title: "Source Board" },
   { slug: "final-project/references", title: "References" },
 ];

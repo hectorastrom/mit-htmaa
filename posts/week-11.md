@@ -1,14 +1,16 @@
 ---
-title: Week 11
+title: Week 11: Wildcard Week
 post-created: 2026-11-19
-post-updated: 2026-11-19
+post-updated: 2026-11-23
 source: https://academy.cba.mit.edu/classes/wildcard/index.html
 ---
 {{hide}}
 ![Description of final result](final-result)
 {{end hide}}
 
-The goal of this week was to...
+The goal of this week was to design and produce something with a new machine,
+define a new assignment for ourselves *with* that machine, and complete that
+assignment. 
 
 {{hide}}
 ### Peer highlights
@@ -26,7 +28,7 @@ other students in the class made that I found to be *astonishing*.
 
 ---
 
-# Pick and Place
+# Pick and Place Training
 
 The pick and place training was very fast and straightforward. Frankly, I didn't
 do much wildcard work in wildcard week, and instead took the time to develop my
@@ -227,6 +229,89 @@ board isn't crazy, but this thing is highly precise once everything is setup.
 And I like the idea of my board assembly being so automated: it makes me feel
 futuristic. So yes: **I'll revisit this machine in a couple weeks when I assemble
 my final board**
+
+---
+# Pick and Place Assignment
+In addition to *learning* a new machine, I need to do something with it. So
+here's the assignment I've set for myself:
+
+**Use the pick and place machine to fill a board with more than 20 components.
+You must design the board and it must be interactive.**
+
+Constraints set. So here's my idea: a grid of LEDs that fill up with the
+proximity of my hand. We already have the device for this: ultrasonic TX and RX.
+These are exactly what's used for sonar: one TX transmitter sends out a pulse,
+and the RX transmitter measures how long it takes to come back. Also, grids are a natural fit for
+something that can explode our component count (and thus mandate the PNP), since $N^2$ is a big number,
+always. 
+
+> Aside: other ideas
+> 
+> Another idea for the input of the LEDs was a microphone controlled module. The
+> grid, each element of which would need to be individually controlled, would
+> then be able to represent a coarse FFT of the incoming sound. We could e.g.
+> bin from 0-200Hz, 200-400Hz, ... 800-1000Hz on the 5 columns, and show their
+> relative amplitudes. I think this would be neat to do cause you'd see the
+> signal progress. However for complexity reasons, and because I think
+> ultrasound is so sick, I opted for a proximity sensor board. 
+
+![Overview of my PNP-suitable board](proximator-9000.png)
+
+### Charlieplexing
+> **Note:** This can be largely ignored: I ended up vastly simplifying the
+> design and code by just using solid rows of LEDs that fill, which is the only
+> resolution of proximity I could report with a single TX/RX pair, anyway. 
+
+To have full control of the LEDs, we could address them with $N+1$ wires using a technique known as
+[Charlieplexing](https://academy.cba.mit.edu/classes/output_devices/array/Charlieplexing.pdf), which Neil previously demonstrated in class. In fact, Neil
+already shared a board that does most of this for us:
+
+![Neil's charlieplexed board design](neils-charlieplexed-board.png)
+
+TODO: add link to project in week11/neil folder
+
+--All I have to do now is modify this board to the components I have, add a
+microphone module, fabricate, pnp, and edit the code. So: *just about everything
+else!* And since I've prioritized final project work this week, I'll be doing
+this over the course of a single day.--{{later Nov 23 | Actually I'm not going
+with Charlieplexing at all, so Neil's board is nothing but a seed for this idea}}
+
+Charlieplexing is an  elegant solution to the individual control element control
+problem. But now that I'm describing this, I realize I *don't actually need
+individual element control*. I needed it for a mic FFT idea I had earlier, but
+since I've pivoted to a proximity sensor we just need to represent a single
+dimension of value: the distance from object to board. Thus, I will simplify the
+whole board design.
+
+
+## Components
+
+I found this set of [very small SMD RGD
+LEDs](https://www.mouser.com/en/ProductDetail/Cree-LED/CLV1A-FKB-CK1VW1DE1BB7C3C3?qs=7D1LtPJG0i2cnTtfEdN8RA%3D%3D&gad_campaignid=22329777553&gbraid=0AAAAADn_wf3u6znJZqtUFwV2fMXTlD9a3)
+in EDS ([datasheet](https://www.mouser.com/datasheet/3/1324/1/HB_CLV1A_FKB.pdf)). These would be a massive pain to mount ourselves, but with the pnp this
+could be quite quick. 
+
+Nevermind, those RGB LEDs would be a terrible choice for **getting this done**.
+That's because they're *so* different from the LEDs Neil used in his example
+board. Neil used these [B1911 red
+LEDs](https://www.digikey.com/en/products/detail/harvatek-corporation/B1911USD-20D000114U1930/15519991),
+with only two pins and a 0603 package. I couldn't find any 0603 single-color
+LEDs (single color is great cause it's just two pins) in EDS, but I did find
+the 
+
+[Dialight
+598-8230-107F](https://www.digikey.com/en/products/detail/dialight/5988230107F/1291283),
+a 1206 orange LED. It's got the same pin mapping and effectively the same power
+requirements as the B1911's. So while the RGB LEDs would have required a
+complete redesign of the pins (and possibly take prohibitively many pins), this
+just requires a footprint update and re-spacing of everything. Not awesome, but
+not bad. 
+
+I *could* ask around if anyone has the 0603 LEDs (afterall, Neil did), but don't
+think it's worth my effort. And if I did, then I probably wouldn't have enough
+board design practice, anyway. So alas: here we go. 
+
+## Board Layout
 
 ---
 

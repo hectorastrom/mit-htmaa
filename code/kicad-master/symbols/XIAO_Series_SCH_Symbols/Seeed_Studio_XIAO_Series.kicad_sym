@@ -7230,7 +7230,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-RP2350-SMD"
+		(property "Footprint" "xiao-footprints:XIAO-RP2350-SMD"
 			(at 0.508 10.414 0)
 			(show_name no)
 			(do_not_autoplace no)

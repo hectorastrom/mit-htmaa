@@ -506,7 +506,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "hello.array.2350.kicad_pro",
+    "filename": "charlieplexed.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -674,8 +674,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "hello.array.2350.kicad_sch",
-        "name": "Root",
+        "filename": "charlieplexed.kicad_sch",
+        "name": "charlieplexed",
         "uuid": "73c701de-35ef-4291-b2b6-cb130b195b86"
       }
     ],

@@ -87,9 +87,12 @@ const sizeClasses = {
 //   fit   show the whole photo, bars fill the rest of the window (default)
 //   fill  crop to fill the frame instead (also implied by pos=)
 //   pos=  which part of a cropped photo shows: top, left, "30% 20%", ... (default: center)
+//   rot=  rotate the photo clockwise by 90, -90, 180 (the frame follows the new orientation)
 const parseOpts = (title = "") => {
-  const pos = title.match(/\bpos=(.+?)(?=\s+(?:w=|fit\b|fill\b)|$)/)?.[1];
+  const pos = title.match(/\bpos=(.+?)(?=\s+(?:w=|fit\b|fill\b|rot=)|$)/)?.[1];
+  const rot = ((parseInt(title.match(/\brot=(-?\d+)/)?.[1] ?? "0", 10) % 360) + 360) % 360;
   return {
+    rot: [90, 180, 270].includes(rot) ? rot : 0,
     cls: sizeClasses[title.match(/\bw=(\S+)/)?.[1] ?? "1"],
     pos,
     fit: !pos && !/(^|\s)fill(\s|$)/.test(title),
@@ -160,24 +163,29 @@ const WINDOW_ASPECT = { h: 1.521, v: 0.9005 };
 // "fit" bars: paint each bar the average color of the photo edge it borders.
 // sizes.json holds [w, h, left, right, top, bottom]; a hard 50% split puts one
 // color behind each bar and the centered photo covers the rest.
-const barFill = (w, h, [left, right, top, bottom] = []) => {
+const barFill = (w, h, [left, right, top, bottom] = [], win = WINDOW_ASPECT[w < h ? "v" : "h"]) => {
   if (!bottom) return "";
-  const win = WINDOW_ASPECT[w < h ? "v" : "h"];
   return w / h > win
     ? `linear-gradient(to bottom, #${top} 50%, #${bottom} 50%)`
     : `linear-gradient(to right, #${left} 50%, #${right} 50%)`;
 };
 const polaroid = (href, alt, title, layoutSeed) => {
-  const { fit, pos } = parseOpts(title);
+  const { fit, pos, rot } = parseOpts(title);
   const src = imgSrc(href);
   const [w, h, ...edges] = imgSizes[`${imgDir}/${href.split(".")[0]}`] ?? [];
+  const swap = rot === 90 || rot === 270; // quarter turn: photo's width/height trade places
+  const vert = swap ? w > h : w < h;
+  // a quarter-turned img box is the window turned on its side, so bars use the inverse aspect
+  const win = swap ? 1 / WINDOW_ASPECT[vert ? "v" : "h"] : WINDOW_ASPECT[vert ? "v" : "h"];
   const style = [
     pos && `object-position: ${pos}`,
-    fit && barFill(w, h, edges) && `background: ${barFill(w, h, edges)}`,
+    rot && `--rot: ${rot}deg`,
+    fit && barFill(w, h, edges, win) && `background: ${barFill(w, h, edges, win)}`,
   ].filter(Boolean);
+  const check = swap ? "this.naturalHeight < this.naturalWidth" : "this.naturalWidth < this.naturalHeight";
   return (
-    `<div class="polaroid${fit ? " fit" : ""}${w < h ? " v" : ""}" style="--tilt: ${tilt(src)}deg">` +
-    `<img src="${src}" data-fb="${imgFallbacks(href).join("|")}" onerror="${onImgError}" alt="${alt}"${style.length ? ` style="${style.join("; ")}"` : ""} onload="this.parentNode.classList.toggle('v', this.naturalWidth < this.naturalHeight)">` +
+    `<div class="polaroid${fit ? " fit" : ""}${vert ? " v" : ""}" style="--tilt: ${tilt(src)}deg">` +
+    `<img${rot ? ` class="rot${swap ? " swap" : ""}"` : ""} src="${src}" data-fb="${imgFallbacks(href).join("|")}" onerror="${onImgError}" alt="${alt}"${style.length ? ` style="${style.join("; ")}"` : ""} onload="this.parentNode.classList.toggle('v', ${check})">` +
     `${tape(src, layoutSeed)}</div>`
   );
 };
@@ -677,6 +685,7 @@ document.querySelectorAll(".polaroid img:not(.tape), .collage-item img").forEach
   img.addEventListener("click", () => {
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
+    lightboxImg.style.transform = img.style.getPropertyValue("--rot") ? `rotate(${img.style.getPropertyValue("--rot")})` : "";
     lightbox.showModal();
   }),
 );

@@ -385,6 +385,24 @@ figure .polaroid.fit img {
     height: 77%;
 }
 
+/* "rot=": rotate the photo inside the window. A quarter turn swaps the img box's
+   width/height (in cqw, since % can't mix axes) and re-centers it on the window. */
+.polaroid { container-type: inline-size; }
+figure .polaroid img.rot { transform: rotate(var(--rot)); }
+figure .polaroid img.rot.swap {
+    left: 49.7%;
+    top: 45.15%;
+    width: 57.2cqw;
+    height: 87cqw;
+    transform: translate(-50%, -50%) rotate(var(--rot));
+}
+figure .polaroid.v img.rot.swap {
+    left: 50%;
+    top: 43.9%;
+    width: 96.2cqw;
+    height: 86.6cqw;
+}
+
 /* Tape: the pngs are vertical strips, so rotating ~90deg lays them across the top edge.
    Visual length = element height (~2.27x width). */
 figure .polaroid img.tape {

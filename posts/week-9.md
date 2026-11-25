@@ -777,10 +777,10 @@ AM code myself for my final project. Onward!
 # Artifacts
 
 {{downloads}}
-[flattened-module KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/flattened-module)
-[2d-module KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/2d-module)
-[tx-board KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/tx-board)
-[2d-module fabrication cuts (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/cuts/2d-module)
-[wave-test scripts (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/wave-test)
-[10mm-can.step](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-9/10mm-can.step)
+[flattened-module KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-9/flattened-module)
+[2d-module KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-9/2d-module)
+[tx-board KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-9/tx-board)
+[2d-module fabrication cuts (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-9/cuts/2d-module)
+[wave-test scripts (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-9/wave-test)
+[10mm-can.step](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-9/10mm-can.step)
 {{end downloads}}

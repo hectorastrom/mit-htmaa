@@ -435,7 +435,7 @@ marked.use({ extensions: [later] });
 //   [RandomTreeTargets.py](ROOT/RandomTreeTargets/RandomTreeTargets.py)
 //   [Support forest](https://a360.co/476DJss)
 //   {{end downloads}}
-// Repo paths (ROOT/ = code/<slug>/) are served by the published site itself,
+// Repo paths (ROOT/ = week-artifacts/<slug>/) are served by the published site itself,
 // so they download straight away; external links open in a new tab.
 // Icon picked from the extension / host.
 const pythonIcon =
@@ -462,7 +462,7 @@ const downloads = {
     if (!m) return;
     const items = [...m[1].matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)].map(([, label, href]) => ({
       label,
-      href: href.startsWith("ROOT/") ? `code/${slug}/${href.slice(5)}` : href,
+      href: href.startsWith("ROOT/") ? `week-artifacts/${slug}/${href.slice(5)}` : href,
     }));
     return { type: "downloads", raw: m[0], items };
   },
@@ -480,8 +480,8 @@ marked.use({ extensions: [downloads] });
 // ===== ROOT/ code links + .md post links ====================================
 
 // Links into this post's code folder: [main](ROOT/fluid-sim/src/main.cpp)
-// -> https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/<slug>/fluid-sim/src/main.cpp
-const codeRoot = `https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/${slug}/`;
+// -> https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/<slug>/fluid-sim/src/main.cpp
+const codeRoot = `https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/${slug}/`;
 marked.use({
   walkTokens(token) {
     if (token.type === "link" && token.href.startsWith("ROOT/"))

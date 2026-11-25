@@ -1,7 +1,7 @@
 # macOS
 .DS_Store
 
-# Build output from code/ (PlatformIO, Arduino, CMake, etc.)
+# Build output from week-artifacts/ (PlatformIO, Arduino, CMake, etc.)
 .pio/
 build/
 *.bin

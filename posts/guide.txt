@@ -57,7 +57,7 @@ RAW HTML
   {{end HTML}}
 
 CODE LINKS
-  [main](ROOT/fluid-sim/src/main.cpp) links into code/<week-N>/ on the forge repo
+  [main](ROOT/fluid-sim/src/main.cpp) links into week-artifacts/<week-N>/ on the forge repo
   [week 1](week-1.md#cad) links to that post (weekly.html?post=week-1#cad)
 
 FUSION EMBED

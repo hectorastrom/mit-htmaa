@@ -263,7 +263,7 @@ already shared a board that does most of this for us:
 
 ![Neil's charlieplexed board design](neils-charlieplexed-board.png)
 
-[Neil's charlieplexed board (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-11/neil)
+[Neil's charlieplexed board (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-11/neil)
 
 --All I have to do now is modify this board to the components I have, add a
 microphone module, fabricate, pnp, and edit the code. So: *just about everything
@@ -537,6 +537,8 @@ and this week I will not be whole...
 > PnP. KiCad has standard footprints for this, I used `Fiducial_1mm_Mask2mm`,
 > and they can be placed arbitrarily since position is saved. We need three
 > points for position and rotation, so we only need two fiducials + corner. 
+
+Here's the positions file we'll hand to the LumenPnP next week: [proximator9000-all-pos.csv](ROOT/proximator9000/proximator9000-all-pos.csv).
 
 ### Milling
 I could still mill the board. 

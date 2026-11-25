@@ -704,8 +704,8 @@ toward the tracking portion of my final project.
 
 {{downloads}}
 [ServoTest.ino](ROOT/ServoTest/main.ino)
-[CameraUSBStream (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/CameraUSBStream)
-[CameraWebServerFixed (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/CameraWebServerFixed)
-[face-tracking firmware (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/platformio/face-tracking)
-[esp-camera KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-8/esp-camera)
+[CameraUSBStream (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-8/CameraUSBStream)
+[CameraWebServerFixed (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-8/CameraWebServerFixed)
+[face-tracking firmware (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-8/platformio/face-tracking)
+[esp-camera KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-8/esp-camera)
 {{end downloads}}

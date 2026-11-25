@@ -538,6 +538,34 @@ and this week I will not be whole...
 > and they can be placed arbitrarily since position is saved. We need three
 > points for position and rotation, so we only need two fiducials + corner. 
 
+### Milling
+I could still mill the board. 
+
+Since transducers are going to be on the copper side of our board, and I want to
+use the cheaper single-sided copper stock, I'll need rivets to bridge the
+electrical connection (we can't solder underneath the transducer, but we *can*
+solder on the other side of it)
+
+I found these `1mm` inner diameter rivets that fit the transducers. They measure
+`1.41mm` outer diameter and `2.25mm` flared mushroom head. So I need the hole size to
+be around `0.15mm` larger than the outer diameter, and the pad size around
+`0.25mm` larger than the flared head. 
+
+![Editing the layout footprints of the transducers to fit rivets. Prior values
+(no rivets, just transducer legs) were 0.83mm hole + 1.6mm
+pad](rivet-hole-kicad.png)
+
+Since I have both plated (transducer holes) and non-plated (mounting holes) thru
+holes, I checked "PTH and NPTH In A Single File" when exporting drill holes.
+This is required since the Bantam PCB mill only accepts one drill file at a time
+(and I don't want to run two separate jobs).
+
+I also forgot to set clearance to `0.8mm` on the ground pad, so I updated that
+(cutting mill time from 1hr -> 30min, and also fixing some bridges that I would
+have had to manually cut).
+
+![Milled board with rivets inserted, ready to have components placed on top](milled-board.jpeg)
+
 ## Code
 We can still think through the code to start toward making this device
 functional. It won't work until we can tune the specific gain and pulse
@@ -596,7 +624,12 @@ goes we have finished the job!
 
 ![The simple box holding our board I spent over an hour designing](the-box.png)
 
-{{fusion https://mymit81.autodesk360.com/shares/public/SH3a9e9QT2649a137be28731f826c0906283}}
+{{fusion
+https://mymit81.autodesk360.com/shares/public/SH3a9e9QT2649a137be28731f826c0906283}}
+
+![The final printed case. Everything is unnecessarily thin (this printed in
+under an hour), and the small text was forced to print on the bed directly, which led
+to low quality text](printed-case.png)
 
 ---
 

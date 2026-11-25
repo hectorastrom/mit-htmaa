@@ -358,7 +358,10 @@ but a more idealistic value for a clearer picture of the signal is something lik
 $f_s = 200\text{kHz}$. But these voltage fluctuations are ***tiny***. We are
 reading the *reflected energy* of an already small wave.
 
-TODO: insert scope video testing basic principle of sonar
+![Basic principles of sonar, demonstrated on a scope. As our hand nears the TX
+transducer, the sound reflects off my palm and returns to the RX transducer.
+This sound wave vibrates the piezoelectric in RX, producing a voltage we can
+measure. So distance -> voltage: that's a sensor!](https://drive.google.com/file/d/1jSZVVKARKFN39BQTz0suq1NZjVuxJXiW/view?usp=drive_link)
 
 Moreover, the voltage fluctuations are centered at 0V, but our ADC can only
 sample at 0V+. The XIAO analog pins have a 0V-3.3V range, sample 12 bit values,

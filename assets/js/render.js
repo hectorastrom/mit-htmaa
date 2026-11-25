@@ -245,7 +245,7 @@ const strike = {
   level: "inline",
   start: (src) => src.indexOf("--"),
   tokenizer(src) {
-    const m = src.match(/^--(?=[^\s-])([^\n]*?[^\s-])--(?!-)/);
+    const m = src.match(/^--(?=[^\s-])((?:[^\n]|\n(?!\s*\n))*?[^\s-])--(?!-)/);
     if (m) return { type: "strike", raw: m[0], text: m[1], tokens: this.lexer.inlineTokens(m[1]) };
   },
   renderer({ tokens }) {

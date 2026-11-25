@@ -4,9 +4,8 @@ post-created: 2026-11-19
 post-updated: 2026-11-23
 source: https://academy.cba.mit.edu/classes/wildcard/index.html
 ---
-{{hide}}
-![Description of final result](final-result)
-{{end hide}}
+![The PROXIMATOR9000: a simple board to detect object proximity with,
+deliberately, a LOT of parts](3d-board.png)
 
 The goal of this week was to design and produce something with a new machine,
 define a new assignment for ourselves *with* that machine, and complete that
@@ -18,13 +17,9 @@ This section is meant to highlight some of the projects from this week that
 other students in the class made that I found to be *astonishing*. 
 
 1. 
-{{end hide}}
 
 ## Learnings
-
----
-
-# Planning
+{{end hide}}
 
 ---
 
@@ -268,7 +263,7 @@ already shared a board that does most of this for us:
 
 ![Neil's charlieplexed board design](neils-charlieplexed-board.png)
 
-TODO: add link to project in week11/neil folder
+[Neil's charlieplexed board (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/code/week-11/neil)
 
 --All I have to do now is modify this board to the components I have, add a
 microphone module, fabricate, pnp, and edit the code. So: *just about everything
@@ -283,8 +278,9 @@ since I've pivoted to a proximity sensor we just need to represent a single
 dimension of value: the distance from object to board. Thus, I will simplify the
 whole board design.
 
-
 ## Components
+
+### LEDs
 
 I found this set of [very small SMD RGD
 LEDs](https://www.mouser.com/en/ProductDetail/Cree-LED/CLV1A-FKB-CK1VW1DE1BB7C3C3?qs=7D1LtPJG0i2cnTtfEdN8RA%3D%3D&gad_campaignid=22329777553&gbraid=0AAAAADn_wf3u6znJZqtUFwV2fMXTlD9a3)
@@ -311,7 +307,293 @@ I *could* ask around if anyone has the 0603 LEDs (afterall, Neil did), but don't
 think it's worth my effort. And if I did, then I probably wouldn't have enough
 board design practice, anyway. So alas: here we go. 
 
-## Board Layout
+Page 14 of the [selector guide](https://s3-us-west-2.amazonaws.com/catsy.557/DIA_Selector_Guide_SMD_060820.pdf) states that these Dialight LEDs have a $V_f$
+(voltage drop) of 2.1-2.4V at a test current of 20mA. I found the
+Absolute Maximum Ratings in a separate datasheet for the 598 model (0603
+variant)
+[here](https://www.mouser.com/pdfDocs/Dialight_CBI_data_598-0603_Apr2018.pdf).
+
+{{group w=1 | 598-8230-107F Orange LED Datasheet}}
+![](dialight-forward-current.png)
+![](dialight-datasheet.png)
+{{end group}}
+
+We'll wire a row of 5 LEDs in parallel (so they each get a `3V3` drop). Each
+GPIO on the RP2350 has a configurable drive strength of 2 mA, 4 mA, 8 mA, or 12
+mA, with 4mA as the reset value. So we'll be sharing the 12mA available on each
+pin across the five LEDs, for roughly 2.4mA per. 
+
+In MicroPython, we up the drive strength like so:
+```python
+from machine import Pin
+p = Pin(15, Pin.OUT, drive=Pin.DRIVE_3)   # DRIVE_0=2mA, 1=4mA, 2=8mA, 3=12mA
+```
+
+The LEDs report a 30mA absolute max $I_f$ at a consistent $\approx 2.3\text{V}$ drop.
+The XIAO GPIOs operate at 3.3V, meaning that we need a $3.3 - 2.3 = 1\text{V}$
+drop across our current limiting resistor. So if we target a voltage drop of
+2.4mA, a $R=500\Omega$ value seems like a good choice. These are readily
+stocked in the lab; in fact, Neil used the same $R=499\Omega$ resistors in his
+design. 
+
+### Ultrasound
+The sonar system consists of one TX transducer and one RX transducer. We will
+not use an external H-bridge or driver IC in this project. Instead, the TX
+transducer will be driven differentially by two complementary PWM signals on two
+GPIO pins. With a 3.3 V supply, this gives a peak-to-peak drive of 6.6 V across
+the transducer.
+
+I already tested that a 6.6V signal will be enough, by driving a 5V (generous
+low bound) sinusoid into one transmitter and seeing if there was anything
+measurable on the receiver end. This is all done on a scope: 
+
+![Seeing if I could drive transducers with just a 5V signal and read anything
+meaningful on
+the receiver](https://drive.google.com/file/d/1ThKyYV8pp6hq9PKDKXilM-wUVt0Alx9p/view?usp=drive_link)
+
+The RX transducer is a bit more complicated. For one: it's analog. We need to
+read the voltage changes at its `+` terminal faster than they come in. Since
+these cans resonate at 40kHz, that means our min $f_s = 2 \times 40\text{kHz}$
+but a more idealistic value for a clearer picture of the signal is something like
+$f_s = 200\text{kHz}$. But these voltage fluctuations are ***tiny***. We are
+reading the *reflected energy* of an already small wave.
+
+TODO: insert scope video testing basic principle of sonar
+
+Moreover, the voltage fluctuations are centered at 0V, but our ADC can only
+sample at 0V+. The XIAO analog pins have a 0V-3.3V range, sample 12 bit values,
+and therefore have a step size of approximately 0.806 mV
+([source](https://pico.implrust.com/adc/in-rp2350.html)). The scope sonar
+testing is noisy, but at 1cm away I see about 1V, open air ~300-400mV, 8cm about
+500mV, 4cm about 800mV. 
+
+That was me just playing around, but the transmitter
+positions are not exact, fluctuations are noisy, and spikes can be seen when I
+move my hand far / away. And perhaps most importantly, this is measuring a
+continuous drive signal rather than the short ~8 cycle pulses we'll be sending
+with our sonar, which will limit the intensity of the overall wave and thus
+lower the voltage. We'll **want to amplify the receiver output**. 
+
+### Op Amps
+The [fablab
+inventory](https://inventory.fabcloud.io/) lists the
+[AD8605](https://www.digikey.com/en/products/detail/analog-devices-inc/AD8605ARTZ-REEL7/654064)
+as an op-amp fab labs have available. I couldn't find these in a cursory search
+around EDS, but trust that between EDS and CBA these exist somewhere, so I'll
+proceed with it for now.{{later Nov 24 | Yep! Turns out CBA had these by the dozen}}
+
+This op amp I choose for its high gain-bandwidth product (GBW). I didn't know
+this before, but the gain an op amp can produce is dependent on the frequency of
+the signal. DC can be amplified by 1,000,000x, but 1MHz by *much, much less*. So
+op amp datasheets report a **bandwidth**. So we can compute the max possible
+gain for an oscillatory signal by using 40kHz as the factor. 
+
+The AD8605 reports a bandwidth of 10MHz, meaning $G_\text{max} =
+\frac{10\text{MHz}}{40\text{kHz}} = 250$
+
+It's kinda *unknown* what gain I'll really end up needing for ~50cm - 0cm
+proximity detection (10cm per level). The noisy scope tests showed ~500mVpp
+fluctuations in one setting, then when adding a divider between the two sources
+(is that more or less realistic to how the board will be?) it dropped to around
+100mVpp fluctuation. 
+
+To plan for this, I'll configure my amplifier to be variable by using a 10k pot.
+The fab lab library lists this [10k SMD
+pot](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Trimmers/Datasheets/23.pdf),
+so I'll add that to my schematic. 
+
+**Building an amplifier circuit** 
+Had to jog my memory from 6.115 here, but here's the circuit for a non-inverting
+amplifier:
+
+![Non-inverting amplifier circuit. Gain = 1 + R_f/R_g](non-inverting-amp.png)
+
+If we set $R_g$ as a fixed 10k, then our min gain is 2 if $R_f$ (pot) is
+$10,000\Omega$, and saturated to the max of 250 at $0\Omega$. That's too aggressive a range. I
+expect **we'll need between 5-50 gain**. So let's make fix these two conditions:
+1. Pot = 0: gain = 1
+1. Pot = 10,000: gain = 50
+
+$1 + 10000 / R_g = 50 \to R_g \approx 204 \Omega$
+
+That's two 100 Ohm resistors in series. 
+
+So: $R_f = (0, 10\text{k}\Omega)$, $R_g = 100\Omega + 100\Omega$.
+
+Ideally we'd have the output be biased so we can see negative swings, but for
+simplicity we're just going to look at the (now fairly large) positive swings.
+This should definitely suffice for proximity measurement.
+
+We'll also add something called a "*bleed resistor*" to `IN+`. `IN+` to an op
+amp is like the gate of a transistor, which is very high impedance and allows
+essentially no current flow. Similarly, our transducer is literally a cap which just
+gets charged and sets at some arbitrary charge (an electrode, PZT, electrode sandwich). Therefore, `IN+` has no DC
+connection to anything and will just float around depending on the charge on the
+cap. We need to give some place for spare charges to **bleed** off to, so that's
+what this low current resistor will do. 
+
+All set and all wired up: I'll walk you through the schematic next.
+
+## Schematic
+
+{{group w=1 | Complete schematic. On the left is our XIAO, grid of LEDs
+(sheets), and TX transducer. In the middle is a look inside one of the LED row
+sheets. On the right is the amplifier logic for the RX transducer}}
+![](schematic-left.png)
+![](schematic-middle.png)
+![](schematic-right.png)
+{{end group}}
+
+This turned out to be a more complicated board than I was hoping for. Turns out
+sonar isn't as free as I thought it'd be, given I'm the *ultrasound guy*. But at
+least we're still in the world of software where modifications could be made
+very quickly. 
+
+The circuit is as described in previous sections. I add NCs with `Q` on a lot of the XIAO pins
+that are unused. Some pin assignments may be updated as I go to routing, to make
+things more convenient. 
+
+**Changes Made To Schematic During Layout**
+- Remove D6 row of LEDs — the R + LED stacks were really tall and 5 rows felt
+  excessive
+- Add a jumper to `IN-` (didn't see a way to route around)
+- Add a jumper to `GND` which was isolated around the TX transducer
+
+## Layout
+![The ratsnest of components: check back soon!](unrouted-parts.png)
+
+### Correcting R - LED group orientations
+
+Here's some documentation of a hack I was using to arrange the resistor and LED
+groups correctly. 
+
+![Starting orientation: arranged vertically, with LED GND (middle left) facing R
+net (middle right)](start-group-o.png)
+
+![Rotate -90 degrees to arrange horizontally](rotate-90-deg.png)
+
+![Flip resistors so nets face inward: notice now the ratnest is maximally
+tangled](flip-rs.png)
+
+We need a way to unwind the ratsnest. Unlike in the schematic editor, there's no
+nice `X` (mirror horizontally) keybind. But the trick to do this is to, after
+the flip, reset their orientations to -90. This swaps the components, for some
+reason. 
+
+![Swap orientation to 90 degrees, and the components will exchange
+themselves](swap-orientation.png)
+
+### Arranging the Rows
+
+Vertically stacked, the rows take a lot of vertical space!
+
+![Rows stacked vertically reach nearly 80mm from XIAO to top](vertical-rows.png)
+
+But I played around with a lot of other *wacky* arrangements (e.g. dividing the
+resistors on the side), but the only arrangement that respects the 1:1 mapping
+between the resistors and LEDs is the vertical one. No other arrangement seemed
+more elegant on a one-sided board.
+
+As a compromise, I reduced our total row count $5\to4$.
+
+### Final Result
+Just wired up the remaining components, which required 2 additional jumpers with
+the tight pitch of the op amp. And voila:
+
+![Board SVG](proximator9000.svg "rot=-90")
+
+![Board in 3D viewer](3d-board.png)
+
+## Fabrication
+Here's where I will disappoint those of you who have stuck with me thus far: I
+sadly won't get a chance to fabricate the board this week. **Obviously**, we
+designed this board ***to be fabricated***: what's the use in this, otherwise
+simple, design if we won't get to employ the powers of the pick & place to have
+it built? My dear reader, I share your pain.
+
+Here's the situation that inhibits me from having this board fabricated, today.
+That's not to say that I won't return after Thanksgiving break to finish the
+job. 
+
+So it goes: the LumenPnP belongs to the CBA shop, a lab which I do not have
+access to. Ordinarily, I would just ask someone there to tap me in and work.
+Frankly, though, I didn't decide to do an independent project for this week
+until yesterday evening. So I tried to coordinate to have some time on the
+machine this afternoon, but unfortunately Dimitar — who I asked to help with
+both access and usage — had to head home. 
+
+Tomorrow are presentations for this week, and I won't have any PnP filled board
+to present. I can certainly still mill the board and try fabricating a copper
+mask — to be used at a later date — but there's no pick and place I can use yet. 
+
+It's a shame, because I feel we've been doing a better job of completing
+assignments: going the full way with them. **Two halves do not make a whole**,
+and this week I will not be whole...
+
+> Note: I added fiducials as alignment markers, which we'll eventually want for
+> PnP. KiCad has standard footprints for this, I used `Fiducial_1mm_Mask2mm`,
+> and they can be placed arbitrarily since position is saved. We need three
+> points for position and rotation, so we only need two fiducials + corner. 
+
+## Code
+We can still think through the code to start toward making this device
+functional. It won't work until we can tune the specific gain and pulse
+parameters, but the principle can be here. 
+
+## Enclosure
+I want to build a simple case for this that occludes all electronics except the
+transducers and LEDs. The board should be screw mounted into it so everything is
+rigid. 
+
+I added M3 mounting holes in all corners of my board. These had to be set to
+`MountingHole:MountingHole_3.2mm_M3` to avoid the addition of a pad (causing
+annular width checks in DRC to fail).
+
+![Swapping the mounting hole footprints from the fablab library one to the KiCad
+library version without pads](mounting-hole-footprint.png)
+
+I added these slots in the middle of the board where 3D printed standoffs +
+additional screw holes for the top face can be mounted. That way Those standoffs
+have a place to rise up. 
+
+![Slot cutouts for enclosure standoffs](slots.png)
+
+The board can easily be exported as a `.STEP` file, which we can open in
+Fusion360.
+
+![](board-in-fusion.png)
+
+This was too extensive of a part. I re-export, this time ticking Fuse parts and
+Export Only Selected Components.
+
+![](minimal-export-options.png "w=1/2")
+
+I used the design with all the components to do some measuring, such as the
+USB-C distance to the edge of the board. That measured at `12.5mm nearest` +
+`9mm` extent. 
+
+I also had to determine the size of the LED grid for the top face cutout, so I
+used my digital caliper to obtain these dimensions:
+| What to What | Distance (mm) |
+| ---------------------- | ---------- |
+| LED bottom to LED top (vertical) | 48.642 |
+| LED left to LED right (horizontal) | 14.50 |
+| LED bottom to bottom edge board | 29.957 |
+| LED top to top edge board (redundant) | 4.769 |
+| LED left to left edge board | 9.765 | 
+
+I added `5.7mm` deep heat set insert holes, which should work for the standard
+sizes of `4mm`. I used M3 insert holes to mount the board (`4mm` holes, ~`0.4mm`
+smaller than insert size) and M2 holes for the face plate mount (`3mm` holes).
+
+I'm not sure what got over me, but I felt very determined to finish this
+enclosure before the night was over. You could call this project a failure
+because we didn't get to do the pick in place in time, but as far as software
+goes we have finished the job!
+
+![The simple box holding our board I spent over an hour designing](the-box.png)
+
+{{fusion https://mymit81.autodesk360.com/shares/public/SH3a9e9QT2649a137be28731f826c0906283}}
 
 ---
 

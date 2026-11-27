@@ -77,3 +77,94 @@ while number of columns controls horizontal directivity. All transducers in a
 shared column can be driven with the same signal (same H-bridge). Columns /
 independently phased channels (IPCs) are updated at the same cadence from
 multiple shift registers. 
+
+---
+# KiCad Design
+## Schematic
+![Final module schematic: each speaker + driver sheet is an H-bridge and 5
+transducers.](module-schematic.png)
+
+For the schematic design, we borrow from our [output devices](week-9.md) board,
+where you can read more about the decisions that shaped the board.
+
+![Inside a speaker driver sheet: each row shares the same signal to reduce the
+total number of H-bridges used. This allows for horizontal, but not vertical,
+steering](speaker-driver-sheet-schematic.png)
+
+Changes from the week 9 board to the final project is mainly just an increase in
+transducer count. We want from 6 (week 9) $\to$ 60 (final) transducers. This OOM
+increase in transducer count, however, came at the cost of only 6 more
+H-bridges. This is because we're opting to drive **each column of transducers
+with the same signal**. 
+
+The arrangement of the transducers on the final board is 5 rows $\times$ 12
+columns, where each column is an independent channel = its own H-bridge = its
+own pair of differential GPIO signals. These transducers are tightly interlaced
+to make the effective pitch between independent transducer outputs to be `5mm`,
+even though each transducer can is `10mm`. This is good because it shifts
+grating lobes away to a much larger steering angle (45°). 
+
+Two other small changes:
+1. Bypass caps raised from `0.1uF` to `1uF`, as higher ~`2.4nF * 5 = 12nF`
+   transducer capacitance is being charged simultaneously on one line, causing
+   larger VM sag at high voltage
+1. Additional `GND` added on inter-module headers to shrink current loop on fast
+   40kHz `SYNC` line (probably overkill)
+
+## Board Layout
+For simplicity, robustness, ease of design, and a little bit of curiosity, the
+**final module boards will be fabricated by KiCad**. I will still do assembly,
+perhaps with a PnP machine we learned to use in [wildcard week](week-11.md).
+This liberates our design rules compared to previous weeks to enable much
+smaller traces, closer trace-to-trace spacing, and easy soldering with a solder
+mask and stencil. 
+
+The [JLCPCB capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities) guides us toward the following design constraints,
+increased to be a little more conservative:
+
+![Design Constraints when ordering from JLCPCB](jlcpcb-ddrc.png)
+
+I synthesize these constraints into the following net class rules:
+![Net class rules for JLCPCB](jlcpcb-net-class.png)
+
+Importing from schematic, here are all the components each module will contain:
+![Unrouted footprints](unplaced-module-footprints.png)
+
+Hallelujah Claude! Dreading the prospect of manually moving all cans into
+place, I asked Claude if they had any ideas for a more efficient way to do this.
+The answer was a resounding yes. KiCad supports Python scripting using their own
+library called `pcbnew`. Footprints can be referenced by their reference and
+sheet, then moved into place with a class method. 
+
+```python
+for c, u in enumerate(COLS):
+    br = ref[u]; s = sheet(br)
+    grp  = [fp for fp in fps if sheet(fp) == s]
+    cans = sorted([fp for fp in grp if fp.GetReference().startswith("LS")],
+                  key=lambda fp: fp.GetPosition().y)
+    caps = [fp for fp in grp if fp.GetReference().startswith("C")]
+    assert len(cans) == 5, (u, [f.GetReference() for f in cans])
+
+    x  = X0 + PITCH_X*c
+    y0 = Y0 + ROW_H*(c % 2)
+    for k, fp in enumerate(cans):
+        fp.SetPosition(mm(x, y0 + CAN_DY*k))
+        fp.SetOrientationDegrees(CAN_ROT)
+
+    by = STRIP_Y + BR_DY*(c % 2)
+    br.SetPosition(mm(x, by))
+    for cap in caps:
+        cap.SetPosition(mm(x, by + CAP_DY))
+```
+
+![A single Claude-generated Python script moved all transducers into the
+interlaced pattern we'd decided upon](script-placed-cans.png)
+
+The script is available for reuse
+[here](/ROOT/kicad/final-module/place-cans.py). 
+
+![Pre-routed components in correct positions. I will move the front-side Pico
+over the H-bridges when routing is done; just right now it's easier to see
+things if I don't do that. ](all-module-parts-post-script.png)
+
+

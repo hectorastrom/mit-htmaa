@@ -42,6 +42,8 @@ where I learned each one.
 
 - Use **hierarchical sheets** for repeated blocks (e.g. driver + transducer).
   Edits stay synced across copies. (wk 5, wk 9)
+    - Use Place > Sync Sheet Pins to bring hierarchical labels up to top level
+      sheet 
 - Use **wires** for explicit local connections and **labels** for widely shared nets
   (power, GND).
 - **Use one ground symbol everywhere.** Mixing `GND` and `PWR-GND` put my XIAO
@@ -52,6 +54,11 @@ where I learned each one.
   gave me a GND daisy-chain between H-bridges and saved a trace per driver. (wk 9)
 - **Annotate the schematic with plain-English notes** explaining non-obvious wiring
   (e.g. the Schottky/VSYS power path). (wk 9)
+- Dragging top left -> bottom right selects only fully enclosed items; but
+  dragging bottom right -> top left selects anything partially touched by
+  selection!
+- "Pin Helpers" is a tool that can be used to bulk add organized labels to pins,
+  and is accessed by selecting all pins then right clicking to Pin Helpers
 
 # PCB editor
 
@@ -66,6 +73,7 @@ where I learned each one.
 | `F` | Attempt auto-route. Good for straight runs or a first pass on a single trace |
 | `G` | Filters selection to only footprints |
 | `Shift + P` | Position relative |
+| `CMD + Shift + M` | Measure tool |
 | Shift-click two shapes, right-click > Shape Modification > Subtract Polygons | Cut a USB-C port out of a larger frame |
 | Edit > Set Track and Via Properties > Select > Set to net class / custom rule values | Bulk-resync via and track sizes to the netclass defaults |
 | Place > Grid Origin | Move the grid origin (e.g. to the center of the first part) |
@@ -113,6 +121,8 @@ where I learned each one.
 
 ## Design rules
 
+- Always start by copying design rules from a known successful board (e.g.
+  week-9 board)
 - Min clearance and track width: **`0.4mm`**. Also raise the Net Class track width
   from the default `0.25mm`. (wk 5)
 - Set clearances to **`0.8mm`** wherever possible (trace-trace, trace-pour) so the

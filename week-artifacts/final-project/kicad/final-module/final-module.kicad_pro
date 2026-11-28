@@ -571,7 +571,7 @@
       "netlist": "",
       "plot": "../cuts/2d-module/",
       "specctra_dsn": "",
-      "step": "",
+      "step": "../../../../../../../../../../Downloads/final-module.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""

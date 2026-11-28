@@ -167,4 +167,27 @@ The script is available for reuse
 over the H-bridges when routing is done; just right now it's easier to see
 things if I don't do that. ](all-module-parts-post-script.png)
 
+I went through multiple more iterations on this placing script, balancing
+concerns like cap orientation relative to the H-bridges, row counts, and
+H-bridge positioning relative to the pins they're connected to on the Pico.
+
+![This is hairy... Despite working with the luxuries of thin traces, two layers,
+and infinite vias I'm finding the organization of this layout to be challenging.
+There doesn't immediately feel like there exists a symmetric
+solution?](hairy-module-traces.png)
+
+Just like good hardware has made software developers lazy, good constraints has
+made my layouts lazy.
+
+![Using three vias to route a couple cm](using-three-vias.png)
+
+But in the end, all was routed and all design rules "whack-a-moled" away. I
+can't say the final circuit design is the most elegant, but it *should be*
+functional, and well within the means of JLCPCB to manufacture. 
+
+{{group w=1 | 3D Renders of Final Board}}
+![](3d-module-front.png)
+![](3d-module-back.png)
+{{end group}}
+
 

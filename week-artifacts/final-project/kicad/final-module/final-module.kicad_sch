@@ -375,7 +375,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "fab:Module_RaspberryPi_PicoW_Combined"
+		(symbol "fab:Module_RaspberryPi_PicoW_SocketTHT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -391,7 +391,7 @@
 					)
 				)
 			)
-			(property "Value" "Module_RaspberryPi_PicoW_Combined"
+			(property "Value" "Module_RaspberryPi_PicoW_SocketTHT"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -401,7 +401,7 @@
 					)
 				)
 			)
-			(property "Footprint" "PCM_fab:RaspberryPi_PicoW_Combined"
+			(property "Footprint" "PCM_fab:RaspberryPi_PicoW_SocketTHT"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -456,7 +456,7 @@
 					)
 				)
 			)
-			(symbol "Module_RaspberryPi_PicoW_Combined_1_1"
+			(symbol "Module_RaspberryPi_PicoW_SocketTHT_1_1"
 				(rectangle
 					(start -10.16 25.4)
 					(end 10.16 -25.4)
@@ -4094,7 +4094,7 @@
 		)
 	)
 	(symbol
-		(lib_id "fab:Module_RaspberryPi_PicoW_Combined")
+		(lib_id "fab:Module_RaspberryPi_PicoW_SocketTHT")
 		(at 146.05 100.33 0)
 		(mirror y)
 		(unit 1)
@@ -4106,28 +4106,26 @@
 		(dnp no)
 		(uuid "4d68d917-4534-486e-87a8-bf19bbc7285d")
 		(property "Reference" "M1"
-			(at 143.9067 128.27 0)
+			(at 146.05 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "Module_RaspberryPi_PicoW_Combined"
-			(at 160.782 138.176 0)
+		(property "Value" "Module_RaspberryPi_PicoW_SocketTHT"
+			(at 146.05 136.906 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_fab:RaspberryPi_PicoW_Combined"
+		(property "Footprint" "PCM_fab:RaspberryPi_PicoW_SocketTHT"
 			(at 146.05 100.33 0)
 			(hide yes)
 			(show_name no)

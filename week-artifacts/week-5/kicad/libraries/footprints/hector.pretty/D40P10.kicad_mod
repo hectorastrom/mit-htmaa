@@ -9,7 +9,7 @@
 		(at 0 -5.5 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "995dcbe7-09de-4a19-8c85-3f25f7d1efb2")
+		(uuid "3b70c6e7-42b3-4298-89f7-138f1d698f86")
 		(effects
 			(font
 				(size 1 1)
@@ -21,7 +21,7 @@
 		(at 0 5.5 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "df634918-cf8d-4959-b944-f3a5f60e0e25")
+		(uuid "f68c778f-f38b-4fc4-92d0-b0549dc5a0e8")
 		(effects
 			(font
 				(size 1 1)
@@ -34,7 +34,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "cf68da93-a191-4018-bc48-98d1e3e7a8fe")
+		(uuid "d89a39b5-0ed5-4ea3-be83-abf232569d84")
 		(effects
 			(font
 				(size 1 1)
@@ -47,7 +47,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ec3071a7-d617-45fd-bdbf-515018930034")
+		(uuid "13313d5f-c465-4295-9c0e-918d1a6f2bc3")
 		(effects
 			(font
 				(size 1 1)
@@ -66,7 +66,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "458625c4-ce75-4ad9-9a39-f11bc8261d88")
+		(uuid "7c46ae37-28a0-4af7-995e-54816f2d189d")
 	)
 	(fp_circle
 		(center 0 0)
@@ -77,7 +77,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "7715bd7d-6c85-4d31-b1f3-32fd38712454")
+		(uuid "6bed256d-8244-47ce-96cd-a11db1165b28")
 	)
 	(fp_circle
 		(center 0 0)
@@ -88,13 +88,39 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "1a70b37f-1eab-443d-abfe-2e4b0c5b9d43")
+		(uuid "20daa0af-5830-4747-8631-bf421796dc19")
+	)
+	(fp_text user "+"
+		(at -3.2 -0.9 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "30a8e5c6-4191-400a-b2f2-4f834d085826")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "-"
+		(at 1.8 -0.9 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "98e9ad38-dd86-40b1-8faa-5c630828e608")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "79c37d79-e49b-487e-a8fb-bf66a35354f3")
+		(uuid "239c60e1-607d-48b9-a547-3d4615b58590")
 		(effects
 			(font
 				(size 1 1)
@@ -109,7 +135,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.15625)
-		(uuid "6db21d8f-2995-4e11-9dbe-3530b2ff47ff")
+		(uuid "32587489-28d5-4e46-baa7-338301074b92")
 	)
 	(pad "2" thru_hole circle
 		(at 2.5 0)
@@ -117,10 +143,10 @@
 		(drill 0.83)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "8b918ec4-1e5f-4bf7-8f32-d03430a15ad7")
+		(uuid "fac85cee-6446-426b-88c2-7122dbd62039")
 	)
 	(embedded_fonts no)
-	(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/code/week-9/10mm-can.step"
+	(model "/Users/hectorastrom/Documents/School/MIT/Fall26/htmaa/hector.astrom/week-artifacts/week-9/10mm-can.step"
 		(offset
 			(xyz 0 0 0)
 		)

@@ -646,10 +646,22 @@ the theory of my device.
 ## Small Tests
 
 ### Max Voltage to Transducers
-
+The transducers allow up to `80Vpp`, but only for a 2% duty cycle burst. I
+wanted to know what continuous drive my week 9 board could deliver, so I drove
+25V (50Vpp) across 6 transducers at a constant 233Hz tone for 14 minutes. Power
+draw stayed at 50-60mA, about 10mA per transducer. The H-bridge ran warm to hot,
+but I could hold a finger on it, and the transducers only got warm. I saw no
+further temperature rise through minute 14. Conclusion: 50Vpp is safe to hold
+continuously. I haven't tested higher frequencies, which would raise the duty
+cycle of the wave.
 
 ### Inter-Module Connection Headers and Transducer Spacing
-I rely on my modules being connected
+I rely on my modules being connected through an incoming socket + outgoing
+header arrangement. In week 9 I never got to test how multiple boards stacked
+using this header system (i.e. if they were *really* flush with each other), so
+I made a baby board to test this out. This board is at ![]() (TODO: fix this link)
+
+![](two-soldered-connection-modules.png)
 
 ---
 # Final Project Feedback

@@ -664,9 +664,40 @@ cycle of the wave.
 I rely on my modules being connected through an incoming socket + outgoing
 header arrangement. In week 9 I never got to test how multiple boards stacked
 using this header system (i.e. if they were *really* flush with each other), so
-I made a baby board to test this out. This board is at ![]() (TODO: fix this link)
+I made a baby board to test this out. This board design can be found [here](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/final-project/kicad/inter-module-link-test)
 
-![](two-soldered-connection-modules.png)
+{{group w=1 | Attaching two soldered mock modules to measure the gap between
+them}}
+![](two-soldered-connection-modules)
+![](flat-view-headers.jpeg)
+{{end group}}
+
+Placing the header and socket right at the edge in my KiCad schematic, we still
+see a substantial gap between the boards. The fault with this gap becomes
+apparent when we attach the transducers, which now reveal a seam in their
+otherwise dense arrangement.
+
+![Placing connectors on the edge left a seam between
+transducers](transducer-seam.jpeg)
+
+The brute force solution of snipping the headers helped a little, but revealed
+substantial socket overhang despite placing the socket at ostensibly the edge of
+the board in KiCad. That's because I actually *didn't* place it at the edge in
+KiCad, nor was I so particular about the positioning when soldering. Those two
+sources of error compounded into some irreducible separation. 
+
+{{group w=1 | Even snipping the headers didn't totally fix the problem due to
+remaining socket overhang, introduced by sloppy KiCad placement and careless
+soldering}}
+![](snipped-headers.jpeg)
+![](socket-overhang.jpeg)
+![](kicad-socket-overhang.png)
+{{end group}}
+
+With calipers, I measured the extra space of the headers to be about `1.43mm`. 
+![Extra length of sockets at 1.43mm](socket-extra-length.png)
+In my final module design, I'll inset the headers by this amount and ensure
+proper placement of my connectors both in KiCad and while soldering. 
 
 ---
 # Final Project Feedback
@@ -779,6 +810,14 @@ a satisfying return on investment.
 
 ---
 
----
-
 # Artifacts
+
+{{downloads}}
+[PROXIMATOR9000 KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-11/proximator9000)
+[proximator9000-all-pos.csv (pick and place positions)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-11/proximator9000/proximator9000-all-pos.csv)
+[Neil's charlieplexed board (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-11/neil)
+[inter-module-link-test KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/final-project/kicad/inter-module-link-test)
+[transmitter-board KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/final-project/kicad/transmitter-board)
+[baby-board-tests scripts (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/final-project/code/baby-board-tests)
+[interference simulation notebook](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/final-project/code/simulation/interference.ipynb)
+{{end downloads}}

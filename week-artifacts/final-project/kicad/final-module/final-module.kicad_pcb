@@ -92,8 +92,8 @@
 		(aux_axis_origin 82.9 170)
 		(grid_origin 82.9 170)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_55555551)
-			(plot_on_all_layers_selection 0x00000000_00000000_00000000_0200a0a4)
+			(layerselection 0x00000000_00000000_55555555_55555554)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_02008084)
 			(disableapertmacros no)
 			(usegerberextensions no)
 			(usegerberattributes yes)
@@ -125,7 +125,7 @@
 			(mirror no)
 			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "../cuts/2d-module/")
+			(outputdirectory "../../../../../../../../../../Downloads/")
 		)
 	)
 	(footprint "PCM_fab:PinSocket_01x06_P2.54mm_Horizontal_SMD"
@@ -146,7 +146,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PinSocket_1x06"
+		(property "Value" "PinSocket_01x06_P2.54mm_Horizontal_SMD"
 			(at 5.334 -4.064 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -186,6 +186,12 @@
 		(path "/143e159e-5774-4632-bd82-f9bc8f182570")
 		(sheetname "/")
 		(sheetfile "final-module.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -755,7 +761,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "PinHeader_01x05_P2.54mm_Horizontal_SMD"
+		(property "Value" "PinHeader_01x06_P2.54mm_Horizontal_SMD"
 			(at 2.286 15.621 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -795,6 +801,12 @@
 		(path "/bbfc3b5b-43ec-4b54-a74e-4a7460c78c80")
 		(sheetname "/")
 		(sheetfile "final-module.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1310,6 +1322,12 @@
 		(path "/ec288b06-6199-45da-898d-ae09bd38ecca")
 		(sheetname "/")
 		(sheetfile "final-module.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1460,6 +1478,15 @@
 		(path "/4d68d917-4534-486e-87a8-bf19bbc7285d")
 		(sheetname "/")
 		(sheetfile "final-module.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "4" "5" "6" "7" "9" "10" "11" "12" "14" "15" "16" "17"
+					"19" "20" "40" "39" "18" "13" "8" "3" "23" "28" "33" "38" "36" "37"
+					"35" "30" "34" "32" "31" "29" "27" "26" "25" "24" "22" "21"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2101,6 +2128,12 @@
 		(path "/e1f85848-cd48-485d-8ce0-7c33e061dafc/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver5/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2274,6 +2307,12 @@
 		(path "/13d8ca80-a9c8-4ea4-9a4a-cb0646d76da4/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver7/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2447,6 +2486,12 @@
 		(path "/94243fbf-5c40-45f2-ab3e-f5c735551910/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver6/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2620,6 +2665,12 @@
 		(path "/13d8ca80-a9c8-4ea4-9a4a-cb0646d76da4/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver7/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2793,6 +2844,12 @@
 		(path "/16732944-e9d9-46b5-92b0-2a6e84b48c83/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver4/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2966,6 +3023,12 @@
 		(path "/489505de-c89e-4854-adcd-93cc44bf8e6b/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver2/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -3139,6 +3202,12 @@
 		(path "/94243fbf-5c40-45f2-ab3e-f5c735551910/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver6/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -3310,6 +3379,12 @@
 		(path "/489505de-c89e-4854-adcd-93cc44bf8e6b/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver2/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3579,6 +3654,12 @@
 		(path "/e96cfd1b-7359-401f-a6b2-2b630045a4da/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -3752,6 +3833,12 @@
 		(path "/5a657c08-e8e4-445b-809a-f40204f462f3/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver9/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -3925,6 +4012,12 @@
 		(path "/29dbb9c3-b4d6-45f7-ab37-e5937faed576/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver11/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -4098,6 +4191,12 @@
 		(path "/29dbb9c3-b4d6-45f7-ab37-e5937faed576/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver11/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -4271,6 +4370,12 @@
 		(path "/9e22dfae-0ac4-458c-a25d-1efa92cd0f04/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver10/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -4444,6 +4549,12 @@
 		(path "/94243fbf-5c40-45f2-ab3e-f5c735551910/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver6/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -4615,6 +4726,12 @@
 		(path "/ad344541-f577-469d-8269-013ae21ea552/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver3/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4881,6 +4998,12 @@
 		(path "/29dbb9c3-b4d6-45f7-ab37-e5937faed576/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver11/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5040,6 +5163,12 @@
 		(path "/13d8ca80-a9c8-4ea4-9a4a-cb0646d76da4/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver7/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5213,6 +5342,12 @@
 		(path "/94243fbf-5c40-45f2-ab3e-f5c735551910/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver6/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5383,6 +5518,12 @@
 		(path "/5a657c08-e8e4-445b-809a-f40204f462f3/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver9/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5540,6 +5681,12 @@
 		(path "/29dbb9c3-b4d6-45f7-ab37-e5937faed576/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver11/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5809,6 +5956,12 @@
 		(path "/16732944-e9d9-46b5-92b0-2a6e84b48c83/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver4/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5982,6 +6135,12 @@
 		(path "/590fb155-5d95-42c2-bc0c-7bf5d11b4d45/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver1/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6155,6 +6314,12 @@
 		(path "/29dbb9c3-b4d6-45f7-ab37-e5937faed576/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver11/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6325,6 +6490,12 @@
 		(path "/94243fbf-5c40-45f2-ab3e-f5c735551910/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver6/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6484,6 +6655,12 @@
 		(path "/9e22dfae-0ac4-458c-a25d-1efa92cd0f04/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver10/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6657,6 +6834,12 @@
 		(path "/f49877f6-2928-46e9-a230-0b74c3363bcc/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver8/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6827,6 +7010,12 @@
 		(path "/9e22dfae-0ac4-458c-a25d-1efa92cd0f04/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver10/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7093,6 +7282,12 @@
 		(path "/f49877f6-2928-46e9-a230-0b74c3363bcc/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver8/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7366,6 +7561,12 @@
 		(path "/e1f85848-cd48-485d-8ce0-7c33e061dafc/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver5/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -7539,6 +7740,12 @@
 		(path "/e96cfd1b-7359-401f-a6b2-2b630045a4da/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -7710,6 +7917,12 @@
 		(path "/3529e4c4-a111-4690-bbe2-326a61e7cdcd")
 		(sheetname "/")
 		(sheetfile "final-module.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8029,6 +8242,12 @@
 		(path "/f49877f6-2928-46e9-a230-0b74c3363bcc/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver8/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -8200,6 +8419,12 @@
 		(path "/e1f85848-cd48-485d-8ce0-7c33e061dafc/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver5/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8469,6 +8694,12 @@
 		(path "/5a657c08-e8e4-445b-809a-f40204f462f3/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver9/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -8639,6 +8870,12 @@
 		(path "/13d8ca80-a9c8-4ea4-9a4a-cb0646d76da4/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver7/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8795,6 +9032,12 @@
 		(path "/16732944-e9d9-46b5-92b0-2a6e84b48c83/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver4/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8954,6 +9197,12 @@
 		(path "/16732944-e9d9-46b5-92b0-2a6e84b48c83/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver4/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9127,6 +9376,12 @@
 		(path "/489505de-c89e-4854-adcd-93cc44bf8e6b/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver2/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9300,6 +9555,12 @@
 		(path "/489505de-c89e-4854-adcd-93cc44bf8e6b/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver2/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9473,6 +9734,12 @@
 		(path "/ad344541-f577-469d-8269-013ae21ea552/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver3/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9644,6 +9911,12 @@
 		(path "/590fb155-5d95-42c2-bc0c-7bf5d11b4d45/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver1/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9913,6 +10186,12 @@
 		(path "/9e22dfae-0ac4-458c-a25d-1efa92cd0f04/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver10/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10086,6 +10365,12 @@
 		(path "/5a657c08-e8e4-445b-809a-f40204f462f3/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver9/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10257,6 +10542,12 @@
 		(path "/5a657c08-e8e4-445b-809a-f40204f462f3/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver9/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10526,6 +10817,12 @@
 		(path "/e1f85848-cd48-485d-8ce0-7c33e061dafc/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver5/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10699,6 +10996,12 @@
 		(path "/f49877f6-2928-46e9-a230-0b74c3363bcc/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver8/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10869,6 +11172,12 @@
 		(path "/e96cfd1b-7359-401f-a6b2-2b630045a4da/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11028,6 +11337,12 @@
 		(path "/ad344541-f577-469d-8269-013ae21ea552/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver3/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11201,6 +11516,12 @@
 		(path "/ad344541-f577-469d-8269-013ae21ea552/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver3/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11374,6 +11695,12 @@
 		(path "/ad344541-f577-469d-8269-013ae21ea552/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver3/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11547,6 +11874,12 @@
 		(path "/590fb155-5d95-42c2-bc0c-7bf5d11b4d45/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver1/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11720,6 +12053,12 @@
 		(path "/5a657c08-e8e4-445b-809a-f40204f462f3/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver9/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11893,6 +12232,12 @@
 		(path "/5a657c08-e8e4-445b-809a-f40204f462f3/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver9/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -12066,6 +12411,12 @@
 		(path "/13d8ca80-a9c8-4ea4-9a4a-cb0646d76da4/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver7/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -12237,6 +12588,12 @@
 		(path "/e96cfd1b-7359-401f-a6b2-2b630045a4da/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12506,6 +12863,12 @@
 		(path "/29dbb9c3-b4d6-45f7-ab37-e5937faed576/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver11/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -12790,6 +13153,12 @@
 		(path "/e1f85848-cd48-485d-8ce0-7c33e061dafc/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver5/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12949,6 +13318,12 @@
 		(path "/590fb155-5d95-42c2-bc0c-7bf5d11b4d45/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver1/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -13122,6 +13497,12 @@
 		(path "/f49877f6-2928-46e9-a230-0b74c3363bcc/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver8/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -13292,6 +13673,12 @@
 		(path "/ad344541-f577-469d-8269-013ae21ea552/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver3/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13451,6 +13838,12 @@
 		(path "/e96cfd1b-7359-401f-a6b2-2b630045a4da/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -13621,6 +14014,12 @@
 		(path "/489505de-c89e-4854-adcd-93cc44bf8e6b/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver2/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13780,6 +14179,12 @@
 		(path "/16732944-e9d9-46b5-92b0-2a6e84b48c83/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver4/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -13953,6 +14358,12 @@
 		(path "/ad344541-f577-469d-8269-013ae21ea552/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver3/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -14126,6 +14537,12 @@
 		(path "/16732944-e9d9-46b5-92b0-2a6e84b48c83/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver4/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -14299,6 +14716,12 @@
 		(path "/489505de-c89e-4854-adcd-93cc44bf8e6b/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver2/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -14586,6 +15009,12 @@
 		(path "/590fb155-5d95-42c2-bc0c-7bf5d11b4d45/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver1/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -14759,6 +15188,12 @@
 		(path "/489505de-c89e-4854-adcd-93cc44bf8e6b/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver2/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -14932,6 +15367,12 @@
 		(path "/e1f85848-cd48-485d-8ce0-7c33e061dafc/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver5/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -15105,6 +15546,12 @@
 		(path "/e96cfd1b-7359-401f-a6b2-2b630045a4da/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -15276,6 +15723,12 @@
 		(path "/f49877f6-2928-46e9-a230-0b74c3363bcc/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver8/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15543,6 +15996,12 @@
 		(path "/16732944-e9d9-46b5-92b0-2a6e84b48c83/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver4/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15809,6 +16268,12 @@
 		(path "/9e22dfae-0ac4-458c-a25d-1efa92cd0f04/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver10/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15966,6 +16431,12 @@
 		(path "/94243fbf-5c40-45f2-ab3e-f5c735551910/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver6/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16235,6 +16706,12 @@
 		(path "/94243fbf-5c40-45f2-ab3e-f5c735551910/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver6/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -16408,6 +16885,12 @@
 		(path "/e1f85848-cd48-485d-8ce0-7c33e061dafc/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver5/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -16581,6 +17064,12 @@
 		(path "/f49877f6-2928-46e9-a230-0b74c3363bcc/b107a4c8-18b8-4407-a8e9-72ffe5fd16d9")
 		(sheetname "/speaker-and-driver8/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -16754,6 +17243,12 @@
 		(path "/9e22dfae-0ac4-458c-a25d-1efa92cd0f04/b71ae5db-d719-466d-9afd-51288da4cefc")
 		(sheetname "/speaker-and-driver10/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -16927,6 +17422,12 @@
 		(path "/29dbb9c3-b4d6-45f7-ab37-e5937faed576/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver11/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -17100,6 +17601,12 @@
 		(path "/9e22dfae-0ac4-458c-a25d-1efa92cd0f04/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver10/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -17273,6 +17780,12 @@
 		(path "/e96cfd1b-7359-401f-a6b2-2b630045a4da/e5f859b1-3e0d-4d10-a053-aa3ccda94468")
 		(sheetname "/speaker-and-driver/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -17560,6 +18073,12 @@
 		(path "/590fb155-5d95-42c2-bc0c-7bf5d11b4d45/e0622683-9e3c-4083-b2c1-5ad9a26547ec")
 		(sheetname "/speaker-and-driver1/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -17733,6 +18252,12 @@
 		(path "/13d8ca80-a9c8-4ea4-9a4a-cb0646d76da4/fd42614b-dad4-4a34-b671-de1dda0487fd")
 		(sheetname "/speaker-and-driver7/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -17903,6 +18428,12 @@
 		(path "/590fb155-5d95-42c2-bc0c-7bf5d11b4d45/d5aeede3-ae3b-498d-9fbe-a56bd5adb5c3")
 		(sheetname "/speaker-and-driver1/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18060,6 +18591,12 @@
 		(path "/13d8ca80-a9c8-4ea4-9a4a-cb0646d76da4/0de5885e-6f13-4a26-b1e8-3f7e6ac1817d")
 		(sheetname "/speaker-and-driver7/")
 		(sheetfile "speaker-and-driver.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "7" "4" "5" "1" "9" "6" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20491,12 +21028,20 @@
 		(uuid "03413074-98cb-4679-82d1-cfc631fe66ff")
 	)
 	(segment
-		(start 114.435202 123.38)
-		(end 108.4 123.38)
+		(start 99.6 123.18)
+		(end 103.82 123.18)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "PWR_GND")
-		(uuid "29d084b1-c8cb-4b76-8bea-d540653762f6")
+		(uuid "1373487c-9c16-4361-b849-1c545f37861d")
+	)
+	(segment
+		(start 114.435202 123.38)
+		(end 114.615202 123.2)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "PWR_GND")
+		(uuid "1ca92e05-0b54-456f-b51e-89865666d8df")
 	)
 	(segment
 		(start 136.265 129.6)
@@ -20515,20 +21060,52 @@
 		(uuid "3df5bcca-9de4-49d9-9f7c-29e6d14fd128")
 	)
 	(segment
-		(start 103.82 123.18)
-		(end 99.6 123.18)
+		(start 111.4 123.38)
+		(end 108.4 123.38)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "PWR_GND")
-		(uuid "4c7ab137-6bff-4d62-b4b1-c6cc0132d2af")
+		(uuid "44d5b5f7-4866-4196-baf5-e38dfefd6388")
 	)
 	(segment
-		(start 114.615202 123.2)
-		(end 114.435202 123.38)
+		(start 108.4 123.38)
+		(end 108.2 123.18)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "PWR_GND")
-		(uuid "5da368e5-5322-4d08-a0cd-774dd006a619")
+		(uuid "4c0f1b32-9fab-4186-92b7-34afad19801a")
+	)
+	(segment
+		(start 108.2 123.18)
+		(end 103.82 123.18)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "PWR_GND")
+		(uuid "51e398eb-10eb-4420-9443-6993c61c1822")
+	)
+	(segment
+		(start 96.4 134.38)
+		(end 99.4 134.38)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "PWR_GND")
+		(uuid "561d7c9e-6ad9-4f8e-be8a-9b6ad3247b9f")
+	)
+	(segment
+		(start 96.9 123.5)
+		(end 99.28 123.5)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "PWR_GND")
+		(uuid "6c222c60-a5df-4c0c-82a7-87257c594b72")
+	)
+	(segment
+		(start 99.4 134.38)
+		(end 100.22 135.2)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "PWR_GND")
+		(uuid "74e85612-113a-4430-8b0f-de8814915b50")
 	)
 	(segment
 		(start 136.51 152.04)
@@ -20539,20 +21116,20 @@
 		(uuid "79581346-4559-49aa-8c80-b4d7c7bb4ab9")
 	)
 	(segment
+		(start 111.4 123.38)
+		(end 114.435202 123.38)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "PWR_GND")
+		(uuid "83b74581-78ae-4c91-8a58-33494dbf16ea")
+	)
+	(segment
 		(start 135.3 152.04)
 		(end 136.51 152.04)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "PWR_GND")
 		(uuid "869fd7f3-da2b-4aed-a46c-db479b18eba1")
-	)
-	(segment
-		(start 102.4 135.2)
-		(end 100.22 135.2)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "PWR_GND")
-		(uuid "934d0e06-3fb3-47a0-b7bd-bfc222b38e6d")
 	)
 	(segment
 		(start 105.300855 135.88)
@@ -20563,20 +21140,12 @@
 		(uuid "9a060927-e16a-4879-bc4e-58a914793d42")
 	)
 	(segment
-		(start 108.2 123.18)
-		(end 108.4 123.38)
+		(start 100.22 135.2)
+		(end 102.4 135.2)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "PWR_GND")
-		(uuid "a37cf6ac-a70f-425f-857e-524db2cc73e7")
-	)
-	(segment
-		(start 99.6 123.18)
-		(end 99.4 123.38)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "PWR_GND")
-		(uuid "ab26651f-3516-455e-9e56-2362ba19a1cc")
+		(uuid "aa8dbf75-f3aa-4716-a9a6-5aaef9dfbe14")
 	)
 	(segment
 		(start 137.875 150.675)
@@ -20595,23 +21164,15 @@
 		(uuid "b0a228ee-f1aa-4b03-bda6-6a966daf9499")
 	)
 	(segment
-		(start 103.82 123.18)
-		(end 108.2 123.18)
+		(start 99.28 123.5)
+		(end 99.6 123.18)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "PWR_GND")
-		(uuid "b4ebd808-70b0-4e87-9026-816ab61017d4")
-	)
-	(segment
-		(start 100.22 135.2)
-		(end 99.4 134.38)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "PWR_GND")
-		(uuid "d0f960d9-93ca-481d-84d1-727c79d330c9")
+		(uuid "bad09cea-3557-4176-9097-b0669c0d1d62")
 	)
 	(via
-		(at 99.4 123.38)
+		(at 96.9 123.5)
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -20619,7 +21180,7 @@
 		(uuid "45f84963-1cfb-451d-93ad-2a3735f466c5")
 	)
 	(via
-		(at 108.4 123.38)
+		(at 111.4 123.38)
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -20635,7 +21196,7 @@
 		(uuid "7818be75-5253-4c11-ad3c-6a5c1412df90")
 	)
 	(via
-		(at 99.4 134.38)
+		(at 96.4 134.38)
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -20675,28 +21236,12 @@
 		(uuid "c410170f-9d32-4eb4-9627-399275f0f1c8")
 	)
 	(via
-		(at 108.4 123.38)
-		(size 0.7)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "PWR_GND")
-		(uuid "d54029a9-70cc-4d76-a34c-af690fc63a7f")
-	)
-	(via
 		(at 102.4 135.2)
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "PWR_GND")
 		(uuid "f57f5618-6dd5-480a-9bb8-6a55951d0083")
-	)
-	(segment
-		(start 117.4 121.115)
-		(end 118.035 120.48)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "00a9fcae-8e79-4ce5-96f5-7f9d71ffbce0")
 	)
 	(segment
 		(start 100.3 118.745)
@@ -20721,6 +21266,14 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "0424728c-fe6e-45ed-a2c2-a6020814992b")
+	)
+	(segment
+		(start 111.4 124.19)
+		(end 110.305 125.285)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "07183e74-34ad-4293-89d8-502536872cc1")
 	)
 	(segment
 		(start 128.305 125.285)
@@ -20755,12 +21308,12 @@
 		(uuid "0fd4df7e-9e89-4e2a-8e9c-8e1990ec4651")
 	)
 	(segment
-		(start 99.4 132.115)
-		(end 100.035 131.48)
+		(start 117.4 123.38)
+		(end 118.035 122.745)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
-		(uuid "10df6ad5-f189-47cf-906e-6317cc31da6c")
+		(uuid "1033e5cb-34ef-4a1d-863f-8138dc732285")
 	)
 	(segment
 		(start 121.6 123.18)
@@ -20801,6 +21354,14 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "20dbae7e-ca57-4e22-ac8b-e85f7d1f3d40")
+	)
+	(segment
+		(start 101.305 136.285)
+		(end 101.305 137.28)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "2c57a2e9-5f15-4523-8b70-b9ed672b06b9")
 	)
 	(segment
 		(start 119.4 144.35)
@@ -20851,20 +21412,12 @@
 		(uuid "2fd94577-0459-4173-b8e0-7e7251615eb5")
 	)
 	(segment
-		(start 99.4 123.38)
-		(end 99.4 121.115)
+		(start 109.035 123.38)
+		(end 109.035 120.48)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
-		(uuid "308d28b5-b98b-4d09-8d36-bfe695a8f360")
-	)
-	(segment
-		(start 101.305 126.28)
-		(end 101.305 125.285)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "3688f1d1-f090-4549-a5c8-cf8b41858fd6")
+		(uuid "36742ed8-cecb-4116-b80a-09690b0fb27a")
 	)
 	(segment
 		(start 92.305 126.28)
@@ -20889,6 +21442,14 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "40f1a3f1-2fbc-4e6e-af04-ca3bb6da4635")
+	)
+	(segment
+		(start 99.4 134.38)
+		(end 101.305 136.285)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "44157b48-e1b4-4d47-a73e-803c9d3cc2f8")
 	)
 	(segment
 		(start 121.6 123.18)
@@ -20947,12 +21508,28 @@
 		(uuid "525fc90a-40da-490a-b65e-0aa85dc8902b")
 	)
 	(segment
+		(start 101.305 125.285)
+		(end 101.305 126.28)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "556a4d2b-2392-4ae1-b61d-d73ca51f51ec")
+	)
+	(segment
 		(start 91.035 120.48)
 		(end 91.035 119.01)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "56634f17-d1dc-4c68-b5ac-8812fb9a33fe")
+	)
+	(segment
+		(start 96.9 123.5)
+		(end 99.52 123.5)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "5797a4f7-a45c-4c81-86e3-64bdfa6aa9fb")
 	)
 	(segment
 		(start 114.795202 123.38)
@@ -20963,12 +21540,28 @@
 		(uuid "585ebdda-d826-4888-a27d-9f24a28c2ffd")
 	)
 	(segment
+		(start 99.52 123.5)
+		(end 101.305 125.285)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "59470f28-a54f-459e-bbfc-d2f79da69fce")
+	)
+	(segment
 		(start 117.4 134.38)
 		(end 117.4 132.115)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "5d5aad69-1677-4968-8794-676b027f5975")
+	)
+	(segment
+		(start 111.4 123.38)
+		(end 111.4 124.19)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "639a91e7-3321-4445-95df-5d2cc7aebc0c")
 	)
 	(segment
 		(start 118.035 131.48)
@@ -20987,6 +21580,14 @@
 		(uuid "64ed8677-1a94-4623-8c50-e41573c60e7d")
 	)
 	(segment
+		(start 96.9 123.5)
+		(end 97.02 123.38)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "64fe3322-3aed-45a8-979e-2ec100aa6d68")
+	)
+	(segment
 		(start 119.305 126.28)
 		(end 119.305 125.285)
 		(width 0.25)
@@ -21001,14 +21602,6 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "671feaab-c95c-4639-aad6-78bbea73e71a")
-	)
-	(segment
-		(start 110.305 125.285)
-		(end 108.4 123.38)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "67d02281-014e-453c-8156-880f1a9fdf24")
 	)
 	(segment
 		(start 127.035 120.48)
@@ -21083,6 +21676,14 @@
 		(uuid "794a74ff-1ba5-48d9-a355-2d0248d50caa")
 	)
 	(segment
+		(start 100.035 122.745)
+		(end 100.035 120.48)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "7a7dbcad-feb5-4652-8ac3-9367dec57748")
+	)
+	(segment
 		(start 109.035 119.01)
 		(end 109.265 118.78)
 		(width 0.25)
@@ -21115,14 +21716,6 @@
 		(uuid "88fb0aed-423d-4e05-a3a4-87d1bdc350c5")
 	)
 	(segment
-		(start 108.4 123.38)
-		(end 108.4 121.115)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "88fca810-99f3-4ef8-9fae-9ad40375f3ec")
-	)
-	(segment
 		(start 136.035 131.48)
 		(end 136.035 130.01)
 		(width 0.25)
@@ -21137,6 +21730,14 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "93958383-60e7-4c6d-a426-d1c716a49e8c")
+	)
+	(segment
+		(start 97.02 123.38)
+		(end 99.4 123.38)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "95da33c7-212a-4387-9ccd-2ba37bfc0323")
 	)
 	(segment
 		(start 137.305 136.285)
@@ -21171,6 +21772,22 @@
 		(uuid "9c2de38c-9495-4a83-ada4-960ea6fb4de6")
 	)
 	(segment
+		(start 99.4 123.38)
+		(end 100.035 122.745)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "9e0d2117-9711-41a3-98ae-5c2a3f5600de")
+	)
+	(segment
+		(start 96.4 134.38)
+		(end 99.4 134.38)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "9f27b279-a167-4a75-8139-d8d5d8e50066")
+	)
+	(segment
 		(start 110.2 143)
 		(end 111.025 142.175)
 		(width 0.25)
@@ -21201,14 +21818,6 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "a2809688-a1c9-4527-83bd-f85c36bdef3b")
-	)
-	(segment
-		(start 101.305 125.285)
-		(end 99.4 123.38)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "a3b50d2f-51c2-40a6-9fcf-73f08dcc4930")
 	)
 	(segment
 		(start 126.4 132.115)
@@ -21259,12 +21868,12 @@
 		(uuid "af57f422-aed7-4701-aaed-295824f8f88b")
 	)
 	(segment
-		(start 108.4 121.115)
-		(end 109.035 120.48)
+		(start 111.4 123.38)
+		(end 109.035 123.38)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
-		(uuid "b1b429a2-47c7-46c7-9a34-9c292ecf9212")
+		(uuid "b189cf17-abfd-4884-95bb-a6b939bbbb8d")
 	)
 	(segment
 		(start 126.4 121.115)
@@ -21307,20 +21916,20 @@
 		(uuid "bc325395-0bbf-4a37-8b75-81ec10fccd31")
 	)
 	(segment
-		(start 117.4 123.38)
-		(end 117.4 121.115)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "bca81cd8-16e7-4acb-b380-5f828f6a8ef6")
-	)
-	(segment
 		(start 136.035 120.48)
 		(end 136.035 119.01)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "c49eca70-e791-45b9-91d6-135a810809e3")
+	)
+	(segment
+		(start 96.4 134.38)
+		(end 100.035 134.38)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "c6304ab2-a597-4334-9977-e04d891ecb3c")
 	)
 	(segment
 		(start 135.4 132.115)
@@ -21331,12 +21940,28 @@
 		(uuid "c6ab70e5-bb27-4a07-a111-27f827807115")
 	)
 	(segment
-		(start 101.305 137.28)
-		(end 101.305 136.285)
+		(start 110.305 125.285)
+		(end 110.305 126.28)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
-		(uuid "cd9c4731-bdf6-4fc2-b213-d0269daa7b77")
+		(uuid "c8dbe9cd-e315-4771-a3b7-b131c5b8eb04")
+	)
+	(segment
+		(start 100.035 134.38)
+		(end 100.035 131.48)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "cc108c5f-5b5c-4b12-801f-91010bbd7ce7")
+	)
+	(segment
+		(start 118.035 122.745)
+		(end 118.035 120.48)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_GND")
+		(uuid "d28f24c9-1256-4f11-8b78-97e84e688d0d")
 	)
 	(segment
 		(start 136.035 130.01)
@@ -21361,14 +21986,6 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "d952d88e-d111-4123-95f6-66d75840fc0a")
-	)
-	(segment
-		(start 99.4 121.115)
-		(end 100.035 120.48)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "dd47d2ae-72ea-4223-ad55-150958cf7a1c")
 	)
 	(segment
 		(start 126.2 123.18)
@@ -21427,28 +22044,12 @@
 		(uuid "e8453206-7b7c-491e-8853-09d28b365199")
 	)
 	(segment
-		(start 101.305 136.285)
-		(end 99.4 134.38)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "e89fccb7-55a8-4b3f-8716-869718ee6d2c")
-	)
-	(segment
 		(start 90.4 121.115)
 		(end 91.035 120.48)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "e9387053-5da3-45d3-aa14-c106e0a64fb8")
-	)
-	(segment
-		(start 110.305 126.28)
-		(end 110.305 125.285)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "e98ccbb9-22ef-4c40-92c4-e673434d00fe")
 	)
 	(segment
 		(start 100.035 130.01)
@@ -21465,14 +22066,6 @@
 		(layer "B.Cu")
 		(net "PWR_GND")
 		(uuid "ee332e28-439b-43b3-869d-d533608e134c")
-	)
-	(segment
-		(start 99.4 134.38)
-		(end 99.4 132.115)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "PWR_GND")
-		(uuid "ef79434a-772f-4931-b75b-5d74fc7a4bed")
 	)
 	(segment
 		(start 135.4 123.2)
@@ -21963,6 +22556,14 @@
 		(uuid "1df6bb1f-d0f1-4884-9e41-5879e71ed274")
 	)
 	(segment
+		(start 124.265 118.6)
+		(end 124.265 120.25)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_VM")
+		(uuid "21472a56-ca16-46e1-8be2-18f57746b91c")
+	)
+	(segment
 		(start 133.495 130.01)
 		(end 133.265 129.78)
 		(width 0.25)
@@ -22433,6 +23034,14 @@
 		(layer "B.Cu")
 		(net "PWR_VM")
 		(uuid "a74bce72-7df4-4aaa-8d3b-78c954abb28a")
+	)
+	(segment
+		(start 124.265 120.25)
+		(end 124.495 120.48)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "PWR_VM")
+		(uuid "a9f411bb-e5b6-4536-b052-a216608b5871")
 	)
 	(segment
 		(start 103.354009 157.325)
@@ -31042,7 +31651,7 @@
 				(xy 101.348377 121.5305) (xy 101.629676 121.5305) (xy 101.629677 121.530499) (xy 101.70274 121.515966)
 				(xy 101.785601 121.460601) (xy 101.840966 121.37774) (xy 101.8555 121.304674) (xy 101.8555 120.476543)
 				(xy 101.875185 120.409505) (xy 101.891819 120.388863) (xy 101.947103 120.333579) (xy 102.08047 120.200212)
-				(xy 102.126614 120.120288) (xy 102.141303 120.065469) (xy 102.1505 120.031144) (xy 102.1505 118.4761)
+				(xy 102.126614 120.120288) (xy 102.129314 120.110212) (xy 102.1505 120.031144) (xy 102.1505 118.4761)
 				(xy 102.170185 118.409061) (xy 102.222989 118.363306) (xy 102.227048 118.361539) (xy 102.231786 118.359576)
 				(xy 102.368709 118.280524) (xy 102.368708 118.280524) (xy 102.368716 118.28052) (xy 102.48052 118.168716)
 				(xy 102.538113 118.068961) (xy 102.588679 118.020746) (xy 102.657286 118.007522) (xy 102.722151 118.03349)
@@ -31116,13 +31725,13 @@
 				(xy 92.288949 121.545669) (xy 92.348377 121.5305) (xy 92.629676 121.5305) (xy 92.629677 121.530499)
 				(xy 92.70274 121.515966) (xy 92.785601 121.460601) (xy 92.840966 121.37774) (xy 92.8555 121.304674)
 				(xy 92.8555 120.476543) (xy 92.875185 120.409504) (xy 92.891819 120.388862) (xy 93.080473 120.200208)
-				(xy 93.280469 120.000212) (xy 93.326614 119.920288) (xy 93.326817 119.919531) (xy 93.326821 119.919518)
-				(xy 93.334596 119.8905) (xy 93.3505 119.831144) (xy 93.3505 118.880098) (xy 93.370185 118.813059)
-				(xy 93.386819 118.792417) (xy 93.429351 118.749885) (xy 93.48052 118.698716) (xy 93.559577 118.561784)
-				(xy 93.6005 118.409057) (xy 93.6005 118.250943) (xy 93.559577 118.098216) (xy 93.557668 118.09491)
-				(xy 93.480524 117.96129) (xy 93.480518 117.961282) (xy 93.368717 117.849481) (xy 93.368716 117.84948)
-				(xy 93.294942 117.806886) (xy 93.246727 117.756321) (xy 93.233503 117.687714) (xy 93.259471 117.622849)
-				(xy 93.316385 117.58232) (xy 93.356942 117.5755) (xy 95.478101 117.5755)
+				(xy 93.280469 120.000212) (xy 93.326614 119.920288) (xy 93.332026 119.90009) (xy 93.3505 119.831144)
+				(xy 93.3505 118.880098) (xy 93.370185 118.813059) (xy 93.386819 118.792417) (xy 93.429351 118.749885)
+				(xy 93.48052 118.698716) (xy 93.559577 118.561784) (xy 93.6005 118.409057) (xy 93.6005 118.250943)
+				(xy 93.559577 118.098216) (xy 93.557668 118.09491) (xy 93.480524 117.96129) (xy 93.480518 117.961282)
+				(xy 93.368717 117.849481) (xy 93.368716 117.84948) (xy 93.294942 117.806886) (xy 93.246727 117.756321)
+				(xy 93.233503 117.687714) (xy 93.259471 117.622849) (xy 93.316385 117.58232) (xy 93.356942 117.5755)
+				(xy 95.478101 117.5755)
 			)
 		)
 		(filled_polygon

@@ -569,7 +569,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "../cuts/2d-module/",
+      "plot": "../../../../../../../../../../Downloads/",
       "specctra_dsn": "",
       "step": "../../../../../../../../../../Downloads/final-module.step",
       "vrml": ""

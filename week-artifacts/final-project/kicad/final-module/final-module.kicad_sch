@@ -2514,16 +2514,6 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 101.6) (xy 83.82 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "187506d0-a13a-428d-8bc5-5dfe69253206")
-	)
-	(wire
-		(pts
 			(xy 186.69 85.09) (xy 182.88 85.09)
 		)
 		(stroke
@@ -3313,7 +3303,7 @@
 		(uuid "7982c80d-80e6-4c43-979c-2befa20e96a3")
 	)
 	(label "SYNC"
-		(at 83.82 101.6 180)
+		(at 83.82 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5164,7 +5154,7 @@
 		(dnp no)
 		(uuid "bbfc3b5b-43ec-4b54-a74e-4a7460c78c80")
 		(property "Reference" "J6"
-			(at 91.694 87.122 0)
+			(at 88.9 85.344 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5173,8 +5163,8 @@
 				)
 			)
 		)
-		(property "Value" "PinHeader_01x05_P2.54mm_Horizontal_SMD"
-			(at 91.694 89.408 0)
+		(property "Value" "PinHeader_01x06_P2.54mm_Horizontal_SMD"
+			(at 89.154 88.646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

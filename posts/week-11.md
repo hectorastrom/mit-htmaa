@@ -642,6 +642,11 @@ A large chunk of my weekend (most of Saturday) was spent better understanding
 the theory of my device. 
 
 ## Source Board Design
+We spent lots of time documenting design decisions for our source board. In
+particular, we chose to have the source board powered by USB-C PD, negotiated
+with a decoy board up to 20V. We choose to steer and visualize the beam heading
+with an all-in-one LCD touchscreen. Finally, we use a buck converter to drop the
+20V incoming voltage to a 5V supply that can power the Picos on the module. 
 
 ## Small Tests
 

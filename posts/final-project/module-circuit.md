@@ -1,7 +1,7 @@
 ---
 title: Final Project - Module Circuit
 post-created: 2026-10-31
-post-updated: 2026-11-28
+post-updated: 2026-11-30
 ---
 # Circuit for an Ultrasonic Phased Array Module
 This page describes the circuit theory, parts, and design for the ultrasonic

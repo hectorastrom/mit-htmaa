@@ -1,7 +1,7 @@
 ---
 title: Week 11: Wildcard Week
 post-created: 2026-11-19
-post-updated: 2026-11-23
+post-updated: 2026-11-30
 source: https://academy.cba.mit.edu/classes/wildcard/index.html
 ---
 ![The PROXIMATOR9000: a simple board to detect object proximity with,

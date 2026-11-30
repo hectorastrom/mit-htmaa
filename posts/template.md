@@ -16,9 +16,9 @@ This section is meant to highlight some of the projects from this week that
 other students in the class made that I found to be *astonishing*. 
 
 1. 
-{{end hide}}
 
 ## Learnings
+{{end hide}}
 
 ---
 
@@ -38,8 +38,6 @@ other students in the class made that I found to be *astonishing*.
 ## Website improvements
 
 ## Final project updates
-
----
 
 ---
 

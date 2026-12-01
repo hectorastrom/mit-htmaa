@@ -61,6 +61,7 @@ so it's intelligent to double-dip.
 
 Seems like the best option here is to work on the source board hardware
 interface and, if time permits, to have that drive the outputs of the week 9 board.
+
 ---
 
 # Creating the Source Board
@@ -73,6 +74,7 @@ describing it.
 I want to make PCB design for this as quick as possible to focus my effort on
 the coding and integration fo the user interface. 
 
+## KiCad Symbols and Footprints
 All the parts I'm using are non-standard this week. The USB-C PD trigger and
 buck boost off
 Amazon (only information they give you is to sell you the thing) and a
@@ -149,15 +151,124 @@ So happy this footprint generation took <1hr instead of the 2+ it would have
 taken to do by hand. And most of that time was just verifying the outputs of
 Claude for myself (*we're building our trust*). 
 
+Another small footprint adjustment I made was to the fab library
+`Module_XIAO_Generic_SocketSMD`. I modified the courtyard to protect only around
+the socket locations instead of all around the XIAO. This makes routing easier
+since I'll want to solder jumpers under the XIAO.
 
+![](xiao-courtyard.png "w=1/2")
+{{later Dec 1 | I wrestled with the right symbol + footprint combination for the
+ESP32-S3 for a while. In routing, I found that I wanted to put jumpers under the
+XIAO to keep everything compact. So I needed to swap from an SMD symbol to a DIP
+one. That meant the symbol had to lose all connections to the pads underneath
+(which I didn't want to use, anyway) which I did by duplicating the symbol and
+deleting those pins. Then I needed a footprint to match. I made a DIP footprint
+with through holes that would have worked, but the easiest option is to just use
+these alternating SMD sockets again to put the XIAO into. So that's what I ended
+up with in the end. Actually, I went back on this again... Thru hole will be
+easiest to align so I'll just stick with that and mill on a two-sided copper board.}}
 
+## KiCad Schematic
+The schematic consists of the following components:
+**Control and Communication**
+1. XIAO ESP32-S3
+1. 6-pin outgoing header
 
+**Power**
+1. USB-C Trigger (up to 20V)
+1. Buck converter (down to 5V)
+1. Schottky between VBUS and buck output
+1. Bulk cap
+1. Power indicator LEDs
+
+**UI**
+1. MSP2402 LCD Touchscreen
+
+I've never seen this before, but Seeed has this nice [interactive pinout
+explorer](https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3)
+that was helpful in wiring the XIAO.
+
+As I was designing the layout I arranged the XIAO upside down, so that pins went
+GPIO 0-6 up on the right and 7-10 down on the left. We reserve D8-D10 to be to
+be SCK, MISO, MOSI since that's how they're suggested on the XIAO (though an
+internal GPIO matrix on the XIAO means any pins can be remapped to these in
+software). Outside of those three, we have complete freedom with the GPIO
+arrangement for the remaining display pads + `SYNC` + `CMD`. We should assign
+these pins such that physically low (high Y) pins on the upside-down XIAO map to
+physically low pins on the right-side-up display. That **minimizes trace crossing**
+to make routing easiest. 
+
+We share the XIAO SPI pins between the display chip and touch chip, and select
+between them using the $\overline{CS}$ pins
+
+| SPI role | Display (ILI9341) | Touch (XPT2046) | XIAO pin |
+|---|---|---|---|
+| Clock | SCK (pin 7) | T_CLK (pin 10) | **D8**, shared |
+| Data, XIAO → chip | SDI(MOSI) (pin 6) | T_DIN (pin 12) | **D10**, shared |
+| Data, chip → XIAO | SDO(MISO) (pin 9), **not needed** | T_DO (pin 13) | **D9**, touch only |
+| Chip-select | $\overline{CS}$ (pin 3) | $\overline{T\_CS}$ (pin 11) | **D6** / **D4**, separate |
+
+Each chip also has one extra pin that isn't part of SPI:
+- **Display:** DC (pin 5) on **D5**. Tells the display whether the incoming bytes are a command or pixel data.
+- **Touch:** $\overline{T\_IRQ}$ (pin 14) on **D3**. A held "touched" signal so we don't
+  that we can just watch instead of constantly polling. We ask for position
+  after seeing $\overline{T\_IRQ}$ go low.
+
+Here is the final organized schematic:
+{{group w=1 | Final Schematic. Left to right: touchscreen UI; XIAO + header
+control; trigger + buck + cap power}}
+![](scheme-UI.png)
+![](scheme-control.png)
+![](scheme-power.png)
+{{end group}}
+
+One small note for the ERC: the symbol for the buck and trigger outputs were
+designated as **Power Output**, meaning no `PWR_FLAG` component was needed
+(which normally designated the source of power on a passive pin). 
+
+## KiCad Layout
+
+A lot of care was taken in the schematic pin mapping between the XIAO and
+display to make routing as easy as possible. In the end, I was able to complete
+the 8 connections between the two using just a single jumper for D10. D10 is the
+MOSI output to both display and touch chips, so it appeared in two separate
+places. Therefore, the jumper was unavoidable. 
+
+I am very pleased with this routing job.
+
+![Optimal routing between touchscreen and XIAO, using only one jumper (under the
+footprint of the display) for a shared pin D10.](xiao-touchscreen-routing.png)
+
+Since that jumper goes underneath the display (which is slightly elevated
+sitting on headers), I manually ignore the DRC error it raises. 
+
+I added mounting holes (three M2 this time, to keep things relatively compact)
+and ground pour as always. I was pretty nonchalant about ground connections,
+since I figured the ground pour would fill everything in. But this led to some
+electrically isolated islands that I needed two additional jumpers to bridge. 
+
+![Isolated islands of GND. Only the bottom center where all the traces light up
+has a true GND](gnd-isolated.png)
+
+Adding those, fileting edges, and cleaning up tracks (using Tools > Cleanup
+Tracks and Vias) and I arrive at this final result:
+
+{{group w=1 | SVG and 3D render of final source board}}
+![Board SVG](touchscreen-F_Cu.svg)
+![](3d-board.png)
+{{end group}}
+
+## Milling
 
 ---
 
-# Part 2
+# Programming the UI
 
 --- 
+
+# Networking
+
+---
 
 # Other work
 ## Website improvements

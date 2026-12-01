@@ -65,7 +65,7 @@ where I learned each one.
 | Key / action | What it does |
 |---|---|
 | `D` | Drag a footprint with its wires attached |
-| `M` / `F` | Move / flip to the other side (back layers appear mirrored) |
+| `F` | Flip to the other side (back layers appear mirrored) |
 | `U` (repeat) | Expand selection from track to connected tracks, pads, etc. Good for finding where a net ends |
 | `B` | Refill zones |
 | `K` | Toggle partially transparent "sketch tracks" |
@@ -147,7 +147,11 @@ where I learned each one.
 
 - Plot Gerbers for `F.Cu` and `Edge.Cuts` (paste and silkscreen don't matter),
   plus drill files.
-- **Use `-PTH.drl` for holes, not `-NPTH.drl`.** With NPTH, nothing got cut. (wk 6)
+- **Use `-PTH.drl` for holes, not `-NPTH.drl`.** With NPTH, nothing got cut. (wk
+  6)
+    - Or, even better, select "PTH and NPTH in a single file" to never worry
+      about it again (explicitly needed for two-sided boards, anyway)
+    - These refer to **padded** and **non-padded** through holes, btw
 - Select both endmills (`1/32in` and `1/64in`) so the small one doesn't cut the
   edge.
 - Red traces on the `1/32in` preview mean "can't cut". Fine if it's only unused pads.

@@ -4,9 +4,7 @@ post-created: 2026-11-30
 post-updated: 2026-11-30
 source: 
 ---
-{{hide}}
-![Description of final result](final-result)
-{{end hide}}
+![The steering UI running on the touchscreen of the source board](https://drive.google.com/file/d/1ZDPAGut1p4tgyMtx_nZP_nYuQI7x4pWJ/view?usp=drive_link)
 
 The goal of this week was to design a *new* user interface to one of our input/output
 devices. In addition, which will also be folded into part of the final project
@@ -652,9 +650,13 @@ void loop()
 touchscreen](https://drive.google.com/file/d/1frV0pRE6YJfiv97wi-mir-oqli34SyAx/view?usp=drive_link)
 
 ### Steering UI
-Piece by piece, we're going to rebuild the pygame mock. The most important page
+Piece by piece, we're going to rebuild the `pygame` mock. The most important page
 is the steering page. 
 
+Claude was able to, with context of the `pygame` app and these now functioning
+pieces, complete this in a single prompt.
+
+![The steering UI on the touchscreen: the most important UI piece of our phased array](https://drive.google.com/file/d/1ZDPAGut1p4tgyMtx_nZP_nYuQI7x4pWJ/view?usp=drive_link)
 
 --- 
 
@@ -677,3 +679,14 @@ to test the complete system!
 ---
 
 # Artifacts
+
+{{downloads}}
+[Display debug firmware (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/UI/firmware/display)
+[Display debug firmware: main.cpp](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/UI/firmware/display/src/main.cpp)
+[Touch debug firmware (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/UI/firmware/touch)
+[Touch debug firmware: main.cpp](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/UI/firmware/touch/src/main.cpp)
+[Steering UI firmware (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/UI/firmware/steering-page)
+[Steering UI firmware: main.cpp](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/UI/firmware/steering-page/src/main.cpp)
+[pygame UI mock: beam_ui.py](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/UI/beam_ui.py)
+[Source board KiCad (folder)](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/week-12/touchscreen)
+{{end downloads}}

@@ -86,7 +86,9 @@ had on hand was this `2.4" TFT SPI 240X320 V1.3`.
 ![](touchscreen.png)
 
 Here's the [closest
-datasheet](https://www.lcdwiki.com/2.4inch_SPI_Module_ILI9341_SKU:MSP2402) I
+product
+information](https://www.lcdwiki.com/2.4inch_SPI_Module_ILI9341_SKU:MSP2402),
+including datasheets, I
 could find for this device. It's called the LCDWiki MSP2402. I'm *pretty* sure
 this is right, but you can never be certain when it's just a part found lying
 around the lab. Sadly, I didn't find any footprint for this I could use in
@@ -315,7 +317,7 @@ When I plugged the trigger into my Mac, I saw blinking on the LEDs and display.
 At first I thought this was some buggy negotiation from my Mac since it wasn't
 sure what the load was, but I later realized this was a mis-soldered buck. 
 
-INSERT BLINKING VIDEO
+![Blinking LEDs and LCD with Mac power](https://drive.google.com/file/d/1RgfVK9VwVxOFx1yLOSbRRENB2JzJlX1h/view?usp=drive_link)
 
 When I used Mac power with a USB-C voltmeter intermediate, I saw 0V. So there
 wasn't consistent enough power to even get a reading. 
@@ -434,6 +436,7 @@ And we got it!
 ---
 
 # Programming the UI
+## Python
 I wanted to start programming the UI in Python land, to get the overall flow of
 the UI settled before I debug it in firmware. 
 
@@ -469,16 +472,207 @@ reality is that the phased array is pretty simple, so I want the UI to reflect
 the same simplicity of functions. Everything is made large so it can be readable
 on the small display. 
 
+## Firmware
+### Debugging the Display
+Earlier, we identified ILI9341 as the touchscreen display chip and XPT2046 as the touch
+detection chip. Googling revealed
+[LovyanGFX](https://github.com/lovyan03/LovyanGFX) as a good Arduino display
+library to use with the ESP32. This library looks to be actively maintained (2k
+commits, with last PR 4 days ago) and supports our chipsets. So let's try it!
+
+Just as if I was finding some good example code (back in the days of
+StackOverflow), I asked Claude to make some boilerplate to debug our display. 
+
+Even though I could (after resetting bootloader) flash to the XIAO, and light up
+the display, the XIAO wasn't able to write to the display. Is this a code
+problem, or a hardware problem? I was worried it was hardware, since the library
+(and Claude) is pretty robust. So I looked around and noticed I had **forgot to
+add the 10k resistor between 3V3 and RESET**. 
+
+![I forgot to solder on this resistor to reset](reset-resistor.png)
+
+RESET on the touchscreen is active-low, so if we don't source 3V3 power to it
+the display will be stuck in reset mode. The resistor is non-essential, but
+gives flexibility later on to e.g. add a button in between just by creating a
+discontinuity in that trace. It's there to keep current small and show the 3V3. 
+
+Another important discovery is that **I can only flash the XIAO when the PD trigger
+is unplugged.** With both the buck and my Mac connected, the Mac never detects the
+board. My best guess is a 5V conflict: both supplies end up on the same 5V rail, and
+the Mac shuts off its USB port when it sees power pushed back into it, which kills
+the data connection too. We have a Schottky to prevent flow from Mac 5V -> buck
+5V, but it lets the buck 5V -> Mac and relies on the Mac to shut down that port
+since it notices the power coming in. Unplugging the trigger while flashing
+solves this.{{later Dec 2 | Curiously, though, plugging in Mac first, flashing,
+*then* plugging in PD power keeps the XIAO in a state where it can be flashed.
+So maybe it's just the order that matters if I want to flash}}
+
+With that resistor in place, the display and code worked!
+
+![Working display, showing a debug program. Look on the left for the extra
+resistor
+I soldered
+on](https://drive.google.com/file/d/153ThAsGERoupLhMrnZhDzF9TFDRUXH7Y/view?usp=drive_link)
+
+The code is short enough to include in full here:
+```C
+#include <LovyanGFX.hpp>
+
+// Tell LovyanGFX what hardware we have: an ILI9341 panel on an SPI bus.
+class LGFX : public lgfx::LGFX_Device
+{
+    lgfx::Panel_ILI9341 panel;
+    lgfx::Bus_SPI bus;
+
+public:
+    LGFX()
+    {
+        auto b = bus.config();
+        b.spi_host = SPI2_HOST;  // the ESP32-S3's general-purpose SPI peripheral
+        b.freq_write = 10000000; // 10 MHz while debugging (was 40 MHz)
+        b.pin_sclk = D8;         // LCD SCK
+        b.pin_mosi = D10;        // LCD SDI (MOSI)
+        b.pin_miso = D9;         // shared MISO: only the touch chip's T_DO is wired here
+        b.pin_dc = D5;           // LCD DC/RS
+        bus.config(b);
+        panel.setBus(&bus);
+
+        auto p = panel.config();
+        p.pin_cs = D6;  // LCD CS
+        p.pin_rst = -1; // RESET is tied high with a 10k pull-up, no GPIO
+        panel.config(p);
+
+        setPanel(&panel);
+    }
+};
+
+LGFX lcd;
+
+// DEBUG build: the LED + serial prove the code is running; the screen should cycle colors.
+void setup()
+{
+    Serial.begin(115200);
+    pinMode(LED_BUILTIN, OUTPUT); // XIAO's orange user LED (GPIO21, on when LOW)
+    delay(1000);                  // give the display (and serial monitor) time to come up
+    lcd.init();
+    lcd.setRotation(1);
+    lcd.setTextColor(TFT_WHITE);
+    lcd.setTextSize(3);
+    lcd.setTextDatum(textdatum_t::middle_center);
+}
+
+void loop()
+{
+    static int n = 0;
+    static const uint16_t colors[] = {TFT_RED, TFT_GREEN, TFT_BLUE};
+
+    lcd.fillScreen(colors[n % 3]);
+    lcd.drawNumber(n, lcd.width() / 2, lcd.height() / 2);
+    digitalWrite(LED_BUILTIN, n % 2);
+    Serial.printf("loop %d: fill sent\n", n);
+    n++;
+    delay(1000);
+}
+```
+Most of the code is initialization, mapping the pins in our layout to the
+functional parameters of the library, and denoting which chipset is in use. This code streams over serial a counter that
+ticks up each second. The serial is there to check that the code even flashed.
+We then initialize some parameters of the LCD, and go to the main loop.
+
+The main loop simply cycles between three library-defined colors each second,
+and flashes on the LED. It writes to the center of the display some text using a
+very specific `drawNumber` method. I haven't looked inside the library
+internals, as I'm trying to get the full GUI working before class!
+
+### Touch Detection
+The next thing I wanted to see is if we could detect touches. The library also
+supports touch detection, so the next scripts looks pretty familiar. Changes are
+in `setup()`, `loop()`, and `LGFX()` init.
+
+```C
+// Now initializing the touchscreen
+// in public LGFX {
+        // ...
+        auto t = touch.config();
+        t.spi_host = SPI2_HOST; // same SPI bus as the display...
+        t.bus_shared = true;    // ...so LovyanGFX takes turns between the two chips
+        t.freq = 1000000;       // XPT2046 is slow: 1 MHz
+        t.pin_sclk = D8;
+        t.pin_mosi = D10;
+        t.pin_miso = D9;
+        t.pin_cs = D4;  // T_CS
+        t.pin_int = D3; // T_IRQ (goes low while touched)
+        // Raw ADC readings at the screen edges (calibration). Typical for these panels;
+        // if touches land mirrored, swap a min/max pair; if axes are swapped, change offset_rotation.
+        t.x_min = 300;
+        t.x_max = 3900;
+        t.y_min = 200;
+        t.y_max = 3700;
+        // 0-7 orientations that we have to find out by touching and moving and seeing how dot shifts
+        t.offset_rotation = 5; 
+        touch.config(t);
+        panel.setTouch(&touch);
+        // ...
+// }
+void setup()
+{
+    delay(200); // let the display power up before we talk to it
+    lcd.init();
+    lcd.setRotation(1); // landscape: 320 wide x 240 tall
+    lcd.fillScreen(TFT_BLACK);
+    drawHello();
+}
+
+void loop()
+{
+    static int32_t px = -1, py = -1; // previous touch, so we can erase it
+    int32_t x, y;
+
+    if (lcd.getTouch(&x, &y) && (x != px || y != py))
+    { // x, y already in screen pixels
+        if (px >= 0)
+            lcd.fillRect(px - 62, py - 8, 124, 38, TFT_BLACK); // erase old circle + label
+        drawHello();                                           // in case the erase clipped it
+
+        // draw a circle + coordinates wherever we touch
+        lcd.fillCircle(x, y, 6, TFT_RED);
+
+        char label[16];
+        snprintf(label, sizeof(label), "(%d, %d)", (int)x, (int)y);
+        lcd.setTextSize(2);
+        lcd.setTextDatum(textdatum_t::top_center); // (x, y) = top middle of the text
+        lcd.drawString(label, x, y + 10);
+
+        px = x;
+        py = y;
+    }
+}
+```
+![Functional
+touchscreen](https://drive.google.com/file/d/1frV0pRE6YJfiv97wi-mir-oqli34SyAx/view?usp=drive_link)
+
+### Steering UI
+Piece by piece, we're going to rebuild the pygame mock. The most important page
+is the steering page. 
+
+
 --- 
 
 # Networking
+I didn't get to this part this week, but will involve the generation of the
+variable duty cycle 40kHz wave over `SYNC` and the transmission of steering
+location over `CMD`. This will come very shortly for the final project. 
 
 ---
 
 # Other work
-## Website improvements
 
 ## Final project updates
+This was work directly for the source board of my final project. UI and
+Networking were apt topics for this week since that's all the source board is
+about. To my credit, I did plan for these to overlap, and I'm very pleased at
+the progress we made. I can now use this source board and our week 9 baby-board
+to test the complete system!
 
 ---
 

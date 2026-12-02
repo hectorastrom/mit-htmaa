@@ -1,7 +1,7 @@
 # Run before a commit to compress the images!
 # Only touches images that are new or edited relative to git (staged, unstaged,
 # or untracked); everything already committed is left alone.
-QUALITY=90
+QUALITY=95
 MAX_EDGE=2400  # longest side in px; larger images are shrunk, smaller ones untouched
 
 # Glob patterns to skip, one per line (# comments allowed)

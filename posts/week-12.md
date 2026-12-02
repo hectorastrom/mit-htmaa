@@ -259,10 +259,215 @@ Tracks and Vias) and I arrive at this final result:
 {{end group}}
 
 ## Milling
+Milling came out extraordinarily clean this time around. Fernando had identified
+which endmills were newest and freshest, and it led to a board with basically no
+cleanup except a couple bridges on square pads. Shout out to whoever switched
+the endmill size midway (probably Fernando or Anthony) so I came back after
+dinner to a complete board.  
+
+![](clean-board.png)
+
+These days, I use combined PTH and NTPH drill files to avoid having to think
+about it. 
+
+## Assembly
+As a special treat for this week, I actually recorded a timelapse of the whole
+assembly process. It took 2 hours start-to-finish, which is a really good pace
+IMO. Contrast that to [electronics production week](week-6.md) where I took
+nearly 20 hours for a board that didn't work!
+
+![Timelapse of board
+assembly](https://drive.google.com/file/d/1bvzGD1JqAsQHLvlql2GGqdFvi_RdszA2/view?usp=drive_link)
+
+I took these notes while working, since I couldn't take pictures during the
+timelapse. 
+> - Measure 0.6V drop across 1N4001 Schottky
+> - Plugging in the USB-C trigger with no higher voltage setting bridges just
+>   measured between 0.9-5V cycles in steps of 1V very fast when MacBook powered
+>   it
+>     - Is this the negotiation process deciding what voltage to source? And if
+>       there's no current load on the voltage does it decide it should lower it? 
+>     - I mean, there is *some* current with just a potential moving through the
+>       un-powered circuits on the board
+> - Interesting to solder on the trigger: required tinning pad below then pressing
+>   from above so solder wicks up through tiny holes in otherwise insulated pad of
+>   trigger
+>     - Then once it came from below we could add more solder on top that got
+>       sucked down through the holes onto the copper
+> - Very interesting: when we attached the 20V LED (output of the trigger) without
+>   bridging the 20V we get **blinking**: that's the voltage cycling that we
+>   observed earlier on the multimeter so it's going from a high enough voltage to
+>   light (5V) to something below `V_f = 2.3V` so it turns off
+
+
+Before the timelapse, I soldered on the headers for the touchscreen, matching the
+heights of the male left side with the female right side.
+
+![Attaching the touchscreen](lcd-headers.png)
+
+Here was the board after assembly (touchscreen not attached)
+![Everything attached, but untested beyond multimeter probing](assembled-board-1.png)
+
+### Powering Things Up
+
+**Mac Power**
+When I plugged the trigger into my Mac, I saw blinking on the LEDs and display.
+At first I thought this was some buggy negotiation from my Mac since it wasn't
+sure what the load was, but I later realized this was a mis-soldered buck. 
+
+INSERT BLINKING VIDEO
+
+When I used Mac power with a USB-C voltmeter intermediate, I saw 0V. So there
+wasn't consistent enough power to even get a reading. 
+
+**Wall Power** 
+A couple weeks ago, I purchased a 45W USB-C PD wall brick from Anker to power this board with. When
+plugging into the wall, I measured the trigger pulling 9V. This seemed to be its
+default state out-of-box. We want to eventually raise this to 20V, but I was
+more comfortable with 9V for now, anyway. 
+
+![Trigger demands 9V from wall power](9v-draw.png)
+
+Seeing this work fine from wall power, I came to realize something with my 5V
+line must be broking. Probing at the terminals of the buck, I didn't get any
+consistent conductivity reading between the terminal and copper/pad beneath.
+When powered on, I was not seeing the 9V across the top terminal nor 5V across
+the bottom terminal that we'd expect.
+
+This was due to a faulty solder bridge underneath the buck. The buck came with
+four pads, each with a little `~0.8mm` hole to stick a header through. The
+footprint Claude had made for the buck included these header holes on the board,
+clearly indicating that we should use a header to bridge between board and buck.
+I ignored this initially, soldering the buck directly to the board by tinning
+the board, applying pressure with the iron tip on the buck terminal from above,
+and hoping that the solder beneath + heated terminal would force the solder up
+the hole in the terminal to make the connection. It turns out **this did not
+work**. 
+
+In turn, Anthony suggested I add the headers to make that connection robust. So
+I did, putting the buck on these risers with very robust electrical connection.
+
+![Using headers to mount the buck](buck-on-headers.png)
+
+With this, our 5V LED was finally lit consistently, as well as the display. 
+
+Final step: raise the 9V request to 20V. This is managed by small resistors on
+the trigger board, indicating to the chip that we want a certain voltage. All
+that has to be done is to bridge the connection to the chip with whatever
+resistor we want. 
+
+So I simply pushed the iron against the 20V bridge and added some solder
+to complete the connection. But when I measured again with the voltmeter, **I was
+still seeing 9V**. What gives? 
+
+If we look closely, it seems like some gunk, or maybe a small 0603
+resistor/cap/something, found its way at the 12V bridge.
+
+![I made the 20V bridge, but looking closely we can also see a 12V bridge from before](trigger-resistors.png)
+
+First of all, it was confusing to me that we wouldn't have been reading 12V
+before if this connection is clearly made. In any case, I felt that 12V bridge
+should be removed in case it was preventing the 20V negotiation from going
+through (by acting as a set of parallel resistors to lower overall resistance). 
+
+I was able to successfully remove the 12V bridge with some tweezers, and we were
+finally seeing 20V!
+
+{{group w=1 | Removing the 12V bridge gave us 20V}}
+![](12V-bridge-removed.png)
+![](20v-reading.png)
+{{end group}}
+
+That night, I went home a happy lad. I went from unfinished schematic to
+completely assembled board in the period of ~5 hours of work, which is
+tremendous growth from the start of the semester. 
+
+### Oops
+Just one last thing, though... In my excitement that night, I plugged the board
+in one more time. This time, though, I was less careful with the connection
+and all the sudden: CRACK — the whole trigger came off. Oops...
+
+![The trigger broke off when I was trying to plug it in.](trigger-broke-off.png)
+
+To be honest, I should have seen this coming. As the image shows, the trigger
+was only fastened by two solder pads, each of which were ones that I could only
+weakly bond with the iron being pressed from above. The source of force is the
+USB-C connection, and so anytime I plug in the cable I form a lever directly
+lifting against these two pads. It was only a matter of time until this broke,
+so I'm glad it happened that night. I'm always very positive of failures like
+this, since they're the exact learning signal I'm taking this class for.
+
+### Fixing the Trigger
+The next morning, I reattached the trigger by adding a couple jumpers to the
+nets it bridged. 
+
+![The left 20V pad is the copper pad that broke off with the
+trigger.](broken-pad-layout.png)
+
+Since it was an intersection pad, I needed two jumpers: one to the buck and one
+that goes down the line to the 6 pin header. I also had to cut off fraying
+copper traces from the now-delaminated copper, which could be the cause of later
+shorts. 
+
+![Jumpers to mend the broken 20V connection. I just used simple wire for this,
+trimmed to be as small as possible](20v-jumpers.png)
+
+The secure everything after, Anthony gave the great suggestion of hot glue. Why
+had I not thought of this before! Hot glue literally seems like the perfect tool
+in board development, since it can freely spit out this durable, adhesive
+insulator anywhere we want. 
+
+![I added hot glue to secure the trigger base (to prevent it from being a
+lever), to insulate exposed 20V regions, and to isolate frayed copper traces
+that I'd worry would short down the line.](hot-glue-top.png)
+
+I also added hot glue on all the small header pins sticking out the bottom of
+the board, as they could mean shorting 20V and GND if I ever placed this board
+down on a conductor.
+
+![Hot glue to insulate bottom exposed pins](hot-glue-bottom.png)
+
+And we got it!
+
+![Repaired board is now pulling 20V, lighting up both the 20V and 5V LED](fixed-board.png)
 
 ---
 
 # Programming the UI
+I wanted to start programming the UI in Python land, to get the overall flow of
+the UI settled before I debug it in firmware. 
+
+I see there to be four main views in our UI: 
+1. A steering page
+1. An audio page
+1. A settings page
+1. A home page, to access the other pages
+
+All pages (aside from home) link back to the home page. The functions of each
+page should be pretty self-explanatory. The steering page lets users touch to
+steer the direction of the beam. The audio page controls what audio we're
+playing over the speaker — is it a pure tone, microphone, or pre-music? The
+settings page I'm leaving pretty general for now, but I imagine having toggles
+like "Loop Audio?", "Volume Control" (relative fraction of braking on
+H-bridges), and other things that may come up.
+
+![Example of the Steering UI I envisioned](example-steering-ui.png)
+
+I gave Claude what I just told you, alongside additional information about icons
+and the image above, and it one-shot my vision precisely. I asked Claude to
+write this in `pygame` on a 240x320 display. I used `pygame` since it offers
+interactivity and display natively. This isn't anything that was suggesting in
+class, just a library I've used and liked before. 
+
+Here's a video of me touring the mock UI:
+![Touring the pygame
+UI](https://drive.google.com/file/d/1Izx_7RWpFgW25z20yljfYnUn-I2VQCB4/view?usp=drive_link)
+
+The UX philosophy is **simple** and **intuitive**. I'm not the first to preach
+these values, nor do I think I've executed on them to perfection here. But the
+reality is that the phased array is pretty simple, so I want the UI to reflect
+the same simplicity of functions. Everything is made large so it can be readable
+on the small display. 
 
 --- 
 

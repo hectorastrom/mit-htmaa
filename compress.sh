@@ -4,7 +4,7 @@
 shopt -s nullglob
 
 # Run before a commit to compress the images!
-QUALITY=90
+QUALITY=95
 
 # Glob patterns to skip, one per line (# comments allowed)
 ignore=()

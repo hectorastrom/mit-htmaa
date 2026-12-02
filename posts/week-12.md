@@ -154,10 +154,7 @@ Claude for myself (*we're building our trust*).
 Another small footprint adjustment I made was to the fab library
 `Module_XIAO_Generic_SocketSMD`. I modified the courtyard to protect only around
 the socket locations instead of all around the XIAO. This makes routing easier
-since I'll want to solder jumpers under the XIAO.
-
-![](xiao-courtyard.png "w=1/2")
-{{later Dec 1 | I wrestled with the right symbol + footprint combination for the
+since I'll want to solder jumpers under the XIAO.{{later Dec 1 | I wrestled with the right symbol + footprint combination for the
 ESP32-S3 for a while. In routing, I found that I wanted to put jumpers under the
 XIAO to keep everything compact. So I needed to swap from an SMD symbol to a DIP
 one. That meant the symbol had to lose all connections to the pads underneath
@@ -167,6 +164,8 @@ with through holes that would have worked, but the easiest option is to just use
 these alternating SMD sockets again to put the XIAO into. So that's what I ended
 up with in the end. Actually, I went back on this again... Thru hole will be
 easiest to align so I'll just stick with that and mill on a two-sided copper board.}}
+
+![](xiao-courtyard.png "w=1/2")
 
 ## KiCad Schematic
 The schematic consists of the following components:

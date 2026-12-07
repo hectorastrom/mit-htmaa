@@ -1,0 +1,92 @@
+---
+title: Week 13 - System Integration
+post-created: 2026-12-06
+post-updated: 2026-12-06
+source: 
+---
+{{hide}}
+![Description of final result](final-result)
+{{end hide}}
+
+The goal of this week was to work on system integration for our final projects.
+To me, that meant writing code to generate the `SYNC` and `CMD` signals from the
+source board -> the baby board ([week 9](week-9.md)), designing an enclosure for
+when the module arrives, and updating my final project documentation to be more
+chronological and up-to-date.
+
+{{hide}}
+### Peer highlights
+This section is meant to highlight some of the projects from this week that
+other students in the class made that I found to be *astonishing*. 
+
+1. 
+
+## Learnings
+{{end hide}}
+
+---
+
+# Source Board Signals
+While waiting for my final modules to arrive, I still want to do some work on
+the firmware driving my board. As described in my [final project
+page](final-project/index.md), the source board build [last week](week-12.md)
+generates the `SYNC` (beat of the drum) and `CMD` (steering direction) signals
+for all the downstream modules to consume. These are passed over 2.54mm headers
+that put each module flush against each other. At the moment, the [final
+modules](final-project/module-circuit.md) have not arrived (expecting them by
+Monday 12/7), so we can't directly program them. However, the [week
+9](week-9.md) baby board is downsized replica of the final module, using the
+same Pico W processor and H-bridge driving circuitry. Thus, we should be able to
+debug most of our firmware using this board. 
+
+One problem is that I modified the header pin ordering for the final module by
+adding an additional GND between `SYNC` and `CMD`.
+
+{{group w=1 | Source board output (left) vs. baby board socket input}}
+![](source-board-output.png)
+![](baby-board-input.png)
+{{end group}}
+
+> Note: the pin 3 "net" baby board input is a pre-Schottky 5V. Actually
+> remembering now that I forgot to solder this Schottky... Doing that first with
+> a 1N4001 since that's all we have in stock.
+
+To correct this, I used headers male -> female headers to reorder things. I
+didn't connect the second GND between `SYNC` and `CMD`. 
+
+![](female-header-connection.png)
+
+
+
+---
+
+# Enclosure Design
+
+---
+
+# Other work
+## Final project updates
+I (TODO:) updated my final project documentation to be easier to navigate. Last
+week in random review, I noticed that Neil had considerable difficulty tracking
+what had and hadn't been done with my project thus far, all because the final
+project tracking is split into multiple disconnected pages without information
+linking them to each other. The fact that I needed to be his sherpa in
+understanding my work made me realize that my final project tracking pages need
+desperately to be updated. In particular, I want to:
+1. Add pictures of final boards build, source board in week 12 and final module
+   in the subpage, to the main page of the final project
+1. Add a TOC or "map" that guides the reader to what subpages might be of
+   interest to them if they want to learn more about different parts of the
+   project.
+1. Update subpages, like the source board page, to reflect updated decisions
+   from newer weeks
+1. Cutting detail in my tracking page to be a single paragraph + image of what I
+   got done each week for final project. Some weeks will not have anything.
+    1. [Alexandre](https://pub.cba.mit.edu/863.26/alexandre.bismuth/index.html#final-project)
+       has a great final project progress page to take inspiration from 
+1. Remove note-to-self details I generated in my research, like the appendix in module circuit design page,
+   which are currently distractors not clearly labelled as "NOT WHAT I DID" 
+
+---
+
+# Artifacts

@@ -1,3 +1,9 @@
+# Flash with mpremote
+# Info:
+# - Upload a file to the board: mpremote cp main.py :
+# - Upload a whole folder: mpremote cp -r my_folder/ : (runs main.py)
+# - Run a local script without saving it to flash: mpremote run one-tx.py
+
 import rp2
 from machine import Pin
 import time

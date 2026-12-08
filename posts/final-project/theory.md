@@ -185,6 +185,11 @@ reason or a practicality reason (e.g. what people make?)
 
 ## Math
 
+## Attenuation
+[ISO standards](https://www.iso.org/standard/17426.html) report a 1.32dB/m
+attenuation in sound pressure level (volume) of 40kHz ultrasound in air. Thus
+over a distance of 4m we'd expect the volume to fall by about 1/2.
+
 ---
 
 # How Theory Shapes Our Design

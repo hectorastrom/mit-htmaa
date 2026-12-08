@@ -45,7 +45,7 @@ public:
 };
 
 LGFX lcd;
-#include "ui.hpp"   // uses `lcd`
+#include "ui.hpp"   // uses `lcd` - this is really the main file
 
 void setup() {
   delay(200);                 // let the display power up before we talk to it

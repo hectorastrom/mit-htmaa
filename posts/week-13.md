@@ -27,6 +27,7 @@ other students in the class made that I found to be *astonishing*.
 ---
 
 # Source Board Signals
+## Connecting Source Board to Baby Board
 While waiting for my final modules to arrive, I still want to do some work on
 the firmware driving my board. As described in my [final project
 page](final-project/index.md), the source board build [last week](week-12.md)
@@ -57,6 +58,49 @@ didn't connect the second GND between `SYNC` and `CMD`.
 ![](female-header-connection.png)
 
 
+### Investigation: Power Draw
+With this board now connected, I tested flashing `tune.py` from week 9 — the
+Python script that played Ode to Joy over the ultrasonic array — to the Pico W
+now powered by the 20V source board. It sounded great, and I was pleased to see
+that my wire count dropped from 2 to 1 and no longer depended on a variable
+power supply.
+
+I used a multifunction USB intermediate tester (which I'll just call the USB
+intermediate from heron) to confirm a 20V supply and measure power draw on this.
+While the variable PSU measured 0.06A on the baby board at 24V a few weeks ago,
+I was reading 0.08A while the tune was playing and 0.04A while off here. So I
+suppose this is just sampling at higher frequency than the PSU was. That puts my
+power draw at 1.6-1.8W while the tune is playing, and 0.8W when not. 
+
+Thus, our updated estimates for power draw of the modules is $1.8 \text{W} / 6 =
+0.3 \text{W}$ per H-bridge + transducer. Putting five in a column will probably
+not quite 5x this since we still only use one H-bridge, but we're considering
+worst case across the board here. Thus, when we scale to 120 transducers (24
+independently steerable channels / H-bridges), we expect to see $~36\text{W}$
+drawn with music. 
+
+I also ran the `all-six.py` program which just pumps a 50% duty cycle ultrasonic
+wave across all six channels (no amplitude modulation that results in sound).
+Given that this is higher duty cycle and a held note, we should expect to see
+higher wattage. And indeed, the power draw with this program is `2.2W`
+continuous. To hold this continuously across 120, we should expect to see $120
+\times (2.2\text{W} / 6) = 44 \text{W}$.
+
+I only bought a `45W` brick for this project, though if power becomes a limiting
+constraint I can also upgrade to my `96W` laptop charger. It's likely that the
+`20V` trigger will ask for the full `5A` capability of USB-PD, but for that
+we'll need a specialized E-Marker cable built for the current. By default, `60W`
+should be easy to obtain with the standard `3A` output. We'll address this later
+if it becomes a problem.
+
+## Signals Overview
+The `SYNC` signal is the beat of the drum that all modules sync to. The source
+board makes this signal from a combination of three parameters:
+1. The carrier frequency (constant 40kHz)
+1. The amplitude of the sound at each timestep
+1. The overall volume control 
+
+The complicated one is the amplitude of the sound. 
 
 ---
 

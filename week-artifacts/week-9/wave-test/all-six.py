@@ -1,3 +1,9 @@
+"""
+Blasts a 50% duty cycle 40kHz wave synced across all transducers, so this is
+inaudible. 
+"""
+
+
 import rp2
 from machine import Pin
 import time

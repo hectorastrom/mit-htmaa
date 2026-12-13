@@ -288,4 +288,33 @@ functional, and well within the means of JLCPCB to manufacture.
 {{end group}}
 
 ---
+
+# Assembly
+A couple weeks later (Dec 13) and it's time to assemble. 
+
+I'll admit that I was nervous to even start assembling and debugging these
+boards, given that my whole final project hinges on their working. But, my hand
+was forced when I realized that I had only two days left to build the whole
+final project, with nothing but the source board complete and module PCBs
+manufactured. I'm never one to be so careless with planning, but was totally
+caught off-guard when I realized I had 48 hours to do this project instead of
+the better part of a week.
+
+The step that needed to be completed first was the mounting of the H-bridges and
+caps, small components that'll need paste and hot air to be attached. While I
+had once dreamed of using a pick-and-place machine + stencil for this operation,
+it ended up being myself and a very unsteady hand.
+
+I began by meticulously dabbing paste in the required areas, then carefully
+descending the components into their places
+
+{{group w=1/2 | Applying solder paste and placing the components on top}}
+![](module-pasting)
+![](module-parts-on-paste)
+{{end group}}
+
+
+
+---
+
 [Back to final project home](final-project/index.md)

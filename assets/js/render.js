@@ -140,8 +140,8 @@ const tape = (src, layoutSeed = src) => {
 // Known up front from sizes.json (so the frame never flips and shifts the page),
 // with the onload check as a fallback for images added since compress.zsh last ran.
 const imgSizes = await (window.imgSizes ?? {});
-// Sub-pages (final-project/circuit) share their folder's image directory
-const imgDir = slug.split("/")[0];
+// each page has its own image folder: week-1 -> assets/img/week-1/, final-project/modules -> assets/img/final-project/modules/
+const imgDir = slug;
 const isSvg = (href) => /\.svg$/i.test(href);
 // SVGs are never compressed, so point straight at them; everything else tries .webp first
 const imgSrc = (href) => isSvg(href) ? `assets/img/${imgDir}/${href}` : `assets/img/${imgDir}/${href.split(".")[0]}.webp`;

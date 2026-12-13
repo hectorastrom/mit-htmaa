@@ -93,7 +93,7 @@ if [[ -f assets/img/sizes.json ]]; then
 fi
 
 sizes=() measured=0
-for f in assets/img/*/*.webp; do
+shopt -s globstar; for f in assets/img/**/*.webp; do
   [[ $f == assets/img/frames/* ]] && continue
   
   # Mimic nested zsh manipulation

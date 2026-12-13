@@ -54,7 +54,7 @@ if [[ -f assets/img/sizes.json ]]; then
 fi
 
 sizes=() measured=0
-for f in assets/img/*/*.webp(N); do
+for f in assets/img/**/*.webp(N); do
   [[ $f == assets/img/frames/* ]] && continue
   key=${${f#assets/img/}:r}
   if [[ ${known[$key]} != *\"* || ${changed[(Ie)$f]} -gt 0 ]]; then

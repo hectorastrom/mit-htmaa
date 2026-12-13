@@ -13,7 +13,7 @@ Wondering where to look first? Here's a map! Hover over each section for links
 to the relevant pages. 
 {{start HTML}}
 <div class="treasure-map">
-<img src="assets/img/final-project/treasure-map.webp" onerror="this.onerror=null;this.src='posts/final-project/treasure-map.png'" alt="Treasure map of the project">
+<img src="assets/img/final-project/index/treasure-map.webp" onerror="this.onerror=null;this.src='posts/final-project/treasure-map.png'" alt="Treasure map of the project">
 <div class="spot" style="left:35%;top:68%;width:27%;height:30%"><span class="spot-cap"><b>Circuit Island</b>The source board and module circuits.<a href="weekly.html?post=final-project/source-board">Source board</a><a href="weekly.html?post=final-project/modules">Module design</a></span></div>
 <div class="spot" style="left:4.5%;top:67%;width:26%;height:25%"><span class="spot-cap"><b>Theory Ville</b>Phased arrays, interference, and non-linear acoustics.<a href="weekly.html?post=final-project/theory">Theory</a></span></div>
 <div class="spot" style="left:67%;top:14%;width:27%;height:35%"><span class="spot-cap"><b>CAD Clipper</b>Enclosure and mechanical design.<a href="weekly.html?post=final-project/design">Design</a></span></div>

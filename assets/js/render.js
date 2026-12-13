@@ -497,7 +497,7 @@ marked.use({
 // Mark post links (rendered below) so CSS can give them a block highlight
 const markPostLinks = () =>
   document
-    .querySelectorAll('#post-body a[href^="weekly.html?post="]')
+    .querySelectorAll('#post-body a[href^="weekly.html?post="]:not(.spot-cap a)')
     .forEach((a) => a.classList.add("post-link"));
 
 // ===== Raw HTML + Fusion embeds, then render =================================

@@ -1,7 +1,7 @@
 ---
 title: Final Project - Source Board
 post-created: 2026-11-12
-post-updated: 2026-11-23
+post-updated: 2026-12-12
 ---
 
 # Overview
@@ -22,10 +22,24 @@ If you don't care to hear my thoughts about tradeoffs, then just read the
 sections of the final design: we use a [touchscreen](#touchscreens) to steer XZ, an [adjustable stand](#adjustable-stand)
 to angle Y, and a [USB-C PD trigger](#sourcing-power) to power our boards. 
 
+
+![From week 12: the steering UI running on the touchscreen of the source board](https://drive.google.com/file/d/1ZDPAGut1p4tgyMtx_nZP_nYuQI7x4pWJ/view?usp=drive_link)
+
 ---
+
+# Building the Source Board
+
+For complete documentation on my process building the source board, visit the
+[week 12 page](week-12.md).
+
+---
+
 
 # Steering UI
 ![The steering axes of our array](steering-axes.png)
+
+For the steering UI, we decided to use an [LCD touchscreen](#touchscreens). The
+following is some insight into the thought process that got us there. 
 
 ## XZ Steering
 The section concerns user interfaces to input the XZ target position of the
@@ -346,6 +360,11 @@ easy to mount on a board.
 > converter *bucks* the voltage down to a lower level. A boost converter
 > *boosts* it up. And a buck boost is capable of doing both. 
 
-Finally, the lab has many SMD Schottky diodes I can use. Here's [one](https://www.digikey.com/en/products/detail/comchip-technology/CDBM1100-G/2021250) I planned to
-use in week 9. 
+Finally, --the lab has many SMD Schottky diodes I can use. Here's
+[one](https://www.digikey.com/en/products/detail/comchip-technology/CDBM1100-G/2021250)
+I planned to
+use in week 9.-- {{later Dec 12 |
+Actually, EDS had **no** SMD Schottkys. I opt for
+[1N4001](https://www.digikey.com/en/products/detail/diotec-semiconductor/1N4001/13164614?gad_campaignid=20228387720&gbraid=0AAAAADrbLljQPdUa07-HfRpiuzUARbFNd)
+thru-hole diodes, soldered onto the surface, in the module and source board.}}
 

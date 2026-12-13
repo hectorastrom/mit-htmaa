@@ -1,18 +1,18 @@
-# Moves draft images from posts/ (and posts/<slug>/) into assets/img/<post-slug>/ for the post being
-# edited, so compress.zsh can pick them up. Runs from the pre-commit hook.
-# One edited post -> images go there. Several -> asks which one (via /dev/tty).
-# While drafting, render.js falls back to posts/<name>.<ext> for missing assets.
+# Moves draft images from posts/ into assets/img/<page-slug>/ for the post being edited,
+# so compress.zsh can pick them up. Runs from the pre-commit hook.
+# Every page has its own image folder: week-1 -> assets/img/week-1/,
+# final-project/modules -> assets/img/final-project/modules/.
+#   posts/x.png              -> top-level post being edited (asks if several)
+#   posts/<folder>/x.png     -> sub-page of <folder> being edited (asks if several)
+#   posts/<folder>/<page>/x.png -> assets/img/<folder>/<page>/ automatically
+# While drafting, render.js falls back to the draft copy in posts/ for missing assets.
 exts='(png|PNG|jpg|JPG|jpeg|JPEG|svg|SVG|gif|GIF|webp|WEBP|heic|HEIC|tif|tiff)'
 
-# Images in a post's own folder (posts/<slug>/x.png) go to assets/img/<slug>/
-# automatically, no prompt needed since the folder names the post.
-subimgs=(${(f)"$(git -c core.quotepath=off ls-files -co --exclude-standard -- posts | grep -E "^posts/[^/]+/[^/]+\.${exts}\$")"})
-for f in $subimgs; do
-  [[ -f $f ]] || continue
-  target=assets/img/${${f:h}:t}/${f:t}
+move_img() {  # file dest-dir
+  local f=$1 target=$2/${1:t}
   if [[ -e $target ]]; then
     echo "skip $f ($target already exists)"
-    continue
+    return
   fi
   mkdir -p ${target:h}
   if git ls-files --error-unmatch -- "$f" >/dev/null 2>&1; then
@@ -21,10 +21,17 @@ for f in $subimgs; do
     mv -- "$f" "$target"
   fi
   echo "moved $f -> $target"
-done
+}
 
-imgs=(${(f)"$(git -c core.quotepath=off ls-files -co --exclude-standard -- posts | grep -E "^posts/[^/]+\.${exts}\$")"})
-(( ${#imgs} )) || exit 0
+# all draft images under posts/
+allimgs=(${(f)"$(git -c core.quotepath=off ls-files -co --exclude-standard -- posts | grep -E "\.${exts}\$")"})
+(( ${#allimgs} )) || exit 0
+
+# Images already in a per-page folder (posts/<folder>/<page>/x.png): no prompt needed
+for f in $allimgs; do
+  [[ -f $f ]] || continue
+  [[ ${f:h} == posts/*/* ]] && move_img $f assets/img/${${f:h}#posts/}
+done
 
 # Posts with staged or unstaged edits (template/guide aren't posts)
 edited=(${(f)"$(
@@ -32,39 +39,35 @@ edited=(${(f)"$(
   git -c core.quotepath=off diff --name-only --diff-filter=AMR -- 'posts/*.md'
   git -c core.quotepath=off ls-files -o --exclude-standard -- 'posts/*.md'
 )"})
-slugs=(${(u)${${edited:t:r}:#template}})
+edited=(${(u)edited:#posts/template.md})
 
-if (( ${#slugs} == 0 )); then
-  echo "posts/ has images but no edited post; leaving them in place:"
-  print -l -- "  "$imgs
-  exit 0
-elif (( ${#slugs} == 1 )); then
-  dest=$slugs[1]
-else
-  [[ -r /dev/tty ]] || { echo "Images in posts/ and several posts edited, but no terminal to ask; leaving them."; exit 0; }
-  echo "\nImages in posts/ to move into assets/img/:"
-  print -l -- "  "$imgs
-  echo "\nMultiple posts edited. Move them to:"
-  i=1; for s in $slugs; do echo "  $i) $s"; (( i++ )); done
-  echo "  s) skip (leave in posts/)"
-  while true; do
-    read -r "?Choice: " ans < /dev/tty
-    [[ $ans == s ]] && exit 0
-    [[ $ans == <-> ]] && (( ans >= 1 && ans <= ${#slugs} )) && { dest=$slugs[ans]; break; }
-  done
-fi
-
-mkdir -p assets/img/$dest
-for f in $imgs; do
-  target=assets/img/$dest/${f:t}
-  if [[ -e $target ]]; then
-    echo "skip $f ($target already exists)"
+# Remaining loose images, grouped by the folder they sit in (posts or posts/<folder>)
+dirs=(${(u)${(f)"$(for f in $allimgs; do [[ -f $f && ${f:h} != posts/*/* ]] && echo ${f:h}; done)"}})
+for d in $dirs; do
+  imgs=(${(f)"$(for f in $allimgs; do [[ -f $f && ${f:h} == $d ]] && echo $f; done)"})
+  # slugs of edited posts living in this same folder
+  slugs=(${${${(M)edited:#$d/*.md}#posts/}%.md})
+  slugs=(${slugs:#*/*/*})
+  if (( ${#slugs} == 0 )); then
+    echo "$d has images but no edited post; leaving them in place:"
+    print -l -- "  "$imgs
     continue
-  fi
-  if git ls-files --error-unmatch -- "$f" >/dev/null 2>&1; then
-    git mv -- "$f" "$target"
+  elif (( ${#slugs} == 1 )); then
+    dest=$slugs[1]
   else
-    mv -- "$f" "$target"
+    [[ -r /dev/tty ]] || { echo "Images in $d and several posts edited, but no terminal to ask; leaving them."; continue; }
+    echo "\nImages in $d to move into assets/img/:"
+    print -l -- "  "$imgs
+    echo "\nMultiple posts edited. Move them to:"
+    i=1; for s in $slugs; do echo "  $i) $s"; (( i++ )); done
+    echo "  s) skip (leave in place)"
+    dest=
+    while true; do
+      read -r "?Choice: " ans < /dev/tty
+      [[ $ans == s ]] && break
+      [[ $ans == <-> ]] && (( ans >= 1 && ans <= ${#slugs} )) && { dest=$slugs[ans]; break; }
+    done
+    [[ -n $dest ]] || continue
   fi
-  echo "moved $f -> $target"
+  for f in $imgs; do move_img $f assets/img/$dest; done
 done

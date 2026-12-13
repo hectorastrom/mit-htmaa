@@ -149,11 +149,11 @@ const imgSrc = (href) => isSvg(href) ? `assets/img/${imgDir}/${href}` : `assets/
 // in the markdown, or png/jpg/jpeg/svg when none was written. Last resort: the draft
 // copy in posts/ or posts/<folder>/ (the pre-commit hook moves those into assets/img/<slug>/).
 const imgFallbacks = (href) => {
-  if (isSvg(href)) return [`posts/${href}`, `posts/${imgDir}/${href}`];
+  if (isSvg(href)) return [`posts/${href}`, `posts/${imgDir}/${href}`, `posts/${slug.split("/").slice(0, -1).join("/")}/${href}`];
   const name = href.split(".")[0];
   const ext = href.includes(".") ? href.split(".").pop().toLowerCase() : "";
   const exts = ext && ext !== "webp" ? [ext] : ["png", "jpg", "jpeg", "svg"];
-  return [`assets/img/${imgDir}/${name}`, `posts/${name}`, `posts/${imgDir}/${name}`].flatMap((b) => exts.map((e) => `${b}.${e}`));
+  return [`assets/img/${imgDir}/${name}`, `posts/${name}`, `posts/${imgDir}/${name}`, `posts/${slug.split("/").slice(0, -1).join("/")}/${name}`].flatMap((b) => exts.map((e) => `${b}.${e}`));
 };
 const onImgError =
   "const f=(this.dataset.fb||'').split('|').filter(Boolean);" +

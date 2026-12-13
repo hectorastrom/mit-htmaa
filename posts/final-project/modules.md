@@ -350,6 +350,7 @@ tricks, like using the board as a back plate, or
 
 I'll return to solder the remaining transducers if things go well in the next
 step. 
+
 ---
 # Debugging
 

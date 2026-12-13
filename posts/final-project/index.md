@@ -7,12 +7,7 @@ post-updated: 2026-12-12
 > final project, and is continuously a work in progress. Check back over the
 > semester to see how the page fleshes out.
 
-# Overview
-
-![Abstract system diagram, depicting the links from UI -> source board ->
-modules](system-diagram.png)
-
-## Map
+# Map
 
 Wondering where to look first? Here's a map! Hover over each section for links
 to the relevant pages. 
@@ -27,9 +22,12 @@ to the relevant pages.
 </div>
 {{end HTML}}
 
-If you want to learn about the circuits inside the phased array, read about the
-[module](final-project/modules) and [source board](final-project/source-board)
-inside. 
+---
+
+# Overview
+
+![Abstract system diagram, depicting the links from UI -> source board ->
+modules](system-diagram.png)
 
 ## Description
 For my HTMAA final project, I will be building a "sound laser," capable
@@ -42,16 +40,17 @@ two separated by <50cm. There are two main parts to this project:
 ## System Overview
 The system is a **source board** plus one or more identical **modules**.
 
-- **Source board**: joystick + OLED for steering, and the power conversion (PD
-  or barrel jack to `VM` and `5V`). It generates the shared sync line and the
+- **Source board**: LCD touchscreen for steering and the power conversion (PD
+  or barrel jack to `VM` and `5V`). Also generates the shared `SYNC` line and the
   steering command.
-- **Module**: two boards stacked on standoffs and linked by headers.
-    - *Control board*: a Pico W, flashed with the module's identity.
-    - *Transmitter board*: H-bridges and the transducers. Each module is 5 rows
-      (sharing a signal) x 10 channel columns.
+- **Module**: drives and assigns phase shifts to transducers. Composed of a Pico
+  W (lots of GPIOs) flashed with the module's identity, 12 H-bridges and 60 transducers. Each module is 5 rows
+      x 12 channel columns.
 
-![A module is a control board driving the H-bridges and transducers on a
-transmitter board](module-system-design.png)
+{{group w=1 | Source board next to a single module (3D render)}}
+![](source-board-face)
+![](3d-module-back)
+{{end group}}
 
 Modules chain to each other, and the first one connects to the source, with five
 lines: `VM`, `5V`, `GND`, `CMD`, `SYNC`.

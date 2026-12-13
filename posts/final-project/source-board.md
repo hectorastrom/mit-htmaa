@@ -3,6 +3,7 @@ title: Final Project - Source Board
 post-created: 2026-11-12
 post-updated: 2026-12-12
 ---
+> See the [project map](final-project/index.md#map) to see how it all comes together.
 
 # Overview
 This page describes the **source** board that controls high level instructions
@@ -368,3 +369,5 @@ Actually, EDS had **no** SMD Schottkys. I opt for
 [1N4001](https://www.digikey.com/en/products/detail/diotec-semiconductor/1N4001/13164614?gad_campaignid=20228387720&gbraid=0AAAAADrbLljQPdUa07-HfRpiuzUARbFNd)
 thru-hole diodes, soldered onto the surface, in the module and source board.}}
 
+---
+[Back to final project home](final-project/index.md)

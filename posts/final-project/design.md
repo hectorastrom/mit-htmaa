@@ -3,6 +3,8 @@ title: Final Project - Physical Design
 post-created: 2026-10-19
 post-updated: 2026-11-03
 ---
+> See the [project map](final-project/index.md#map) to see how it all comes together.
+
 # Design
 
 ## 3D Mock
@@ -61,3 +63,6 @@ symmetrically out across an orthogonal set of hexagon normals.
 A $9$ symmetric quantity ($4$ hexagons out each direction from center) produces $n=(9-1)/2 + 1$ hexagons along each face. To
 reach $n=7$, we thus need $7=(x-1)/2 \to x=15$. The distance must be scaled to
 $\texttt{tx\_rad} * (x-1)$, discounting the center hexagon.
+
+---
+[Back to final project home](final-project/index.md)

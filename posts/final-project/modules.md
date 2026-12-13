@@ -3,6 +3,8 @@ title: Final Project - Modules
 post-created: 2026-10-31
 post-updated: 2026-12-12
 ---
+> See the [project map](final-project/index.md#map) to see how it all comes together.
+
 # Ultrasonic Phased Array Module
 This page describes the circuit theory, parts, and design for the ultrasonic
 phased array **module**. As a reminder, the overall system is a composition of a
@@ -284,3 +286,6 @@ functional, and well within the means of JLCPCB to manufacture.
 ![](final-module-F_Cu.svg)
 ![](final-module-B_Cu.svg)
 {{end group}}
+
+---
+[Back to final project home](final-project/index.md)

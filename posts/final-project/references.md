@@ -3,6 +3,8 @@ title: Final Project - References
 post-created: 2026-09-26
 post-updated: 2026-11-03
 ---
+> See the [project map](final-project/index.md#map) to see how it all comes together.
+
 # References
 ### Inspiration
 1. [Blog: Cornell 2012 Phased Array Speaker System](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/tcj26_ecs227/tcj26_ecs227/index.html)
@@ -57,3 +59,6 @@ with phase shifts...
    H-bridge drivers - $1.69 * 61 
 1. [XIAO RP2040](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) - $4
    × 1
+
+---
+[Back to final project home](final-project/index.md)

@@ -313,6 +313,133 @@ descending the components into their places
 ![](module-parts-on-paste)
 {{end group}}
 
+We reflowed this paste at 310°C with low speed on the air. It took about 30s for
+the first H-bridge + caps to reflow, and each subsequent one took only a couple
+seconds as the board got up to heat. 
+
+![Reflowing the
+bridges](https://drive.google.com/file/d/1Ye_6e50e_25aDxunohbISmgIsNyIO6Hc/view?usp=drive_link)
+
+The next step was to solder on at least 12 transducers. I ended up doing more as
+it's easier to do things in bulk, and I hope I won't regret it in case I fry
+this board (foreshadowing?). 
+
+I used another of my PCBs as a back plate to support the transducers as I turned
+the board to solder the back. 
+
+{{group w=1/2 | Using another PCB as the back plate so transducers don't fall
+out when I flip them over (left). Soldering the transducer legs.}}
+![](board-back-plate.HEIC)
+![](solder-transducer.HEIC)
+{{end group}}
+
+With those complete, I added the bulk cap, a trimmed 1N4001 diode, and the
+header legs for my Pico W. 
+
+I checked electric connections with the following procedure:
+1. Probe for any VM + GND shorts
+1. Probe for any GND -> all other legs (that are not GND) shorts 
+1. Probe for any VM -> all other legs (that are not VM) shorts
+1. Probe for shorts on adjacent leg pairs
+
+With these stages completing inspection, I felt relatively confident to bring
+this board to debugging. 
+
+In total, (mostly complete) **assembly of this first board took 2.25 hours.** Little
+tricks, like using the board as a back plate, or 
+
+I'll return to solder the remaining transducers if things go well in the next
+step. 
+---
+# Debugging
+
+Debugging is another scary part of it all, since this is the part where things **don't
+work**. The first thing I did was just to plug the Pico in and flash the [uf2
+firmware](https://micropython.org/download/RPI_PICO_W/). I flashed my `blank.py`
+blinking light program from week 9, and was very jolly to see the light, indeed,
+blink. 
+
+![Blinking light
+program](https://drive.google.com/file/d/1K8Ghm9Mnx-SSUr12puyfXGsTAqPD0hQy/view?usp=drive_link)
+
+The next step, a big step, was to plug in my source board to supply 20V to the
+module. The test here is whether anything explodes when 20V comes rushing in. If
+things are going as planned, we want to hear or see **anything**.
+
+Thankfully, that too *did not explode*. 
+
+![Nothing exploded when we supplied 20V from the source
+board](https://drive.google.com/file/d/1pV_SyqvVA6kAXF9pIAPShCWN2bpQQ86u/view?usp=drive_link)
+
+Phew... Next step is to see if these transducers can do anything. For that, I
+had Claude extend the program from week-9 that played a tune to just play a
+single note across each channel individually. The program can be found
+[here](ROOT/code/module-tests/all-12-tone.py). We flashed this program with
+`mpremote run all-12-tone.py`. 
+
+Even when just plugged into MicroUSB power (5V) on the Pico W, we were hearing faint
+buzzing independently per channel. So it seemed like each channel was working,
+but I'm very confused why we'd *hear **anything*** with only 3V3 power engaged
+when VM is what powers all H-bridges? The best hypothesis is back-powering from
+the VREF pin on the bridges which somehow supplies charge to the floating VM rail.
+
+I then plugged in the source board to bring us up to 20V power to the bridges.
+And when I did so I observed something **very strange**. When I power with 20V,
+channel 7 plays louder than the past 7 channels, then 8 plays even louder, than 9 a
+little quieter, and quieter yet until 11. It's like there's this **bump** in volume starting at
+channel 7. It's **super** bizarre. 
+
+I probed around for power, first measuring that we were indeed getting `19.8V`
+to VM against GND, and `4.9V` to Schottky entrance. That dropped to `4.1V` at
+VSYS, which should still be fine for the Pico W (it can power itself anywhere
+from 1.8V -> 5.5V on VSYS). Strangely, I only measured `0.9V` at the `3V3` pin,
+which meant something was wrong. I ignored this for now.
+
+Trying to debug the abnormal channel 7 (or rather, abnormal channel 1-6 + 8-11)
+behavior, I probed the voltage across the bypass caps next to each bridge. The
+point of doing so was to see that each bridge was indeed getting the full `20V`,
+since we knew that channel 7 must be. Everything seemed good, aside from U14
+(CH10) seeing around 0V (short?). I kept going around to each bridge, until
+suddenly **sparks flew**. I had shorted VM and GND at the cap next to channel 8.
+Right after this shorted, I watched the USB intermediate restart, and bug out
+requesting only 3V. I tried to unplug everything as quick as I could, but it was
+at least 5 seconds until I got the main power out to the source board. 
+
+I then did the even dumber thing of immediately plugging things back in,
+figuring that "once the sparks were gone all should be good". Of course, sparks
+like that can fry many components or even melt together traces, so this was not
+a good idea. In doing this I realized I could not longer see the Pico W as a
+board to flash in `mpremote`. Conclusion: the Pico W got totally fried. 
+
+So I went ahead and replaced it, paying my respects to the brave astronaut who dared
+go through round 1 debugging. 
+
+It's unclear exactly what I should do next, considering how many things could
+have been killed from that short, but I plan to go through the following
+debugging checklist:
+1. Inspect KiCad for problems with my layout that could have caused this
+
+All without Pico plugged in:
+1. Verify there are no shorts between 3V3, VSYS, VM, or GND by measuring the
+   resistance between each pair
+1. Inject current-limited (maybe 100mA) 1V to 3V3 net (VREF) and see if any
+   bridges get hot
+1. With board again plugged in, measure VM directly on the H-bridge. Use the GND
+   pin opposite the VM pin to minimize the chance of shorts between probe tips
+
+### KiCad
+The KiCad inspection did bear some fruit. In particular, it looks like U14
+(CH10) which didn't show 20V across the cap has a faulty connection to it. This
+passes design checks, but could be disconnected internally.
+
+![Fragile connection between U14 bridge and its bypass
+cap](u14-disconnected-to-cap.png)
+
+Not having a bypass cap won't kill a board, as there are more caps around to
+source, but it's a shame to see. 
+
+---
+For documentation on the programming of the modules, visit [the firmware section](firmware.md).
 
 
 ---

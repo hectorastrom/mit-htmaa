@@ -428,7 +428,7 @@ All without Pico plugged in:
 1. With board again plugged in, measure VM directly on the H-bridge. Use the GND
    pin opposite the VM pin to minimize the chance of shorts between probe tips
 
-### KiCad
+**KiCad**
 The KiCad inspection did bear some fruit. In particular, it looks like U14
 (CH10) which didn't show 20V across the cap has a faulty connection to it. This
 passes design checks, but could be disconnected internally.
@@ -438,6 +438,29 @@ cap](u14-disconnected-to-cap.png)
 
 Not having a bypass cap won't kill a board, as there are more caps around to
 source, but it's a shame to see. 
+
+**Electrical Probing**
+No shorts between my power sources. I **honestly think** the biggest problem
+with my previous tests was that the **Pico wasn't fully plugged in**. I didn't
+realize the magnitude of force needed to push these headers together, so it's
+very possible the Pico was just resting on top of the metal contacts leading to
+unstable contacts.
+
+I read about 50 Ohm resistance between all VM and GND pairs directly on the
+bridge.
+
+Hooking this up to a PSU, I limited to 9V and 5mA to begin with. It only pulled
+2V and no current when I engaged the PSU, but this was just because the current
+limit was too low for it to ask for anything. When I raised the current limit
+past 30mA, I started to hear sound again. I brought this up all the way to 15V
+35mA, where I heard clear sounds from most channels. This time around, I heard
+something from all channels, with 4 being a little quiet and **7 and 9 making no
+noise at all**. This makes me suspect that I fried 7 and 9 in the short. There
+is no straightforward way to replace these bridges, as hot air to remove might
+damage / remove neighboring components. Though it might not, as well. I'll leave
+it as an option to replace these two, but with the majority fo the channels
+working I figure I should cut my losses and proceed with this board. I'll make
+another module before demo day that might have all functioning channels as well.
 
 ---
 For documentation on the programming of the modules, visit [the firmware section](firmware.md).

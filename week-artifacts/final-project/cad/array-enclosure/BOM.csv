@@ -1,0 +1,23 @@
+Item,Qty,Specification,Allocation
+Module,2,60 x 148.5 PCB and 60 cans each,Flush contact at 60 pitch
+Controller,1,86 x 70 PCB,Screen and installed hardware to check
+Acrylic,1,PMMA 4.216 mm measured (4.6228 mm CAD) 530 x 220 minimum layout plus separate coupon,One combined DXF or six individual pieces
+Base,1,184 x 200,cut
+Back,1,139.6 x 170,cut
+Side,2,56.123 x 191 incl ear,cut
+Link,2,14 x 102 with centers 88 apart,cut
+Screw beam,2,PETG 140 x 18 x 22,mount
+Center clip,2,PETG 20 x 14.8 x 4.4,mount
+Spacer,4,PETG 7 x 6 x 5,mount
+Clevis,4,PETG 22 x 32 x 24 with 5.25 slot,2 back + 2 base
+Track,2,PETG 14.25 x 87.614 x 23 with 5.25 slot,base
+Tray,1,PETG 92 x 76 x 10,controller
+M3 short heat-set insert,36,3 mm long and about 5 mm OD with 4.2 mm grip hole,20 in beams + 8 clevis + 4 tracks + 4 tray
+M3 x 8,32,Button head max diameter 6 height 2,6 back to beams + 8 sides + 8 clevis + 4 tracks + 4 tray + 2 clips
+M3 x 12,4,Button head diameter 5.6 modeled,Outer corners through spacers
+M3 x 20,6,Button head bolt,2 base pivots + 2 upper pivots + 2 track locks
+M3 nylon insert locknut,6,5.5 AF height up to 4.1,One per pivot or track lock
+M2 x 6,3,Pan head thread-forming for plastic with 1.75 mm pilot,Controller
+Feet,4,Self adhesive rubber diameter 12 height 5,Base
+Harness,1,Matched to actual headers with slack,Outboard connector around side to controller
+Cable anchor,1,Adhesive strain relief sized for harness,Rear outside controller

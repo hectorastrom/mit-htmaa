@@ -14,7 +14,7 @@ to the relevant pages.
 {{start HTML}}
 <div class="treasure-map">
 <img src="assets/img/final-project/index/treasure-map.webp" onerror="this.onerror=null;this.src='posts/final-project/treasure-map.png'" alt="Treasure map of the project">
-<div class="spot" style="left:35%;top:68%;width:27%;height:30%"><span class="spot-cap"><b>Circuit Island</b>The source board and module circuits.<a href="weekly.html?post=final-project/source-board">Source board</a><a href="weekly.html?post=final-project/modules">Module design</a></span></div>
+<div class="spot" style="left:35%;top:68%;width:27%;height:30%"><span class="spot-cap"><b>Circuit Island</b>The source board and module circuits.<a href="weekly.html?post=final-project/source-board">Source board</a><a href="weekly.html?post=final-project/modules">Module design</a><a href="weekly.html?post=final-project/integration">Integration</a></span></div>
 <div class="spot" style="left:4.5%;top:67%;width:26%;height:25%"><span class="spot-cap"><b>Theory Ville</b>Phased arrays, interference, and non-linear acoustics.<a href="weekly.html?post=final-project/theory">Theory</a></span></div>
 <div class="spot" style="left:67%;top:14%;width:27%;height:35%"><span class="spot-cap"><b>CAD Clipper</b>Enclosure and mechanical design.<a href="weekly.html?post=final-project/design">Design</a></span></div>
 <div class="spot" style="left:68%;top:70%;width:28.5%;height:26%"><span class="spot-cap"><b>Firmware Wrecks</b>Pico PIO syncing, delay math, and the code that drives it.<a href="weekly.html?post=final-project/firmware">Firmware</a></span></div>
@@ -85,6 +85,67 @@ Small caveat: because we're replaying sound over ultrasound, operating inside th
 of non-linear acoustics, we don't directly map `.wav` amplitude -> PWM duty
 cycle (there is additional equalization and a square root), however the
 utility of duty cycle variation still stands.  
+
+---
+
+# FAQ
+What does it do?
+    - The sound laser steers a tight ultrasonic beam to the direction specified
+    on a touchscreen. This ultrasonic beam uses Square Root Amplitude Modulation
+    preprocessing to replay arbitrary, audible sounds.
+Who's done what beforehand?
+    - Joseph Pompei out of the media lab is a pioneer of non-linear acoustics,
+    and synthesized vast theory surrounding parameteric speakers (speakers that
+    operate in ultrasonic frequencies) as well as ultrasonic phased arrays.
+    The main precedent for a constructed ultrasonic phased array resembling the
+    design of my own is [Lucy
+    Fauth](https://hackaday.io/project/159467-open-source-ultrasonic-phased-array).
+    However ultrasonic phased arrays are used commercially, often with
+    nanofabricated CMUT transducers or small diced piezo dies, for medical
+    imaging and brain computer interfaces. 
+What sources did you use?
+    - A complete list of my references and similar work can be found in [the
+    references page](references.md)
+What did you design?
+    - I designed a modular ultrasonic phased array, consisting of a source board —
+    a touchscreen UI for steering the beam and memory for storing and
+    replaying audible sounds — and one or more modules — boards to compute phase
+    shifts and drive each transducer. I also designed the enclosure. Everything
+    was assembled by hand. 
+What materials and components were used?
+    - A complete BOM for a module can be found in [the module
+    page](modules.md#bom). TODO: add BOM to source board page and mechanical
+    design page. 
+Where did they come from?
+    - Materials were available in the MIT EECS EDS (Electronic Design Studio) or
+    otherwise ordered from digikey and Alibaba. Notably, the transducers
+    were ordered in bulk from Alibaba, and the module PCBs were fabricated by
+    JLCPCB.
+How much did they cost?
+    - Please refer to the BOM of each part in [module](modules.md#bom), TODO:
+    other BOMs
+What parts and systems were made?
+    - All boards were designed by myself, and the source PCB was fabricated in
+    EDS out of a single piece of FR1-Cu stock. The module PCBs were made by
+    JLCPCB. All components used are stock and widely available, just assembled
+    in interesting ways. 
+What tools and processes were used?
+    - Milling for creating boards, soldering + reflow for mounting components,
+    laser cutting acrylic for the enclosure design, 3D printing for the
+    adjustable stand on the enclosure, and embedded programming of each device.
+What questions were answered?
+    - What is the quality of sound that can be played over ultrasound using
+    off-the-shelf 10mm transducers? How precise can an ultrasound beam become
+    from 24 independent channels, placed at a 5mm pitch, stacked into 5 rows?
+    Can a phased array be controlled entirely using $4 microcontrollers, or do
+    the speed requirements demand an FPGA? 
+What worked? What didn't?
+How was it evaluated?
+What are the implications?
+    - First ever reproducible and modular design of a phased array that anyone
+    with maker shop access can build. Contrast to prior designs which require
+    specialized components or processes. 
+
 
 ---
 

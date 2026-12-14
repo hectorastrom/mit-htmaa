@@ -428,6 +428,18 @@ const later = {
 };
 marked.use({ extensions: [later] });
 
+// Repo path helpers. ROOT/ = this post's code folder (week-artifacts/<week-or-project>/, where
+// final-project/* posts share week-artifacts/final-project/). ARTIFACTS/ = week-artifacts/ itself,
+// for linking into other weeks: ARTIFACTS/week-9/wave-test/blank.py
+const artifactDir = slug.split("/")[0];
+const resolveArtifact = (href, full) => {
+  const base = full ? "https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/" : "week-artifacts/";
+  href = href.replace(/^\//, "");
+  if (href.startsWith("ROOT/")) return `${base}${artifactDir}/${href.slice(5)}`;
+  if (href.startsWith("ARTIFACTS/")) return base + href.slice(10);
+  return null;
+};
+
 // ===== Downloads: {{downloads}} =============================================
 
 // Row of rounded download buttons, one per markdown link:
@@ -462,7 +474,7 @@ const downloads = {
     if (!m) return;
     const items = [...m[1].matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)].map(([, label, href]) => ({
       label,
-      href: href.startsWith("ROOT/") ? `week-artifacts/${slug}/${href.slice(5)}` : href,
+      href: resolveArtifact(href, false) ?? href,
     }));
     return { type: "downloads", raw: m[0], items };
   },
@@ -479,13 +491,13 @@ marked.use({ extensions: [downloads] });
 
 // ===== ROOT/ code links + .md post links ====================================
 
-// Links into this post's code folder: [main](ROOT/fluid-sim/src/main.cpp)
+// Links into this post's code folder: [main](ROOT/fluid-sim/src/main.cpp), or another week's:
+// [blank.py](ARTIFACTS/week-9/wave-test/blank.py)
 // -> https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/<slug>/fluid-sim/src/main.cpp
-const codeRoot = `https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/${slug}/`;
 marked.use({
   walkTokens(token) {
-    if (token.type === "link" && token.href.startsWith("ROOT/"))
-      token.href = codeRoot + token.href.slice(5);
+    if (token.type === "link" && resolveArtifact(token.href, true))
+      token.href = resolveArtifact(token.href, true);
     // Links to other posts: [week 1](week-1.md#cad) -> weekly.html?post=week-1#cad
     else if (token.type === "link") {
       const m = token.href.match(/^(?:\.\/)?(?:posts\/)?([\w/-]+)\.md(#.*)?$/);

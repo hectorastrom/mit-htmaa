@@ -253,7 +253,7 @@ for c, u in enumerate(COLS):
 interlaced pattern we'd decided upon](script-placed-cans.png)
 
 The script is available for reuse
-[here](/ROOT/kicad/final-module/place-cans.py). 
+[here](ROOT/kicad/final-module/place-cans.py). 
 
 ![Pre-routed components in correct positions. I will move the front-side Pico
 over the H-bridges when routing is done; just right now it's easier to see
@@ -356,7 +356,7 @@ step.
 
 Debugging is another scary part of it all, since this is the part where things **don't
 work**. The first thing I did was just to plug the Pico in and flash the [uf2
-firmware](https://micropython.org/download/RPI_PICO_W/). I flashed my `blank.py`
+firmware](https://micropython.org/download/RPI_PICO_W/). I flashed my [`blank.py`](ARTIFACTS/week-9/wave-test/blank.py)
 blinking light program from week 9, and was very jolly to see the light, indeed,
 blink. 
 
@@ -373,7 +373,7 @@ Thankfully, that too *did not explode*.
 board](https://drive.google.com/file/d/1pV_SyqvVA6kAXF9pIAPShCWN2bpQQ86u/view?usp=drive_link)
 
 Phew... Next step is to see if these transducers can do anything. For that, I
-had Claude extend the program from week-9 that played a tune to just play a
+had Claude extend the [program from week-9](ARTIFACTS/week-9/wave-test/tune.py) that played a tune to just play a
 single note across each channel individually. The program can be found
 [here](ROOT/code/module-tests/all-12-tone.py). We flashed this program with
 `mpremote run all-12-tone.py`. 

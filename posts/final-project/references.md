@@ -1,7 +1,7 @@
 ---
 title: Final Project - References
 post-created: 2026-09-26
-post-updated: 2026-11-03
+post-updated: 2026-12-14
 ---
 > See the [project map](final-project/index.md#map) to see how it all comes together.
 
@@ -50,15 +50,6 @@ with phase shifts...
 ### Fun
 1. [Linus Tech Tips Commercial Ultrasonic Speaker
    Review](https://www.youtube.com/watch?v=Fbphhg9ArXw)
-
-### Materials
-1. D40P10 40kHz, 10mm ultrasonic transducer (BoYuan Tech, Alibaba) = $0.45 * 145
-1. [DRV8251ADDAR](https://www.digikey.com/en/products/detail/texas-instruments/DRV8251ADDAR/16182453)
-   or
-   [TB67H451AFNG](https://www.digikey.com/en/products/detail/toshiba-semiconductor-and-storage/TB67H451AFNG-EL/16572546)
-   H-bridge drivers - $1.69 * 61 
-1. [XIAO RP2040](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) - $4
-   × 1
 
 ---
 [Back to final project home](final-project/index.md)

@@ -89,12 +89,12 @@ utility of duty cycle variation still stands.
 ---
 
 # FAQ
-What does it do?
-    - The sound laser steers a tight ultrasonic beam to the direction specified
+- **What does it do?**
+  - The sound laser steers a tight ultrasonic beam to the direction specified
     on a touchscreen. This ultrasonic beam uses Square Root Amplitude Modulation
     preprocessing to replay arbitrary, audible sounds.
-Who's done what beforehand?
-    - Joseph Pompei out of the media lab is a pioneer of non-linear acoustics,
+- **Who's done what beforehand?**
+  - Joseph Pompei out of the media lab is a pioneer of non-linear acoustics,
     and synthesized vast theory surrounding parameteric speakers (speakers that
     operate in ultrasonic frequencies) as well as ultrasonic phased arrays.
     The main precedent for a constructed ultrasonic phased array resembling the
@@ -102,49 +102,49 @@ Who's done what beforehand?
     Fauth](https://hackaday.io/project/159467-open-source-ultrasonic-phased-array).
     However ultrasonic phased arrays are used commercially, often with
     nanofabricated CMUT transducers or small diced piezo dies, for medical
-    imaging and brain computer interfaces. 
-What sources did you use?
-    - A complete list of my references and similar work can be found in [the
+    imaging and brain computer interfaces.
+- **What sources did you use?**
+  - A complete list of my references and similar work can be found in [the
     references page](references.md)
-What did you design?
-    - I designed a modular ultrasonic phased array, consisting of a source board —
+- **What did you design?**
+  - I designed a modular ultrasonic phased array, consisting of a source board —
     a touchscreen UI for steering the beam and memory for storing and
     replaying audible sounds — and one or more modules — boards to compute phase
     shifts and drive each transducer. I also designed the enclosure. Everything
-    was assembled by hand. 
-What materials and components were used?
-    - A complete BOM for a module can be found in [the module
+    was assembled by hand.
+- **What materials and components were used?**
+  - A complete BOM for a module can be found in [the module
     page](modules.md#bom). TODO: add BOM to source board page and mechanical
-    design page. 
-Where did they come from?
-    - Materials were available in the MIT EECS EDS (Electronic Design Studio) or
+    design page.
+- **Where did they come from?**
+  - Materials were available in the MIT EECS EDS (Electronic Design Studio) or
     otherwise ordered from digikey and Alibaba. Notably, the transducers
     were ordered in bulk from Alibaba, and the module PCBs were fabricated by
     JLCPCB.
-How much did they cost?
-    - Please refer to the BOM of each part in [module](modules.md#bom), TODO:
+- **How much did they cost?**
+  - Please refer to the BOM of each part in [module](modules.md#bom), TODO:
     other BOMs
-What parts and systems were made?
-    - All boards were designed by myself, and the source PCB was fabricated in
+- **What parts and systems were made?**
+  - All boards were designed by myself, and the source PCB was fabricated in
     EDS out of a single piece of FR1-Cu stock. The module PCBs were made by
     JLCPCB. All components used are stock and widely available, just assembled
-    in interesting ways. 
-What tools and processes were used?
-    - Milling for creating boards, soldering + reflow for mounting components,
+    in interesting ways.
+- **What tools and processes were used?**
+  - Milling for creating boards, soldering + reflow for mounting components,
     laser cutting acrylic for the enclosure design, 3D printing for the
     adjustable stand on the enclosure, and embedded programming of each device.
-What questions were answered?
-    - What is the quality of sound that can be played over ultrasound using
+- **What questions were answered?**
+  - What is the quality of sound that can be played over ultrasound using
     off-the-shelf 10mm transducers? How precise can an ultrasound beam become
     from 24 independent channels, placed at a 5mm pitch, stacked into 5 rows?
     Can a phased array be controlled entirely using $4 microcontrollers, or do
-    the speed requirements demand an FPGA? 
-What worked? What didn't?
-How was it evaluated?
-What are the implications?
-    - First ever reproducible and modular design of a phased array that anyone
+    the speed requirements demand an FPGA?
+- **What worked? What didn't?**
+- **How was it evaluated?**
+- **What are the implications?**
+  - First ever reproducible and modular design of a phased array that anyone
     with maker shop access can build. Contrast to prior designs which require
-    specialized components or processes. 
+    specialized components or processes.
 
 
 ---

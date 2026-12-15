@@ -542,6 +542,9 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
     scrollbar-width: none;
 }
 #toc ul::-webkit-scrollbar { display: none; }
+/* weeks list is clipped by max-height until --sidebar-top shrinks; scrolls, but no visible bar */
+#weeks { scrollbar-width: none; }
+#weeks::-webkit-scrollbar { display: none; }
 #toc li { position: relative; }
 #toc li.active::before {
     content: "";

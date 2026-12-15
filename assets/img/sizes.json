@@ -1,5 +1,4 @@
 {
-  "Claude outputs/enclosure-cad/stand_side_view": [1690, 858, "FFFFFF", "FFFFFF", "FFFFFF", "FFFFFF"],
   "final-project/10mm-vs-16mm": [1800, 2400, "8E877D", "817B73", "B5ADA4", "5B544A"],
   "final-project/D40P10-datasheet": [1670, 2260, "FFFFFF", "FFFFFF", "FAFAFA", "FAFAFA"],
   "final-project/design/big-picture": [1600, 800, "F7F9FB", "F8FAFB", "F8FAFB", "F8FAFB"],
@@ -12,6 +11,11 @@
   "final-project/design/transmitter-dimensions": [2018, 774, "CCD5D5", "EEF1F1", "B0BEBE", "C8D2D2"],
   "final-project/design/transmitter-dims-cad": [912, 430, "3E4757", "3D4756", "434E5E", "3C4655"],
   "final-project/double-slit": [250, 256, "9CD105", "6FEF8B", "ADDB8E", "C4E3AC"],
+  "final-project/firmware/880hz_am_plot": [1600, 600, "FFFFFF", "FFFFFF", "FFFFFF", "FFFFFF"],
+  "final-project/firmware/sound-to-duty-cycle": [1000, 800, "FEFEFE", "F4F4F4", "FFFFFF", "FFFFFF"],
+  "final-project/firmware/sram-fft-varying-N": [1000, 1500, "FEFEFE", "FFFFFF", "FFFFFF", "FCFCFC"],
+  "final-project/firmware/sram-fft": [1000, 500, "FFFFFF", "FFFFFF", "FFFFFF", "FFFFFF"],
+  "final-project/firmware/sram": [1000, 1100, "FEFEFE", "F4F4F4", "FFFFFF", "FEFEFE"],
   "final-project/hexagonal-bundle-pattern": [1836, 1010, "303541", "383F4E", "313642", "303541"],
   "final-project/index/3d-module-back": [1208, 760, "A0A0B9", "A0A0B9", "B6B9CF", "676880"],
   "final-project/index/am-sync-signal": [502, 442, "FFFFFF", "FFFFFF", "FFFFFF", "FFFFFF"],

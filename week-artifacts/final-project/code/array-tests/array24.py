@@ -411,7 +411,7 @@ def phase_line(theta):
 # ---------------------------------------------------------------------------
 HELP = """commands:
   <deg>          steer to that angle (integer degrees, -90..90)
-  sweep [max]    sweep -max..+max and back (default %d); Ctrl-C returns here
+  sweep [max [step [ms]]]  sweep -max..+max and back (default max %d); Ctrl-C returns here
   vol <pct>      carrier amplitude 1..100 %% (shorter drive pulses); SECONDARY follows
   off / on       brake everything / resume
   q              quit (Ctrl-C at the prompt also quits)""" % SWEEP_MAX
@@ -492,21 +492,25 @@ def main(vol=DEFAULT_VOLUME):
                 continue
             if line.startswith("sweep"):
                 parts = line.split()
-                lim = SWEEP_MAX
-                if len(parts) > 1:
-                    try:
+                lim, step, dwell = SWEEP_MAX, SWEEP_STEP, DWELL_MS
+                try:
+                    if len(parts) > 1:
                         lim = min(ANGLE_LIMIT, abs(int(parts[1])))
-                    except ValueError:
-                        print("usage: sweep [max_deg]")
-                        continue
-                angles = list(range(-lim, lim + 1, SWEEP_STEP))
+                    if len(parts) > 2:
+                        step = max(1, int(parts[2]))
+                    if len(parts) > 3:
+                        dwell = max(1, int(parts[3]))
+                except ValueError:
+                    print("usage: sweep [max_deg [step_deg [dwell_ms]]]")
+                    continue
+                angles = list(range(-lim, lim + 1, step))
                 seq = angles + angles[-2:0:-1]
-                print("sweeping +-%d deg (SEC side -> MAIN side), Ctrl-C to stop" % lim)
+                print("sweeping +-%d deg, step %d deg, dwell %d ms (SEC side -> MAIN side), Ctrl-C to stop" % (lim, step, dwell))
                 try:
                     while True:
                         for th in seq:
                             set_theta(th)
-                            time.sleep_ms(DWELL_MS)
+                            time.sleep_ms(dwell)
                 except KeyboardInterrupt:
                     pass
                 report()

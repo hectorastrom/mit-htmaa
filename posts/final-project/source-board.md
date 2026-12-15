@@ -370,4 +370,26 @@ Actually, EDS had **no** SMD Schottkys. I opt for
 thru-hole diodes, soldered onto the surface, in the module and source board.}}
 
 ---
+
+# BOM
+*Parts used on the source board, exported from the KiCad schematic. Prices are
+single-unit DigiKey prices (SparkFun for the touchscreen, Amazon for the PD
+trigger and buck).*
+
+| Component | Ref | Quantity | Price / Unit | Total Price |
+|---|---|---:|---:|---:|
+| [XIAO ESP32-S3 Sense](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/113991114/19285530) | U1 | 1 | $13.90 | $13.90 |
+| [320x240 SPI TFT touchscreen (ILI9341)](https://www.sparkfun.com/color-320x240-touchscreen-2-8-inch-ili9341-controller.html) | DS1 | 1 | $16.00 | $16.00 |
+| HW-398 USB-C PD trigger board | PS2 | 1 | ~$2 | ~$2 |
+| [MP1584EN mini buck converter (5V)](https://www.monolithicpower.com/en/documents/download/product/236/MP1584.pdf) | PS1 | 1 | ~$1.33 ($8 / 6) | ~$1.33 |
+| [1N4001 diode](https://www.digikey.com/en/products/detail/diotec-semiconductor/1N4001/13164614) | D3 | 1 | $0.14 | $0.14 |
+| [Panasonic EEE-FN1E101UL 100 µF bulk cap](https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/19782) | C1 | 1 | $0.70 | $0.70 |
+| [1206 LED](https://www.digikey.com/en/products/detail/dialight/5988230107F/1291283) | D1, D2 | 2 | $0.36 | $0.72 |
+| 1 kΩ resistor, 1206 | R1 | 1 | $0.10 | $0.10 |
+| [10 kΩ resistor, 1206](https://www.digikey.com/en/products/detail/yageo/RC1206FR-0710KL/728483) | R2, R3 | 2 | $0.11 | $0.22 |
+| [1206 jumper (0 Ω)](https://www.digikey.com/en/products/detail/yageo/RC1206JR-070RL/729184) | JP1, JP2, JP3 | 3 | $0.10 | $0.30 |
+| [Six-pin right-angle SMD socket header](https://gct.co/files/specs/2.54mm-socket-spec.pdf) | J1 | 1 | $0.2192 | $0.22 |
+| **Estimated parts total** | | | | **$35.63** |
+
+---
 [Back to final project home](final-project/index.md)

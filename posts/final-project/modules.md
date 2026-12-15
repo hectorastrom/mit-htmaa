@@ -159,7 +159,7 @@ links are retail examples for pricing the strips we cut to length in the lab.*
 | [Six-pin right-angle pin header](https://www.digikey.com/en/products/detail/sullins-connector-solutions/GEC06SBSN-M89/862277) | 1 | $0.98 | $0.98 |
 | **Estimated parts total per module** | | | **$41.07** |
 
-## Design
+# Design
 
 > More on this in the Design page, which needs to be updated to reflect the new
 > linear array design over the hexagonal bundle we were originally planning.

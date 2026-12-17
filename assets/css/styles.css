@@ -561,8 +561,10 @@ figcaption, p, h1, h2, h3, li { position: relative; z-index: 1; }
 #weeks .current { color: black; }
 #weeks hr { border: 0; border-top: 1px solid currentColor; opacity: 0.25; margin: 0.9rem 0; }
 
-@media (max-width: 900px) {
+/* below 1200px the side gutters shrink, so the sidebars no longer fit */
+@media (max-width: 1200px) {
     #toc, #weeks { display: none; }
+    .page { margin-left: 10%; margin-right: 10%; }
 }
 
 /* {{later}} hindsight notes: † in text, dated note below the paragraph */
@@ -896,3 +898,13 @@ figure .collage-item img {
 .treasure-map .spot:hover .spot-cap { opacity: 1; visibility: visible; pointer-events: auto; }
 .treasure-map .spot-cap a { display: block; margin-top: 0.3rem; color: #ffb4ae; text-decoration: underline; }
 .treasure-map .spot-cap a:hover { color: #fff; }
+
+/* index intro: polaroid (untilted) in the right column, top aligned with the text */
+.intro-photo { margin: 1rem auto 0; max-width: 16rem; }
+.intro-photo .polaroid.v { width: 100%; margin: 0; }
+
+@media (min-width: 900px) {
+    .intro { display: flex; gap: 2rem; align-items: flex-start; }
+    .intro > p { flex: 1 1 auto; margin: 0; }
+    .intro-photo { flex: 0 0 37.5%; max-width: none; margin: 0; }
+}

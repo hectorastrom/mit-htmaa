@@ -6,6 +6,7 @@ modules run the follower here. Everything the UI controls travels in the CMD str
   * steering angle        -> the angle byte in gate-on periods
   * tone                  -> how the source alternates gate-on / gate-off periods
   * volume + apodization  -> the volume code in gate-off periods (see protocol below)
+  * depth (focus)         -> the depth code in gate-off periods
   * music                 -> a second CMD format, switched with markers (MUSIC MODE below)
 so the Picos need no extra pins, no wifi and no config. If the source stops sending SYNC,
 the modules coast (and fall back to tone mode).
@@ -14,8 +15,9 @@ the modules coast (and fall back to tone mode).
 !! plugged in: both would drive GP27/GP28 against each other.
 
 Deploy (same file on both boards, each one headless from main.py):
-    SECONDARY (global ch 0..11):  mpremote cp dac_table.py : + cp array24_ui.py : + cp secondary_ui_boot.py :main.py
-    MAIN      (global ch 12..23): mpremote cp dac_table.py : + cp array24_ui.py : + cp main_ui_boot.py :main.py
+    RIGHT (global ch 0..11):  mpremote cp dac_table.py : + cp array24_ui.py : + cp right_boot.py :main.py
+    LEFT  (global ch 12..23): mpremote cp dac_table.py : + cp array24_ui.py : + cp left_boot.py :main.py
+    (the old secondary_ui_boot.py / main_ui_boot.py are the same as right / left)
     (dac_table.py comes from `python3 dac_levels.py`; the song itself lives on the source
     board's sd card, not on the picos)
     Debug either one from the REPL: >>> import array24_ui; array24_ui.follow(12)
@@ -26,7 +28,9 @@ Link protocol (one packet per 25 us carrier period):
           Value = steering angle in degrees, int8 two's complement (-90..90).
           0x61..0x70 = brake for that period AND "pulse width w = 1..16, flat (no taper)";
           0x81..0x90 = brake for that period AND "pulse width w = 1..16, hann taper";
-          the source sends one of these in every gate-off period, so modules learn both.
+          0x91       = brake for that period AND "far field (no focus)";
+          0x92..0xA5 = brake for that period AND "focus at depth i * 0.1 m, i = 1..20";
+          gate-off periods alternate a volume code and a depth code, so modules learn all.
           0x80 (-128) and anything else outside +-90 = brake for that period.
     The CMD received in period n is played in period n+1 on both modules, so latency is
     exactly one period.
@@ -34,6 +38,8 @@ Link protocol (one packet per 25 us carrier period):
 MUSIC MODE (the source streams a song from its sd card, one level per period):
     CMD = (slot << 6) | L, like array24_dac.py: L = level 0..63 from dac_table (every channel
     its own width, summing-dac style, so apodization doesn't apply), slot = MUSIC_ANGLES[0..3].
+    music has no free codes for depth, so the music tables use the depth the module last saw
+    in tone mode (i.e. the depth set before the song was picked).
     L = 0 is always sent as 0x00, so 0x40 / 0x80 / 0xC0 never occur in a song.
     Switching (both directions the same shape, the source holds each step for a while):
         tone -> music:  MUSIC_ENTER (0x7E, a brake code in tone mode) ... then 0x80 ...
@@ -103,7 +109,7 @@ BRAKE_WORD = sum(IN1_BIT) + sum(IN2_BIT)  # every bridge input high
 # Geometry / steering
 # ---------------------------------------------------------------------------
 PITCH_M = 0.005  # channel (column) pitch
-SEAM_EXTRA_M = 0.0  # extra gap between SECONDARY ch11 and MAIN ch0, if any
+SEAM_EXTRA_M = 0.0  # extra gap between RIGHT ch11 and LEFT ch0, if any
 V_SOUND = 343.0
 ANGLE_SIGN = 1  # -1 flips which way +theta goes
 ANGLE_LIMIT = 90
@@ -123,6 +129,24 @@ DEFAULT_VOLUME = 20
 VOL_CODE_BASE = 0x60  # CMD 0x60 + w (0x61..0x70) = brake + "pulse width is w", flat
 APOD_CODE_BASE = 0x80  # CMD 0x80 + w (0x81..0x90) = brake + "pulse width is w", hann
 # (both ranges sit outside +-90 deg, so their tables are plain brake tables)
+
+# Depth: focus the beam on a point at distance r along theta instead of steering a plane wave.
+# CMD 0x91 = far field, 0x91 + i = r = i * DEPTH_STEP_M (i = 1..DEPTH_MAX). also outside +-90.
+DEPTH_CODE_BASE = 0x91
+DEPTH_STEP_M = 0.1
+DEPTH_MAX = 20  # 0x92..0xA5 -> 0.1..2.0 m
+
+
+def depth_m(i):
+    """depth index -> focal distance in m (None = far field)"""
+    return i * DEPTH_STEP_M if i else None
+
+
+def parse_depth_code(c):
+    """-> depth index 0..DEPTH_MAX if c is a depth code, else None"""
+    if DEPTH_CODE_BASE <= c <= DEPTH_CODE_BASE + DEPTH_MAX:
+        return c - DEPTH_CODE_BASE
+    return None
 
 
 def vol_code(w, apod):
@@ -227,11 +251,28 @@ def channel_x(g):
     return g * PITCH_M + (SEAM_EXTRA_M if g >= N_CH else 0.0)
 
 
-def delays(theta, offset):
+ARRAY_CENTRE_M = channel_x(2 * N_CH - 1) / 2  # both modules agree on it
+TICKS_PER_M = CARRIER * S / V_SOUND  # ~3732 ticks of delay per metre of path
+
+
+def delays(theta, offset, r=None):
     """Per-channel delay in ticks for this module (offset = global index of its ch0).
-    Channels further toward +x fire later -> beam tilts toward +x for +theta."""
-    k = math.sin(math.radians(ANGLE_SIGN * theta)) / V_SOUND * CARRIER * S
-    return [round(channel_x(offset + c) * k) % S for c in range(N_CH)]
+    r = None: far field, linear phase. Channels further toward +x fire later -> beam tilts
+    toward +x for +theta.
+    r = focal distance (m) from the array centre: every channel's wave arrives at the point
+    (r, theta) in phase. channels closer to the point fire later. as r -> inf this is the
+    same as the linear case (up to a constant)."""
+    if r is None:
+        k = math.sin(math.radians(ANGLE_SIGN * theta)) / V_SOUND * CARRIER * S
+        return [round(channel_x(offset + c) * k) % S for c in range(N_CH)]
+    th = math.radians(ANGLE_SIGN * theta)
+    tx, tz = r * math.sin(th), r * math.cos(th)  # target, array centre at the origin
+    out = []
+    for c in range(N_CH):
+        # path length minus r keeps the numbers small (single precision floats on the pico)
+        extra = math.sqrt((tx - (channel_x(offset + c) - ARRAY_CENTRE_M)) ** 2 + tz * tz) - r
+        out.append(round(-extra * TICKS_PER_M) % S)
+    return out
 
 
 def vol_to_width(vol):
@@ -262,9 +303,10 @@ def channel_widths(offset, w, apod):
     ]
 
 
-def build_tables(base, offset, w, apod, angles_only=False):
+def build_tables(base, offset, w, apod, angles_only=False, depth=0):
     """w = peak pulse width in ticks per half-cycle (HALF = full square wave).
-    angles_only skips the brake tables (they never change), for faster rebuilds."""
+    angles_only skips the brake tables (they never change), for faster rebuilds.
+    depth = depth index (0 = far field), see DEPTH_CODE_BASE."""
     ws = channel_widths(offset, w, apod)
     starts = [(HALF - wc) // 2 for wc in ws]  # centre each pulse in its half-cycle
     both = [IN1_BIT[c] | IN2_BIT[c] for c in range(N_CH)]
@@ -272,7 +314,7 @@ def build_tables(base, offset, w, apod, angles_only=False):
         a = b - 256 if b & 0x80 else b
         addr = base + b * TABLE_BYTES
         if -ANGLE_LIMIT <= a <= ANGLE_LIMIT:
-            d = delays(a, offset)
+            d = delays(a, offset, depth_m(depth))
             for k in range(S):
                 word = 0
                 for c in range(N_CH):
@@ -382,17 +424,18 @@ def common_init():
     rp2.PIO(0).remove_program()
 
 
-def phase_line(theta):
-    d = delays(theta, 0) + delays(theta, N_CH)
+def phase_line(theta, r=None):
+    d = delays(theta, 0, r) + delays(theta, N_CH, r)
     return " ".join("%3d" % round(x * 360 / S) for x in d)
 
 
-def build_music_tables(base, offset):
+def build_music_tables(base, offset, depth=0):
     """Music mode: table for code (slot << 6) | L = angle MUSIC_ANGLES[slot], level L
-    (0 = brake). Channel c gets width LEVEL_WIDTHS[L][offset + c]. Same as array24_dac.py."""
+    (0 = brake). Channel c gets width LEVEL_WIDTHS[L][offset + c]. Same as array24_dac.py.
+    depth = depth index (0 = far field), fixed for as long as music mode lasts."""
     assert N_LEVELS == 64 and len(MUSIC_ANGLES) == 4
     both = [IN1_BIT[c] | IN2_BIT[c] for c in range(N_CH)]
-    dl = [delays(a, offset) for a in MUSIC_ANGLES]
+    dl = [delays(a, offset, depth_m(depth)) for a in MUSIC_ANGLES]
     for b in range(256):
         d = dl[b >> SLOT_SHIFT]
         ws = LEVEL_WIDTHS[b & LEVEL_MASK][offset : offset + N_CH]
@@ -423,6 +466,7 @@ def follow(offset, vol=DEFAULT_VOLUME, apod=DEFAULT_APOD):
     Pin(CMD_PIN, Pin.IN, Pin.PULL_DOWN)
     base = alloc_tables()
     cur = (vol_to_width(vol), apod)  # tone volume/apod, until the source tells us otherwise
+    depth = 0  # depth index, far field until the source tells us otherwise
     print("building tables (global ch %d..%d) ..." % (offset, offset + N_CH - 1))
     build_tables(base, offset, cur[0], cur[1])
     sm_out, d_data, d_ctl = setup_follower(base)
@@ -438,9 +482,9 @@ def follow(offset, vol=DEFAULT_VOLUME, apod=DEFAULT_APOD):
     def switch(to_music):
         t0 = time.ticks_ms()
         if to_music:
-            build_music_tables(base, offset)
+            build_music_tables(base, offset, depth)
         else:
-            build_tables(base, offset, cur[0], cur[1])
+            build_tables(base, offset, cur[0], cur[1], depth=depth)
         print("%s mode, tables rebuilt in %d ms" % (
             "music" if to_music else "tone", time.ticks_diff(time.ticks_ms(), t0)))
         return to_music
@@ -470,12 +514,23 @@ def follow(offset, vol=DEFAULT_VOLUME, apod=DEFAULT_APOD):
                             break
                 else:
                     for c in seen:
+                        dp = parse_depth_code(c)
+                        if dp is not None:
+                            if dp != depth:
+                                depth = dp
+                                t0 = time.ticks_ms()
+                                build_tables(base, offset, cur[0], cur[1], angles_only=True, depth=depth)
+                                print("depth -> %s, rebuilt in %d ms" % (
+                                    "far field" if not depth else "%.1f m" % depth_m(depth),
+                                    time.ticks_diff(time.ticks_ms(), t0)))
+                            break
+                    for c in seen:
                         v = parse_vol_code(c)
                         if v is not None:
                             if v != cur:
                                 cur = v
                                 t0 = time.ticks_ms()
-                                build_tables(base, offset, v[0], v[1], angles_only=True)
+                                build_tables(base, offset, v[0], v[1], angles_only=True, depth=depth)
                                 print("volume -> %.0f%% (pulse %d/%d), %s, rebuilt in %d ms" % (
                                     width_to_vol(v[0]), v[0], HALF, "hann" if v[1] else "flat",
                                     time.ticks_diff(time.ticks_ms(), t0)))

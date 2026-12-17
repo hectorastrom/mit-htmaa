@@ -72,6 +72,8 @@ Page page = HOME;
 int targetX = -1, targetY = -1;     // steering target in canvas coords (-1 = none yet)
 bool waitForRelease = false;        // after a page change, ignore the finger until it lifts
 bool draggingSlider = false;
+bool draggingCanvas = false;        // steering: angle goes out live, depth once the finger lifts
+int dragDepth = 0;                  // depth index under the finger while dragging
 int sliderW = 0;                    // volume shown while dragging, sent on release
 
 LGFX_Sprite canvas(&lcd);           // off-screen image of the steering box (flicker-free redraws)
@@ -82,6 +84,16 @@ int toAngle(int tx, int ty) {
   float u = tx - CANVAS.w / 2.0f, v = (CANVAS.h - 1) - ty;
   int th = (int)lroundf(atan2f(u, v) * 180.0f / (float)M_PI);
   return th < -90 ? -90 : th > 90 ? 90 : th;
+}
+
+// canvas point -> depth index (source.hpp). the canvas is CANVAS_M tall; points past the
+// DEPTH_MAX ring (the top corners) are far field (index 0)
+const float CANVAS_M = DEPTH_MAX * DEPTH_STEP_M;     // 2 m
+const float PX_PER_M = (CANVAS.h - 5) / CANVAS_M;    // array sits 5 px above the bottom edge
+int toDepth(int tx, int ty) {
+  float u = tx - CANVAS.w / 2.0f, v = (CANVAS.h - 5) - ty;
+  int i = (int)lroundf(sqrtf(u * u + v * v) / PX_PER_M / DEPTH_STEP_M);
+  return i > DEPTH_MAX ? 0 : i < 1 ? 1 : i;
 }
 
 // ---------------- drawing helpers ----------------
@@ -177,6 +189,20 @@ void drawSteeringCanvas() {
   const int W = CANVAS.w, H = CANVAS.h, ax = W / 2;
   canvas.fillScreen(BG);
   canvas.drawRect(0, 0, W, H, DIM);
+  // range rings every 0.5 m; beyond the last one (top corners) = far field
+  canvas.setTextColor(DIM);
+  for (int k = 1; k <= 4; k++) {
+    int R = (int)lroundf(k * 0.5f * PX_PER_M);
+    canvas.fillArc(ax, H - 5, R, R - 1, 180, 360, DIM);
+    if (k < 4) {
+      char m[8];
+      snprintf(m, sizeof(m), k % 2 ? "%.1f" : "%.0f m", k * 0.5f);
+      canvas.drawString(m, ax + R - 4 - canvas.textWidth(m), H - 22);
+    }
+  }
+  canvas.drawString("far", 4, 3);
+  canvas.drawString("far", W - 4 - canvas.textWidth("far"), 3);
+  canvas.setTextColor(TEXT);
   canvas.fillRect(ax - 24, H - 5, 48, 4, ACCENT);                     // the array
   if (targetX >= 0) {
     int tx = targetX, ty = targetY;
@@ -184,9 +210,13 @@ void drawSteeringCanvas() {
     canvas.fillTriangle(tx, ty - 5, tx + 5, ty, tx, ty + 5, MARKER);   // diamond = 2 triangles
     canvas.fillTriangle(tx, ty - 5, tx - 5, ty, tx, ty + 5, MARKER);
 
-    char label[24];   // music only has 4 angles: show the one it snaps to
+    char label[32];   // music only has 4 angles: show the one it snaps to
+    int d = draggingCanvas ? dragDepth : want.depth;
+    char dep[12];
+    if (d) snprintf(dep, sizeof(dep), "%.1f m", d * DEPTH_STEP_M);
+    else   snprintf(dep, sizeof(dep), "far");
     if (musicMode()) snprintf(label, sizeof(label), "%+d deg (music)", MUSIC_ANGLES[musicSlot(want.theta)]);
-    else            snprintf(label, sizeof(label), "%+d deg", want.theta);
+    else            snprintf(label, sizeof(label), "%+d deg, %s", want.theta, dep);
     int w = canvas.textWidth(label), h = canvas.fontHeight();
     int lx = tx + 9, ly = ty + 14 - h / 2;          // default: right of and just below
     if (lx + w > W - 2) lx = tx - 9 - w;            // near the right edge -> left side
@@ -338,7 +368,7 @@ void drawApod() {
 }
 
 void drawHint() {    // the modules rebuild their tables on these changes (a few seconds)
-  drawText("Volume / apodization take a few s", lcd.width() / 2, 208, FONT_SMALL, DIM);
+  drawText("Volume / apod / depth take a few s", lcd.width() / 2, 208, FONT_SMALL, DIM);
   drawText("to apply. Apodization: tones only", lcd.width() / 2, 226, FONT_SMALL, DIM);
 }
 
@@ -353,6 +383,10 @@ void showPage(Page p) {
   page = p;
   waitForRelease = true;
   draggingSlider = false;
+  if (draggingCanvas) {                       // left mid-drag: still apply the depth
+    draggingCanvas = false;
+    if (dragDepth != want.depth) { want.depth = dragDepth; sourceChanged(); }
+  }
   lcd.fillScreen(BG);
   switch (page) {
     case HOME:     drawHome();     break;
@@ -386,6 +420,11 @@ void uiTouch(bool touched, int x, int y) {
   wasTouched = touched;
   if (!touched) {
     waitForRelease = false;
+    if (draggingCanvas) {                     // depth needs a table rebuild on the picos,
+      draggingCanvas = false;                 // so only send it once the finger lifts
+      if (dragDepth != want.depth) { want.depth = dragDepth; sourceChanged(); }
+      drawSteeringCanvas();
+    }
     if (draggingSlider) {                     // volume needs a table rebuild on the picos,
       draggingSlider = false;                 // so only send it once the finger lifts
       if (sliderW != want.w) { want.w = sliderW; sourceChanged(); }
@@ -405,6 +444,8 @@ void uiTouch(bool touched, int x, int y) {
       targetX = tx;
       targetY = ty;
       int th = toAngle(tx, ty);
+      draggingCanvas = true;
+      dragDepth = toDepth(tx, ty);
       if (th != want.theta) { want.theta = th; sourceChanged(); }
       drawSteeringCanvas();
     }

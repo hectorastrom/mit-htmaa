@@ -42,3 +42,31 @@ So that's working as expected.
 I was really confused at this point what was going wrong. As a sort-of last
 resort, I cleaned the header and around the header on the source board with IPA.
 Replugging the module and source board together, this fixed it!
+
+
+## Burning an H-bridge
+
+Not 10 minutes after my demo to the whole, while standing silent in BRAKE mode
+on all H-bridges, my board began smoking! Anthony who was close quickly
+unplugged it, and I came back to find my channel 10 H-bridge completely burnt
+up!
+
+![Melted H-bridge; probably what started smoking](burnt-bridge.png)
+
+As we mentioned earlier, channel 8 and 10 (1-indexed) were dead on this board.
+So it's possible that we just got lucky to elude a most severe short on channel
+10 up to this point. I don't yet know the extent of this damage (I mean: smoke
+is *really* bad!). But in any case, it's a good excuse to replace both these
+H-bridges, and try again!
+
+I desoldered the bridge at U14 (CH10) and U12 (CH8).
+
+I attached the two new bridges with paste, and added a small bridge between VM
+on the previously-burnt bridge and the VM part of its bypass cap, since the pad
+beneath VM had burned the trace clean off.
+
+I tested the new array with my
+[all-12-tone.py](ROOT/code/module-tests/all-12-tone.py) program, and detected
+**all 12 channels** properly functioning.
+
+I am not confident enough to reattach this to the board and try again. 

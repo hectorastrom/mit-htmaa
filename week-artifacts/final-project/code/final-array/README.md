@@ -1,8 +1,14 @@
 # final-array
 
-A known-good snapshot of the 2-module array plus the touchscreen source board, taken before
-depth focusing was added. If the working copies in `../array-tests` and `../source-board`
-break, copy these files back over them (or just flash from here).
+The tested, working version of the 2-module array plus the touchscreen source board:
+angle steering, depth focusing (tones), tones, Bach and sd-card songs. Flash from here.
+`../array-tests` and `../source-board` are the scratch copies for new experiments; if they
+break, copy these files back over them.
+
+Depth: tap the steering canvas, and on finger lift the modules refocus (they print
+`depth -> 0.3 m, rebuilt in N ms`). Focus is only noticeable within ~40 cm of the array
+(natural focus D^2 / 4 lambda ~ 0.42 m for the 12 cm aperture). The top corners of the canvas
+mean far field. Music uses the depth set before the song started.
 
 ```
 modules/        micropython for the two pico w modules

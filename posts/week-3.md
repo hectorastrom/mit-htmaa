@@ -268,7 +268,7 @@ force of the QPAD.
 
 One note about the above program is the inclusion of the `<Arduino.h>` header.
 This might seem peculiar at first given we're programming a chip made by
-Raspberry Pi, not Arduino. The thing to note, as Niel said in class, is that
+Raspberry Pi, not Arduino. The thing to note, as Neil said in class, is that
 Arduino is *many things*, and one of them is a standard API for basic functions
 (like blinking an LED, or accessing pins). Each chip family gets their own
 implementation of the Arduino core API. In particular, we are grabbing

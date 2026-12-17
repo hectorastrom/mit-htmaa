@@ -10,6 +10,9 @@
 //         -90..90      = steering angle (int8), played that period
 //         0x61..0x70   = brake + "peak pulse width w = 1..16, flat array"
 //         0x81..0x90   = brake + "peak pulse width w = 1..16, hann taper"
+//         0x91         = brake + "far field (no focus)"
+//         0x92..0xA5   = brake + "focus at depth i * 0.1 m, i = 1..20"
+//         gate-off periods alternate the volume code and the depth code
 // Music mode CMD: (slot << 6) | L, L = song level 0..63 (dac_table.py), slot = MUSIC_ANGLES
 //         index. L = 0 is always sent as 0x00.
 // Switching modes: send the marker (MUSIC_ENTER / MUSIC_EXIT) for MARKER_MS, then 0x80
@@ -40,6 +43,9 @@ const int CARRIER  = 40000;
 const int GATE_LEN = 400;     // periods in the tone loop (10 ms); tones must divide it evenly
 const uint8_t VOL_CODE_BASE  = 0x60;
 const uint8_t APOD_CODE_BASE = 0x80;
+const uint8_t DEPTH_CODE_BASE = 0x91;   // + depth index (must match array24_ui.py)
+const int DEPTH_MAX = 20;               // index i -> i * DEPTH_STEP_M, 0 = far field
+const float DEPTH_STEP_M = 0.1f;
 
 // music (must match array24_ui.py)
 // songs: every *.bin in the card's root, one level 0..63 per period. the display name is the
@@ -71,6 +77,8 @@ struct ArrayState {
   int song = 0;           // for SRC_SONG: index into the sd song list
   int w = 2;              // peak pulse width 1..16 (volume); 2 = ~20 %, the old default
   bool apod = true;       // hann taper on/off (tones only)
+  int depth = 0;          // focal depth index 0..DEPTH_MAX (0 = far field). music uses the
+                          // depth set before the song started (no spare codes to send it)
 };
 ArrayState want;
 bool musicMode() { return want.kind != SRC_TONE; }   // picos use the music tables
@@ -114,6 +122,7 @@ std::atomic<bool> flushReq{false};
 std::atomic<bool> musicLive{false};       // picos are in music mode
 std::atomic<bool> switching{false};       // a mode switch is in progress
 std::atomic<uint32_t> underruns{0};
+std::atomic<uint32_t> tonesChangedMs{0};  // last vol / depth change (picos rebuild for a few s)
 
 uint16_t spread(uint8_t nib) {            // 4 bits -> 16 bits, each bit 4 times, MSB first
   uint16_t out = 0;
@@ -210,12 +219,19 @@ void pump(void*) {                        // keeps the i2s dma fed forever
     bool wantMusic = want.kind == SRC_BACH || (want.kind == SRC_SONG && songOk);
     if (wantMusic != musicLive) {         // mode switch: marker, then brake while they rebuild
       switching = true;
+      // a pico still rebuilding its tone tables (vol / depth change) would miss the marker,
+      // so keep the tone loop going until they've had time to finish
+      if (!musicLive && millis() - tonesChangedMs < SETTLE_MS) {
+        write(bufs[live], sizeof(bufs[0]));
+        continue;
+      }
       sendConst(musicLive ? MUSIC_EXIT : MUSIC_ENTER, MARKER_MS);
       sendConst(BRAKE_BOTH, SETTLE_MS);
       musicLive = wantMusic;
       switching = false;
       continue;
     }
+    switching = false;                    // (in case the wait above was cancelled)
     if (musicLive) musicChunk();
     else write(bufs[live], sizeof(bufs[0]));
   }
@@ -229,12 +245,23 @@ void sourceChanged() {
   using namespace src_;
   int th = want.theta < -90 ? -90 : want.theta > 90 ? 90 : want.theta;
   int w = want.w < 1 ? 1 : want.w > 16 ? 16 : want.w;
-  uint8_t off = (want.apod ? APOD_CODE_BASE : VOL_CODE_BASE) + w;
-  uint8_t on = want.on ? (uint8_t)(int8_t)th : off;
+  int d = want.depth < 0 ? 0 : want.depth > DEPTH_MAX ? DEPTH_MAX : want.depth;
+  uint8_t vol = (want.apod ? APOD_CODE_BASE : VOL_CODE_BASE) + w;
+  uint8_t dep = DEPTH_CODE_BASE + d;
+  static int lastVol = -1, lastDep = -1;
+  if (vol != lastVol || dep != lastDep) {
+    lastVol = vol;
+    lastDep = dep;
+    tonesChangedMs = millis();
+  }
   int half = toneOk(want.toneHz) ? CARRIER / (2 * want.toneHz) : GATE_LEN / 2;
   uint16_t* b = bufs[1 - live];
-  for (int p = 0; p < GATE_LEN; p += half)
-    for (int i = 0; i < half; i++) put(b + 2 * p, i, (p / half) % 2 ? off : on);
+  // gate-on half: the angle; gate-off half (or everything, when stopped): brake periods that
+  // alternate vol / depth, so the picos' ~6-period sampler always catches both
+  for (int p = 0; p < GATE_LEN; p++) {
+    bool gateOn = want.on && (p / half) % 2 == 0;
+    put(b, p, gateOn ? (uint8_t)(int8_t)th : (p % 2 ? dep : vol));
+  }
   live = 1 - live;
 }
 

@@ -46,7 +46,7 @@ public:
 };
 
 LGFX lcd;
-#include "source.hpp" // drives SYNC (D1) + CMD (D0) to the modules
+#include "source.hpp" // drives SYNC (D1) + CMD (D0) to the modules, music from sd
 #include "ui.hpp"   // uses `lcd` and `want` - this is really the main file
 
 void setup() {
@@ -58,6 +58,8 @@ void setup() {
 }
 
 void loop() {
+  sourcePoll();               // tops up the music ring from the sd card
+  uiPoll();
   int32_t x = 0, y = 0;
   bool touched = lcd.getTouch(&x, &y);
   uiTouch(touched, x, y);

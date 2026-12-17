@@ -552,7 +552,7 @@
       "netlist": "",
       "plot": "../../../../../../../../../Downloads/source board/",
       "specctra_dsn": "",
-      "step": "",
+      "step": "../../../../../../../../../Downloads/touchscreen.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""

@@ -2,8 +2,8 @@
 // Pages: Home menu -> Steering / Audio / Settings; the house button (top right) returns Home.
 //
 // main.cpp defines the display object `lcd`, includes source.hpp (SYNC/CMD generation) and
-// then this file. Call uiBegin() once after lcd.init() and sourceBegin(), then uiTouch()
-// every loop with the latest touch reading.
+// then this file. Call uiBegin() once after lcd.init() and sourceBegin(), then every loop:
+// sourcePoll(), uiPoll(), uiTouch() with the latest touch reading.
 //
 // Every control just edits `want` (source.hpp) and calls sourceChanged(), which rebuilds
 // the CMD stream the modules follow.
@@ -45,14 +45,22 @@ const Box MENU[3]  = {{10, 46, 92, 180}, {114, 46, 92, 180}, {218, 46, 92, 180}}
 const char* const MENU_NAMES[3] = {"Steering", "Audio", "Settings"};
 const Page MENU_PAGES[3] = {STEERING, AUDIO, SETTINGS};
 
-// audio sources. hz = 0 means not available yet (music needs the sd card).
+// audio sources, in list order: the tones, bach, then every song on the sd card (or one
+// greyed-out row saying why there are none; tapping it retries the card).
 // tones must fit the pico's gate: 40 kHz / (2 f) has to divide 400 (100, 200, 400, 500,
 // 800, 1000, 2000 Hz ...) or the pico ignores it.
-struct Track { const char* name; int hz; };
-const Track TRACKS[] = {{"200 Hz tone", 200}, {"1 kHz tone", 1000}, {"Music (SD)", 0}};
-const int N_TRACKS = 3;
-Box trackBox(int i) { return {16, 56 + i * 52, 180, 44}; }
-const Box PLAY_BTN = {212, 66, 92, 84};
+const int TONES[] = {200, 1000};
+const char* const TONE_NAMES[] = {"200 Hz tone", "1 kHz tone"};
+const int N_TONES = 2;
+const int FIRST_SONG = N_TONES + 1;      // after the tones and bach
+const int VISIBLE = 4;                   // list rows on screen, the rest scroll
+Box trackBox(int r) { return {10, 50 + r * 40, 190, 34}; }   // r = row on screen
+const Box UP_BTN   = {210, 48, 100, 34};
+const Box PLAY_BTN = {210, 88, 100, 70};
+const Box DOWN_BTN = {210, 164, 100, 34};
+int listTop = 0;                         // first track shown
+
+int trackCount() { return FIRST_SONG + (songCount() ? songCount() : 1); }
 
 const Box SLIDER    = {20, 84, 280, 40};                 // volume slider touch area
 const int SLIDER_X0 = 34, SLIDER_X1 = 286, SLIDER_Y = 104;
@@ -64,6 +72,8 @@ Page page = HOME;
 int targetX = -1, targetY = -1;     // steering target in canvas coords (-1 = none yet)
 bool waitForRelease = false;        // after a page change, ignore the finger until it lifts
 bool draggingSlider = false;
+bool draggingCanvas = false;        // steering: angle goes out live, depth once the finger lifts
+int dragDepth = 0;                  // depth index under the finger while dragging
 int sliderW = 0;                    // volume shown while dragging, sent on release
 
 LGFX_Sprite canvas(&lcd);           // off-screen image of the steering box (flicker-free redraws)
@@ -74,6 +84,16 @@ int toAngle(int tx, int ty) {
   float u = tx - CANVAS.w / 2.0f, v = (CANVAS.h - 1) - ty;
   int th = (int)lroundf(atan2f(u, v) * 180.0f / (float)M_PI);
   return th < -90 ? -90 : th > 90 ? 90 : th;
+}
+
+// canvas point -> depth index (source.hpp). the canvas is CANVAS_M tall; points past the
+// DEPTH_MAX ring (the top corners) are far field (index 0)
+const float CANVAS_M = DEPTH_MAX * DEPTH_STEP_M;     // 2 m
+const float PX_PER_M = (CANVAS.h - 5) / CANVAS_M;    // array sits 5 px above the bottom edge
+int toDepth(int tx, int ty) {
+  float u = tx - CANVAS.w / 2.0f, v = (CANVAS.h - 5) - ty;
+  int i = (int)lroundf(sqrtf(u * u + v * v) / PX_PER_M / DEPTH_STEP_M);
+  return i > DEPTH_MAX ? 0 : i < 1 ? 1 : i;
 }
 
 // ---------------- drawing helpers ----------------
@@ -169,6 +189,20 @@ void drawSteeringCanvas() {
   const int W = CANVAS.w, H = CANVAS.h, ax = W / 2;
   canvas.fillScreen(BG);
   canvas.drawRect(0, 0, W, H, DIM);
+  // range rings every 0.5 m; beyond the last one (top corners) = far field
+  canvas.setTextColor(DIM);
+  for (int k = 1; k <= 4; k++) {
+    int R = (int)lroundf(k * 0.5f * PX_PER_M);
+    canvas.fillArc(ax, H - 5, R, R - 1, 180, 360, DIM);
+    if (k < 4) {
+      char m[8];
+      snprintf(m, sizeof(m), k % 2 ? "%.1f" : "%.0f m", k * 0.5f);
+      canvas.drawString(m, ax + R - 4 - canvas.textWidth(m), H - 22);
+    }
+  }
+  canvas.drawString("far", 4, 3);
+  canvas.drawString("far", W - 4 - canvas.textWidth("far"), 3);
+  canvas.setTextColor(TEXT);
   canvas.fillRect(ax - 24, H - 5, 48, 4, ACCENT);                     // the array
   if (targetX >= 0) {
     int tx = targetX, ty = targetY;
@@ -176,8 +210,13 @@ void drawSteeringCanvas() {
     canvas.fillTriangle(tx, ty - 5, tx + 5, ty, tx, ty + 5, MARKER);   // diamond = 2 triangles
     canvas.fillTriangle(tx, ty - 5, tx - 5, ty, tx, ty + 5, MARKER);
 
-    char label[16];
-    snprintf(label, sizeof(label), "%+d deg", want.theta);
+    char label[32];   // music only has 4 angles: show the one it snaps to
+    int d = draggingCanvas ? dragDepth : want.depth;
+    char dep[12];
+    if (d) snprintf(dep, sizeof(dep), "%.1f m", d * DEPTH_STEP_M);
+    else   snprintf(dep, sizeof(dep), "far");
+    if (musicMode()) snprintf(label, sizeof(label), "%+d deg (music)", MUSIC_ANGLES[musicSlot(want.theta)]);
+    else            snprintf(label, sizeof(label), "%+d deg, %s", want.theta, dep);
     int w = canvas.textWidth(label), h = canvas.fontHeight();
     int lx = tx + 9, ly = ty + 14 - h / 2;          // default: right of and just below
     if (lx + w > W - 2) lx = tx - 9 - w;            // near the right edge -> left side
@@ -200,25 +239,97 @@ void drawSteering() {
   drawSteeringCanvas();
 }
 
-void drawAudioControls() {      // the parts that change: track list + play/stop button
-  for (int i = 0; i < N_TRACKS; i++) {
-    Box b = trackBox(i);
-    bool avail = TRACKS[i].hz > 0;
-    bool sel = avail && TRACKS[i].hz == want.toneHz;
+// text under the play button: Loading / Playing / song time / Stopped. redrawn only when
+// it changes (uiPoll calls this every loop on the audio page)
+void drawAudioStatus(bool force) {
+  static char shown[24] = "";
+  char s[24];
+  if (musicSwitching()) snprintf(s, sizeof(s), musicMode() ? "Loading..." : "Switching...");
+  else if (want.kind == SRC_SONG) {
+    int t = songSeconds(), n = songTotalSeconds();
+    snprintf(s, sizeof(s), "%d:%02d / %d:%02d", t / 60, t % 60, n / 60, n % 60);
+  } else snprintf(s, sizeof(s), want.on ? "Playing" : "Stopped");
+  if (!force && strcmp(s, shown) == 0) return;
+  strcpy(shown, s);
+  lcd.fillRect(PLAY_BTN.x - 6, 204, PLAY_BTN.w + 12, 30, BG);
+  drawText(s, PLAY_BTN.cx(), 221, FONT_SMALL, TEXT);
+}
+
+void drawArrow(const Box& b, bool up, bool enabled) {
+  lcd.fillRoundRect(b.x, b.y, b.w, b.h, 6, BG);
+  lcd.drawRoundRect(b.x, b.y, b.w, b.h, 6, enabled ? ACCENT : DIM);
+  int cx = b.cx(), cy = b.cy(), d = up ? -1 : 1;
+  lcd.fillTriangle(cx - 12, cy - 6 * d, cx + 12, cy - 6 * d, cx, cy + 7 * d, enabled ? ACCENT : DIM);
+}
+
+void drawTrackList() {
+  int n = trackCount();
+  for (int r = 0; r < VISIBLE; r++) {
+    Box b = trackBox(r);
+    int i = listTop + r;
+    lcd.fillRect(b.x, b.y, b.w, b.h, BG);
+    if (i >= n) continue;
+    const char* name;
+    bool avail = true, sel;
+    if (i < N_TONES) {
+      name = TONE_NAMES[i];
+      sel = want.kind == SRC_TONE && want.toneHz == TONES[i];
+    } else if (i == N_TONES) {
+      name = "Bach Invention 8";
+      sel = want.kind == SRC_BACH;
+    } else if (songCount()) {
+      name = songName(i - FIRST_SONG);
+      sel = want.kind == SRC_SONG && want.song == i - FIRST_SONG;
+    } else {
+      name = sdStatus();
+      avail = sel = false;
+    }
     lcd.fillRoundRect(b.x, b.y, b.w, b.h, 4, sel ? ACCENT : BG);
     if (!sel) lcd.drawRoundRect(b.x, b.y, b.w, b.h, 4, DIM);
-    drawText(TRACKS[i].name, b.x + 10, b.cy(), FONT_BTN, sel ? BG : avail ? TEXT : DIM,
-             textdatum_t::middle_left);
+    char buf[40];                          // cut long names to fit the row
+    snprintf(buf, sizeof(buf), "%s", name);
+    lcd.setFont(FONT_BTN);
+    for (size_t k = strlen(buf); k > 3 && lcd.textWidth(buf) > b.w - 16; k--) strcpy(buf + k - 3, "..");
+    drawText(buf, b.x + 8, b.cy(), FONT_BTN, sel ? BG : avail ? TEXT : DIM, textdatum_t::middle_left);
   }
+  drawArrow(UP_BTN, true, listTop > 0);
+  drawArrow(DOWN_BTN, false, listTop + VISIBLE < n);
+}
 
+void drawAudioControls() {      // the parts that change: track list + play/stop button
+  drawTrackList();
   const Box& p = PLAY_BTN;
   lcd.fillRoundRect(p.x, p.y, p.w, p.h, 8, BG);
   outlineBox(p, 8, ACCENT);
   int cx = p.cx(), cy = p.cy();
   if (want.on) lcd.fillRect(cx - 12, cy - 12, 24, 24, ACCENT);                         // stop
   else         lcd.fillTriangle(cx - 10, cy - 14, cx - 10, cy + 14, cx + 14, cy, ACCENT); // play
-  lcd.fillRect(p.x - 4, p.y + p.h + 4, p.w + 8, 20, BG);
-  drawText(want.on ? "Playing" : "Stopped", cx, p.y + p.h + 14, FONT_SMALL, TEXT);
+  drawAudioStatus(true);
+}
+
+// tap on list row r: select that track
+void selectTrack(int r) {
+  int i = listTop + r;
+  if (i >= trackCount()) return;
+  if (i < N_TONES) {
+    if (want.kind == SRC_TONE && want.toneHz == TONES[i]) return;
+    want.kind = SRC_TONE;
+    want.toneHz = TONES[i];
+  } else if (i == N_TONES) {
+    if (want.kind == SRC_BACH) return;
+    want.kind = SRC_BACH;                  // the source switches the modules to music tables
+  } else if (songCount()) {
+    if (want.kind == SRC_SONG && want.song == i - FIRST_SONG) return;
+    want.kind = SRC_SONG;
+    want.song = i - FIRST_SONG;
+  } else {                                 // the greyed-out sd row: retry the card
+    Box b = trackBox(r);
+    lcd.fillRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4, BG);
+    drawText("Checking SD...", b.x + 8, b.cy(), FONT_BTN, DIM, textdatum_t::middle_left);
+    sdMount();
+  }
+  sourceChanged();
+  drawAudioControls();
 }
 
 void drawAudio() {
@@ -257,8 +368,8 @@ void drawApod() {
 }
 
 void drawHint() {    // the modules rebuild their tables on these changes (a few seconds)
-  drawText("Volume / apodization take a few s", lcd.width() / 2, 208, FONT_SMALL, DIM);
-  drawText("to apply on the modules", lcd.width() / 2, 226, FONT_SMALL, DIM);
+  drawText("Volume / apod / depth take a few s", lcd.width() / 2, 208, FONT_SMALL, DIM);
+  drawText("to apply. Apodization: tones only", lcd.width() / 2, 226, FONT_SMALL, DIM);
 }
 
 void drawSettings() {
@@ -272,6 +383,10 @@ void showPage(Page p) {
   page = p;
   waitForRelease = true;
   draggingSlider = false;
+  if (draggingCanvas) {                       // left mid-drag: still apply the depth
+    draggingCanvas = false;
+    if (dragDepth != want.depth) { want.depth = dragDepth; sourceChanged(); }
+  }
   lcd.fillScreen(BG);
   switch (page) {
     case HOME:     drawHome();     break;
@@ -292,6 +407,11 @@ void uiBegin() {
   waitForRelease = false;
 }
 
+// call every loop: keeps the audio page's status line (loading / song time) current
+void uiPoll() {
+  if (page == AUDIO) drawAudioStatus(false);
+}
+
 // touched/x/y: the latest reading from lcd.getTouch(). Buttons act on the moment of touch-down;
 // the steering box and the volume slider follow your finger while you drag.
 void uiTouch(bool touched, int x, int y) {
@@ -300,6 +420,11 @@ void uiTouch(bool touched, int x, int y) {
   wasTouched = touched;
   if (!touched) {
     waitForRelease = false;
+    if (draggingCanvas) {                     // depth needs a table rebuild on the picos,
+      draggingCanvas = false;                 // so only send it once the finger lifts
+      if (dragDepth != want.depth) { want.depth = dragDepth; sourceChanged(); }
+      drawSteeringCanvas();
+    }
     if (draggingSlider) {                     // volume needs a table rebuild on the picos,
       draggingSlider = false;                 // so only send it once the finger lifts
       if (sliderW != want.w) { want.w = sliderW; sourceChanged(); }
@@ -319,6 +444,8 @@ void uiTouch(bool touched, int x, int y) {
       targetX = tx;
       targetY = ty;
       int th = toAngle(tx, ty);
+      draggingCanvas = true;
+      dragDepth = toDepth(tx, ty);
       if (th != want.theta) { want.theta = th; sourceChanged(); }
       drawSteeringCanvas();
     }
@@ -337,12 +464,11 @@ void uiTouch(bool touched, int x, int y) {
     for (int i = 0; i < 3; i++)
       if (MENU[i].hit(x, y)) showPage(MENU_PAGES[i]);
   } else if (page == AUDIO) {
-    for (int i = 0; i < N_TRACKS; i++)
-      if (TRACKS[i].hz > 0 && trackBox(i).hit(x, y, 4) && TRACKS[i].hz != want.toneHz) {
-        want.toneHz = TRACKS[i].hz;
-        sourceChanged();
-        drawAudioControls();
-      }
+    for (int r = 0; r < VISIBLE; r++)
+      if (trackBox(r).hit(x, y, 2)) selectTrack(r);
+    int maxTop = trackCount() > VISIBLE ? trackCount() - VISIBLE : 0;
+    if (UP_BTN.hit(x, y, 4) && listTop > 0) { listTop = listTop > VISIBLE ? listTop - VISIBLE : 0; drawTrackList(); }
+    if (DOWN_BTN.hit(x, y, 4) && listTop < maxTop) { listTop = listTop + VISIBLE < maxTop ? listTop + VISIBLE : maxTop; drawTrackList(); }
     if (PLAY_BTN.hit(x, y, 6)) { want.on = !want.on; sourceChanged(); drawAudioControls(); }
   } else if (page == SETTINGS) {
     if (APOD_ROW.hit(x, y)) { want.apod = !want.apod; sourceChanged(); drawApod(); }

@@ -18,6 +18,14 @@ two formats (--format):
         -> 30 kB per second of audio.
     nibble (for array24_music.py): one width k = 0..15 for all channels, E = sin(pi k / 32).
         4 bits, 2 periods per byte, high nibble first -> 20 kB per second.
+    u8 (for the source board's sd card, array24_ui.py): the same 64 dac6 levels, one byte per
+        period (0..63), unpacked so the esp32 can stream it straight into CMD -> 40 kB per second.
+        a whole song (--len longer than the track just stops at its end), ~8-12 MB:
+        uv run music_to_bin.py ../../../../assets/music/world_hold_on.mp3 --format u8 \
+            --start 0 --len 600 --max-kb 30000 -o bins/sd/World_Hold_On.bin
+        the source board lists every .bin in the card's root and shows the file name with
+        '_' -> ' ' ("World Hold On"), so name the output the way it should appear. bins/sd/
+        holds only these, so `cp bins/sd/*.bin /Volumes/<card>/` (other .bins would show up too).
 
 flash budget: the pico w micropython build has an 848 KB littlefs filesystem. code takes
 ~32 KB, so ~816 KB is left = ~27 s (dac6) / ~40 s (nibble). default keeps it < 0.5 MB.
@@ -37,12 +45,12 @@ S = 32  # output ticks per carrier period (array24 S)
 # set by use_format(): level index -> on-beam carrier amplitude
 LEVELS_E = LEVELS_E2 = None
 K_MAX = None
-BYTES_PER_S = {"dac6": FS * 3 // 4, "nibble": FS // 2}
+BYTES_PER_S = {"dac6": FS * 3 // 4, "nibble": FS // 2, "u8": FS}
 
 
 def use_format(fmt):
     global LEVELS_E, LEVELS_E2, K_MAX
-    if fmt == "dac6":
+    if fmt in ("dac6", "u8"):
         import dac_levels  # same file the board runs
 
         LEVELS_E = np.array(dac_levels.LEVEL_E)
@@ -54,6 +62,8 @@ def use_format(fmt):
 
 def pack(k, fmt):
     k = np.asarray(k, np.uint32)
+    if fmt == "u8":
+        return k.astype(np.uint8).tobytes()
     if fmt == "nibble":
         k = np.append(k, np.zeros(len(k) % 2, np.uint32))
         return ((k[0::2] << 4) | k[1::2]).astype(np.uint8).tobytes()
@@ -145,7 +155,7 @@ def main():
     ap.add_argument("-o", "--out", type=Path, default=Path(__file__).with_name("song.bin"))
     ap.add_argument("--start", type=float, default=30.0, help="clip start (s)")
     ap.add_argument("--len", type=float, default=15.0, help="clip length (s); 30 kB/s dac6, 20 kB/s nibble")
-    ap.add_argument("--format", choices=("dac6", "nibble"), default="dac6")
+    ap.add_argument("--format", choices=("dac6", "nibble", "u8"), default="dac6")
     ap.add_argument("--f-lo", type=float, default=300.0)
     ap.add_argument("--f-hi", type=float, default=5000.0)
     ap.add_argument("--m", type=float, default=0.9, help="SRAM modulation depth")

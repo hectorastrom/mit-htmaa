@@ -136,13 +136,25 @@ transducers at 48Vpp. We support these bridges with a bypass cap and bulk cap.
 ### VM supply and modulation
 
 VM is the H-bridge supply rail. On the bench, we feed it from a fixed or
-adjustable power supply. In deployment, a separate source board generates the
+adjustable power supply. In deployment, the H-bridges are driven with a 
 variable-duty-cycle VM signal. Each module takes VM in through the left socket,
 uses it to drive its own columns, and passes it through the right header so we
 can daisy-chain more modules.
 
 
-# BOM
+## Design
+
+We design our array to one long horizontal (column-length) array with multiple
+rows. The number of rows controls vertical directivity, while number of columns
+controls horizontal directivity. All transducers in a shared column can be
+driven with the same signal (same H-bridge). Columns / independently phased
+channels are updated at the same cadence by pre-loading them with a PIO each
+25µs cycle then writing the bits simultaneously. 
+
+> More on this in the [Design](final-project/design.md) page
+
+
+## BOM
 *Prices below are public supplier prices in USD for the parts used per module.
 We paid less by ordering in bulk and getting discounts through MIT. The header
 links are retail examples for pricing the strips we cut to length in the lab.*
@@ -158,17 +170,6 @@ links are retail examples for pricing the strips we cut to length in the lab.*
 | [Six-pin right-angle socket header](https://www.lcsc.com/product-detail/C46061770.html) | 1 | $0.2192 | $0.22 |
 | [Six-pin right-angle pin header](https://www.digikey.com/en/products/detail/sullins-connector-solutions/GEC06SBSN-M89/862277) | 1 | $0.98 | $0.98 |
 | **Estimated parts total per module** | | | **$41.07** |
-
-# Design
-
-> More on this in the Design page, which needs to be updated to reflect the new
-> linear array design over the hexagonal bundle we were originally planning.
-
-One long array, multiple rows. Number of rows controls vertical directivity,
-while number of columns controls horizontal directivity. All transducers in a
-shared column can be driven with the same signal (same H-bridge). Columns /
-independently phased channels are updated at the same cadence by
-pre-loading them with a PIO each 25µs cycle then writing the bits simultaneously. 
 
 ---
 # KiCad Design
@@ -286,6 +287,10 @@ functional, and well within the means of JLCPCB to manufacture.
 ![](final-module-F_Cu.svg)
 ![](final-module-B_Cu.svg)
 {{end group}}
+
+The final design files were exported using the [Fabrication
+Toolkit](https://github.com/bennymeg/Fabrication-Toolkit), sent to Anthony for
+review, then ordered on JLCPCB. 
 
 ---
 
@@ -463,7 +468,7 @@ working I figure I should cut my losses and proceed with this board. I'll make
 another module before demo day that might have all functioning channels as well.
 
 ---
-For documentation on the programming of the modules, visit [the firmware section](firmware.md).
+For documentation on the programming of the modules, visit [the firmware section](final-project/firmware.md).
 
 
 ---

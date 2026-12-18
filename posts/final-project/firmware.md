@@ -158,6 +158,63 @@ This runs offline with
 [music_to_bin.py](ROOT/code/array-tests/music_to_bin.py). The motivation for this process
 was discovered in [signals.ipynb](ROOT/code/signals/signals.ipynb).
 
+## CMD and SYNC Packets
+
+How do we keep all 24 channels in sync if half of them are on a different Pico?
+
+The ESP32 broadcasts a 40kHz square wave (`SYNC`) to all modules. At each rising
+edge we start sending one byte on `CMD`, most significant bit first.
+
+- For **tones**, we send the steering angle while driving the transducers, and
+  alternate between sending volume (including apodization) and focal depth while
+  braking. How often we toggle between driving and braking determines the pitch.
+- For **music**, we use 6 bits for amplitude, leaving just 2 bits for steering
+  (-20°, 0°, 20°, 40°).
+
+> Why only a byte? I was in a rush to get the firmware working and played it
+> safe. I never tested how many bits I could reliably send in 25µs, how finely
+> I could divide up that period on the Pico, or how many amplitude levels I
+> could use. If I had another week, I'd start by widening `CMD`. Even one more
+> bit would let us steer to 8 angles while playing music.
+
+We use the word select and data pins of the ESP32's I2S peripheral as `SYNC`
+and `CMD`, respectively. Here's the setup in
+[source.hpp](ROOT/code/final-array/source-board/include/source.hpp):
+
+```cpp
+  i2s_std_config_t std = {
+    .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(CARRIER),
+    .slot_cfg = I2S_STD_MSB_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO),
+    .gpio_cfg = {
+      .mclk = I2S_GPIO_UNUSED,
+      .bclk = I2S_GPIO_UNUSED,
+      .ws = (gpio_num_t)PIN_SYNC,
+      .dout = (gpio_num_t)PIN_CMD,
+      .din = I2S_GPIO_UNUSED,
+      .invert_flags = {false, false, false},
+    },
+  };
+  std.slot_cfg.ws_pol = true;             // SYNC high during the first (left) slot = bits 7..4
+  ESP_ERROR_CHECK(i2s_channel_init_std_mode(tx, &std));
+```
+
+There's one catch. We've configured I2S to send 16 bits each for the left and
+right speakers, so we have 32 bits to fill with our 8. We just repeat each bit
+4 times so it lasts 25µs / 8 = 3.125µs.
+
+```cpp
+uint16_t spread(uint8_t nib) {            // 4 bits -> 16 bits, each bit 4 times, MSB first
+  uint16_t out = 0;
+  for (int i = 3; i >= 0; i--) out = (out << 4) | (((nib >> i) & 1) ? 0xF : 0x0);
+  return out;
+}
+
+inline void put(uint16_t* buf, int i, uint8_t code) {
+  buf[2 * i] = spread(code >> 4);
+  buf[2 * i + 1] = spread(code & 0xF);
+}
+```
+
 ---
 
 # Modules
@@ -167,15 +224,13 @@ staircase wave, and output drive/brake signals to all the channels. Modules are
 flashed in firmware with their physical identity, e.g. "You are the module on
 the left, so you have channels 0-11". 
 
-## The H-Bridge Signal
-
-
-## Testing Sound Over Ultrasound
+### Testing Sound Over Ultrasound
 As the first test to make sure my speakers are working, I run a script called
 [all-12-tone.py](ROOT/code/module-tests/all-12-tone.py). This
 script is the sanity check that we can demodulate ultrasound into something
 audible, and serves as the foundational recipe that all more complicated modules
 are built-off of.
+
 {{hide}}
 This script was written by Claude Opus 5.5, but we'll understand it together
 here. 
@@ -388,20 +443,109 @@ First we assemble the program and configure pin groups.
 
 {{end hide}}
 
+## Overview
+We have 25µs to read a byte, compute 12 phase shifts and write a staircase
+wave to each of 12 H-bridges. Luckily there are only $2^8 = 256$ possible
+bytes, so we can do all the math ahead of time.
 
+We divide each period into 32 **ticks**. At boot,
+[array24_ui.py](ROOT/code/final-array/modules/array24_ui.py) builds a look-up
+table with one row per possible `CMD` byte. Each row contains 32 words, each
+telling us which pins should be HIGH at that tick, phase shifts included.
+That's $256 \times 32 \times 4$ bytes = 32kB per Pico.
 
+Every additional bit we could extend `CMD` would double the number of rows in
+our table. If we also went from 32 to 64 ticks, we'd halve our smallest phase
+shift from 11.25° to 5.625°, but now our table would take up 128kB per Pico.
 
+## PIOs and DMAs
+How do we play sound without involving the CPU?
 
----
+1. At the rising edge of `SYNC`, one PIO state machine (`decoder_prog`) starts
+   reading `CMD` one bit at a time and computes the address of its row.
+1. One DMA (direct memory access) channel passes this address to a second DMA
+   channel, which feeds the 32 words to the other PIO state machine.
+1. At the **next** rising edge of `SYNC`, this state machine (`output_prog`)
+   starts writing to all 12 H-bridges simultaneously, one word every 100 clock
+   cycles (one tick).
 
+So while we're playing one byte we're already reading the next. Both modules
+are exactly one period (25µs) behind the source board.
 
-TODO: add phased array offsets when it's done
+### Reading CMD
+Each row is 32 words $\times$ 4 bytes = 128 bytes long. So to get the address
+of our row we just append 7 zeros to the end of `CMD` (multiply by $2^7$)
+and prepend the upper 17 bits of the table's starting address, stored in `Y`.
+
+```python
+@rp2.asm_pio(in_shiftdir=rp2.PIO.SHIFT_LEFT)
+def decoder_prog():
+    # @5.12 mhz (128 cycles/period, 16 per bit). y = table_base >> 15 (set at start).
+    # pushes (y << 15) | (byte << 7) = address of that byte's table.
+    wrap_target()
+    wait(0, gpio, 28)
+    wait(1, gpio, 28)  # c0: sync rising edge
+    in_(y, 17)  # c1
+    set(x, 7)[4]  # c2..c6
+    label("bit")
+    in_(pins, 1)  # sample at c7, 23, ..., 119 (~mid-bit), msb first
+    jmp(not_x, "done")
+    nop()[12]
+    jmp(x_dec, "bit")  # 16 cycles per bit
+    label("done")
+    in_(null, 7)
+    push(noblock)  # c122, ready for next edge at c124 (edge at c128)
+    wrap()
+```
+
+### Writing to the H-bridges
+Each `nop()[31]` takes 1 cycle to do nothing and waits another 31 cycles.
+Three of these give us 96 cycles. Add the `pull`, `mov` and two jumps and
+we have exactly 100 cycles between writes.
+
+```python
+@rp2.asm_pio(out_init=(rp2.PIO.OUT_LOW,) * N_OUT_INIT)
+def output_prog():
+    # @128 mhz. edge -> first word after 3 cycles, then one word every 100 cycles.
+    label("top")
+    wait(0, gpio, 28)
+    wait(1, gpio, 28)  # sync rising edge
+    set(x, 31)
+    label("tick")
+    pull()  # 1
+    mov(pins, osr)  # 1
+    jmp(not_x, "top")  # 1   (after 32nd word: back to waiting, ~94 cycles early)
+    nop()[31]  # 32
+    nop()[31]  # 32
+    nop()[31]  # 32
+    jmp(x_dec, "tick")  # 1   = 100 cycles per tick
+```
+
+## Summing DAC
+If we only use pulse widths of 0-15 ticks for music, how did we get 64
+amplitude levels?
+
+Say we drive 12 channels for 4 ticks and the other 12 for 5 ticks per half
+period. The waves add in phase **at the target**, giving us an amplitude halfway
+between the two (so effectively 4.5 ticks) at that target. We can think of the array itself acting as a **digital-to-analog converter** (DAC).
+
+[dac_levels.py](ROOT/code/final-array/modules/dac_levels.py) adds a tick to
+one channel at a time, spreading the extra ticks across the array. Of the
+$24 \times 15 + 1 = 361$ possible settings in this sequence (24 channels, 15
+steps, +1 for all off), we pick 64 roughly
+evenly spaced in $E^2$, since that's what the air demodulates.
+
+Why 64? That's just what fits in the 6 bits we left for amplitude. We could
+also spend that extra bit on `CMD` to get 128 levels and keep the same 4
+steering angles. I'd expect less quantization noise, but I never tested how
+much better the music would actually sound.
 
 ---
 
 # Artifacts
 
 {{downloads}}
+[final-array](https://forge.cba.mit.edu/863.26/hector.astrom/src/branch/main/week-artifacts/final-project/code/final-array)
 [signal.ipynb](ROOT/code/signals/signal.ipynb)
 [all-12-tone.py](ROOT/code/module-tests/all-12-tone.py)
 {{end downloads}}

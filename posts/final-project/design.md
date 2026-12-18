@@ -116,12 +116,68 @@ all my experience printing.
 In addition to designing everything, ChatGPT provided us with some beautiful
 assembly instructions at [ASSEMBLY.md](ROOT/cad/array-enclosure/ASSEMBLY.md)
 
-However, I would hate to adulterate the internet with slop instructions for those
-who might ever want to reproduce it. So instead I document my assembly here in
-human language. 
+Here's the brief, but human version.
 
-TODO: assembly
+![Parts after printing and cutting](start-parts.png)
 
+We begin by adding heat set inserts into each of the 3D printed parts. There are
+38 total M3 inserts. All I had access to were very short `3mm` inserts, so the
+holes are slightly tighter at the top for 3mm with a cavity beneath for molten
+plastic to eject into and minimally interfere with the screw that will
+eventually pass through.
+
+![All parts with heat set inserts applied](heatset-inserts.png)
+
+Screwing into any part can be firm to begin with, as we push that bit of molten
+plastic that has again hardened out from the path of the screw.
+
+![See the bit of molten plastic we have to screw through at the bottom, and a
+screw that's already done it at the top](molten-plastic.png)
+
+The first step is to assemble the base, with two hinges and two level stands.
+The screws pass through the acrylic and lock against the threads in the inserts. 
+
+![Assembled base](base.png)
+
+I build the back plate of the assembly that holds the modules. This part holds
+the source board with a 3D printed part that turns a M3 connection to the M2
+connection of the three holes on the source board. I got daring in the design of
+the source board by thinking that M2 would be fine to use since it made the
+profile of the board significantly smaller, but this added additional difficulty
+of not having any inserts available for M2. 
+
+To solve this, we use the threads on the metal M2 screw itself to drill through
+the plastic. The holes that we printed were too tight for this, so we use a
+`1.60mm` drill bit to tap wider holes for the M2 nuts.
+
+![Tapping the M2 holes](m2-tap.png)
+
+That fixed the problem, so we mounted the board.
+
+![Finished back plate](mounted-source-board.png)
+
+With the back plate complete, we attached the side acrylic panels, and top and
+bottom brackets.
+
+Finally, we placed the modules inside. We had to glue small spacers in each
+corner so that the modules were level with the front plane of the assembly.
+I must have messed up the M3 mounting hole placement in my mock CAD of the
+modules, since these holed spacers blocked the path from screw -> bracket. In
+any case, a small plastic clamp at the top and bottom held the modules firmly
+in place.
+
+![Mounting the modules in the enclosure. They're fastened here by the clamping
+force of the top and bottom clamps](modules-in-enclosure.png)
+
+Because I forgot to cut holes at the top bracket for the microUSB connection to
+the Picos, I used the ultrasonic knife to cut holes.
+
+![Back of the assembled enclosure](back-enclosure.png)
+
+A day later we revised this assembly by printing brackets with dedicated holes
+for the Pico microUSBs, and a wider clamp to more firmly secure the modules. 
+
+![Bracket v2, with holes at the top for the Picos and wider clamp](improved-bracket.png)
 
 # BOM
 

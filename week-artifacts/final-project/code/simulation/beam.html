@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizontal beam pattern</title>
+<style>
+body {margin:8px;color:#24231f;font:15px Georgia,serif}
+canvas {width:100%;height:230px;display:block;background:#fffdf3}
+label {display:flex;align-items:center;gap:8px;margin:12px 0}
+input[type=range] {min-width:0;flex:1;accent-color:#963c26}
+output {width:54px;text-align:right;font-variant-numeric:tabular-nums}
+div {display:flex;justify-content:space-between;align-items:center}
+button {font:inherit;background:#fffdf3;border:1px solid #999;padding:4px 10px;border-radius:4px;cursor:pointer}
+</style>
+<canvas role="img" aria-label="Far-field pressure relative to the steered peak, from minus 90 to 90 degrees"></canvas>
+<label>Steering <input id="angle" type="range" min="-75" max="75" value="0"><output></output></label>
+<label>Channels <input id="count" type="range" min="3" max="48" value="24"><output></output></label>
+<label>Pitch <input id="pitch" type="range" min="3" max="10" step=".5" value="5"><output></output></label>
+<div><label><input id="hann" type="checkbox">Apodization</label><button>Reset</button></div>
+<script>
+const canvas=document.querySelector('canvas'), g=canvas.getContext('2d')
+const [angle,count,pitch,hann]=document.querySelectorAll('input')
+const rad=Math.PI/180
+function response(theta,steer,n,d,taper){
+  const phase=2*Math.PI*d/8.575*(Math.sin(theta*rad)-Math.sin(steer*rad))
+  let re=0,im=0,total=0
+  for(let i=0;i<n;i++){
+    const w=taper ? Math.sin(Math.PI*i/(n-1))**2 : 1
+    re+=w*Math.cos(i*phase)
+    im+=w*Math.sin(i*phase)
+    total+=w
+  }
+  return 20*Math.log10(Math.hypot(re,im)/total)
+}
+function draw(){
+  const w=canvas.clientWidth, h=canvas.clientHeight, scale=devicePixelRatio
+  canvas.width=w*scale
+  canvas.height=h*scale
+  g.scale(scale,scale)
+  const x=a=>42+(w-62)*(a+90)/180, y=db=>20-db*(h-50)/40
+  g.font='12px Georgia'
+  g.strokeStyle='#dad7ca'
+  g.fillStyle='#45423b'
+  g.textAlign='right'
+  g.beginPath()
+  for(let db=0;db>=-40;db-=10){
+    g.moveTo(x(-90),y(db));g.lineTo(x(90),y(db))
+    g.fillText(db+' dB',37,y(db)+4)
+  }
+  g.textAlign='center'
+  for(let a=-90;a<=90;a+=30){
+    g.moveTo(x(a),y(0));g.lineTo(x(a),y(-40))
+    g.fillText(a+'°',x(a),h-10)
+  }
+  g.stroke()
+  g.beginPath()
+  g.strokeStyle='#963c26'
+  g.lineWidth=1.8
+  for(let i=0;i<=1800;i++){
+    const a=i/10-90, db=response(a,+angle.value,+count.value,+pitch.value,hann.checked)
+    g.lineTo(x(a),y(Math.max(-40,db)))
+  }
+  g.stroke()
+  for (const [input,unit] of [[angle,'°'],[count,''],[pitch,'mm']]){
+    input.nextElementSibling.value=input.value+unit
+  }
+}
+document.oninput=draw
+document.querySelector('button').onclick=()=>{
+  for(const input of [angle,count,pitch]) input.value=input.defaultValue
+  hann.checked=false
+  draw()
+}
+window.onresize=draw
+draw()
+</script>
+</html>

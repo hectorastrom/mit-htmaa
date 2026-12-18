@@ -9,6 +9,17 @@ post-updated: 2026-12-18
 This section describes the firmware that control both the source board and
 modules.
 
+> Regrettably, the firmware was one of the final pieces I left to work on for the
+> final project, given that it relied on functional electronics. Therefore, all
+> lines of code are written by Claude Opus 5.5, driven to obscurity by the
+> tendency of LLMs to "*cross all t's and dot all i's*".
+> 
+> As a consequence, the final firmware devolved into an, in my opinion,
+> inelegant solution to a simple problem that solved for too many features all
+> at once. If I were given a chance to redo this project, **I would spend at least
+> $5\times$ as much time on the firmware as I did here.** This would come at the
+> cost of having only a single module built and a simpler enclosure. 
+
 # The Transducer Signal
 Before writing any code, it's good to know what we want our signal to look like. 
 

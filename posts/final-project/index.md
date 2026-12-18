@@ -5,6 +5,8 @@ post-updated: 2026-12-18
 ---
 ![The Ultrasonic Phased Array](summary_slide.png "raw")
 
+![Demo video](https://youtu.be/9r7gAwZ0clE)
+
 # Overview
 
 My HTMAA final project is an 12cm aperture ultrasonic phased array: a highly directional

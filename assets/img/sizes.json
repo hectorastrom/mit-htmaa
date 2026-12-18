@@ -165,6 +165,8 @@
   "week-12/xiao-courtyard": [612, 686, "011023", "021125", "021125", "011024"],
   "week-12/xiao-touchscreen-routing": [568, 1240, "000F23", "0D1427", "0B2538", "051326"],
   "week-13/baby-board-input": [1064, 1218, "021125", "79452E", "573838", "663929"],
+  "week-13/enclosure-back": [1024, 768, "BCB3A5", "918476", "C3B59F", "B3ACA6"],
+  "week-13/enclosure-front": [1024, 768, "9A938C", "8C8177", "A99A87", "B7B0AA"],
   "week-13/female-header-connection": [1990, 944, "8F8B89", "B0A7A0", "D7D0C9", "706D6B"],
   "week-13/source-board-output": [648, 934, "703037", "021125", "62363B", "7C4A53"],
   "week-2/arrange": [3006, 1564, "333946", "333643", "2E323B", "404753"],

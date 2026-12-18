@@ -1,17 +1,15 @@
 ---
 title: Week 13 - System Integration
 post-created: 2026-12-06
-post-updated: 2026-12-06
-source: 
+post-updated: 2026-12-18
+source: https://academy.cba.mit.edu/classes/system_integration/index.html
 ---
-{{hide}}
-![Description of final result](final-result)
-{{end hide}}
+
+![Finalized enclosure containing modules and source board](enclosure-front.png)
 
 The goal of this week was to work on system integration for our final projects.
 To me, that meant writing code to generate the `SYNC` and `CMD` signals from the
-source board -> the baby board ([week 9](week-9.md)), designing an enclosure for
-when the module arrives, and updating my final project documentation to be more
+source board -> the baby board ([week 9](week-9.md)), building an enclosure, and updating my final project documentation to be more
 chronological and up-to-date.
 
 {{hide}}
@@ -102,15 +100,60 @@ board makes this signal from a combination of three parameters:
 
 The complicated one is the amplitude of the sound. 
 
+I worked on a notebook called
+[signals.ipynb](ARTIFACTS/final-project/code/signals/signal.ipynb) that demonstrated
+the structure of the `SYNC` signal. In the end, I realized that *because* the
+ESP32-S3 doesn't have any PIOs, it does **not** make sense to generate the
+`SYNC` signal separately there and then force downstream PIOs to read and
+re-write it. Better to do is to send the content of the data we hope to stream
+over the H-bridges (e.g. the byte of sound amplitude of the music at that
+moment) and to have the Pico's build the actual moment-to-moment staircase wave. 
+
+> I was unable to write more about the signal design of our final project.
+> Descriptions of the signals can be found at the [firmware page](final-project/firmware.md) of my final project.
+
+---
+
+# Connecting Source Board and Module
+> Complete documentation of this integration process can be found at the
+> [integration page](final-project/integration.md) of my final project.
+
+Electrical integration of the source board and modules proved more challenging
+that expected. There were multiple shorts — one from a multimeter probe bridging
+20V and GND and one from hot-plugging the two boards together. These shorts were
+fixed by replacing the microcontrollers which were fried in the process. All
+other components survived. 
+
 ---
 
 # Enclosure Design
+
+> This work was completed after this week, but is relevant to document here. The
+> complete documentation can be found at the [physical design
+> page](final-project/design.md) of my final project.
+
+For the enclosure, I wanted something that could simply hold the modules
+together, place the source board accessibly on the opposite face so that the
+array could be steered from behind, and feature an adjustable angle alignment so
+the Y range could be changed.
+
+The process of creating this involved gathering measurements of all relevant
+features of my two boards, brainstorming a kickstand design, and then using LLMs
+(GPT 6.3 Astra) to complete the CADs. While I have done all the CAD myself in
+prior weeks, the rushed timeline on this final project pushed me to use AI,
+which worked very well.
+
+Here's a picture of the final result:
+{{group w=1 | The complete assembled enclosure}}
+![](enclosure-front.png)
+![](enclosure-back.png)
+{{end group}}
 
 ---
 
 # Other work
 ## Final project updates
-I (TODO:) updated my final project documentation to be easier to navigate. Last
+**Documentation**: I updated my final project documentation to be easier to navigate. Last
 week in random review, I noticed that Neil had considerable difficulty tracking
 what had and hadn't been done with my project thus far, all because the final
 project tracking is split into multiple disconnected pages without information
@@ -134,3 +177,7 @@ desperately to be updated. In particular, I want to:
 ---
 
 # Artifacts
+
+{{downloads}}
+[signal.ipynb (SYNC signal structure)](ARTIFACTS/final-project/code/signals/signal.ipynb)
+{{end downloads}}

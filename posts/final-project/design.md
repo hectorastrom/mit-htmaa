@@ -1,7 +1,7 @@
 ---
 title: Final Project - Physical Design
 post-created: 2026-10-19
-post-updated: 2026-12-13
+post-updated: 2026-12-18
 ---
 > See the [project map](final-project/index.md#map) to see how it all comes together.
 
@@ -122,6 +122,21 @@ human language.
 
 TODO: assembly
 
+
+# BOM
+
+| Component | Quantity | Price / Unit | Total Price |
+|---|---:|---:|---:|
+| [Clear cast acrylic, 12 × 24 in, nominal 3/16 in](https://llpierce.com/0-177-3-16-inch-x-12-x-24-cast-acrylic-sheet-clear/) | 1 sheet | $15.19 | $15.19 |
+| [PETG filament, 1.75 mm](https://store.tecbears.com/products/tecbears-petg-3d-printing-filament-1-75mm-1kg-spool2-2-lbs) | 190 g | $17.99 / kg | $3.42 |
+| [M3 brass heat-set insert, 3 mm long](https://cnckitchenus.store/products/heat-set-insert-m3-x-3-short-version-100-pieces) | 38 | $10.90 / 100 | $4.14 |
+| [M3 × 10 mm button-head screw, acrylic panels](https://boltsandnuts.com/products/m3-0-5x10-stainless-a2-70-button-head-socket-cap-screws) | 30 | $0.07 | $2.10 |
+| [M3 × 12 mm button-head screw, clamp caps](https://boltsandnuts.com/products/m3-0-5x12-stainless-a2-70-button-head-socket-cap-screws) | 8 | $0.07 | $0.56 |
+| [M3 × 20 mm button-head screw, pivots and track locks](https://boltsandnuts.com/products/m3-0-5x20-stainless-a2-70-button-head-socket-cap-screws) | 6 | $0.10 | $0.60 |
+| [M3 nylon-insert locknut](https://boltsandnuts.com/products/m3-0-5-a2-70-stainless-steel-nylon-insert-hex-jam-nuts-copy) | 6 | $0.10 | $0.60 |
+| [M2 × 6 mm self-tapping screw, controller tray](https://business.walmart.com/ip/100pcs-M2-x-6mm-Stainless-Steel-Pan-Round-Head-Self-Tapping-Screws/685660932) | 3 | $9.99 / 100 | $0.30 |
+| **Estimated parts total per enclosure** | | | **$26.91** |
+
 ---
 # Appendix
 
@@ -135,6 +150,14 @@ TODO: assembly
 
 ![Complete transmitter can](transmitter-cad-model.png)
 
+
+---
+
+# Artifacts
+
+{{downloads}}
+[ASSEMBLY.md (array enclosure)](ROOT/cad/array-enclosure/ASSEMBLY.md)
+{{end downloads}}
 
 ---
 [Back to final project home](final-project/index.md)

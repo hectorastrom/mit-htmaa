@@ -1,7 +1,7 @@
 ---
 title: Final Project - Firmware
 post-created: 2026-12-12
-post-updated: 2026-12-12
+post-updated: 2026-12-18
 ---
 > See the [project map](final-project/index.md#map) to see how it all comes together.
 
@@ -357,6 +357,15 @@ First we assemble the program and configure pin groups.
 
 
 TODO: add phased array offsets when it's done
+
+---
+
+# Artifacts
+
+{{downloads}}
+[signal.ipynb](ROOT/code/signals/signal.ipynb)
+[all-12-tone.py](ROOT/code/module-tests/all-12-tone.py)
+{{end downloads}}
 
 ---
 [Back to final project home](final-project/index.md)

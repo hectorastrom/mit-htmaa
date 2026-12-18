@@ -2,7 +2,7 @@ export const posts = [
   { slug: "week-1", title: "Week 1: Final Project Ideation" },
   {
     slug: "week-2",
-    title: "Week 2: Project Management, Computer-Controlled Cutting",
+    title: "Week 2: Laser Cutting",
   },
   {
     slug: "week-3",
@@ -42,7 +42,7 @@ export const posts = [
   },
   {
     slug: "week-12",
-    title: "Week 12: User Interfaces, Networking",
+    title: "Week 12: User Interfaces",
   },
   {
     slug: "week-13",

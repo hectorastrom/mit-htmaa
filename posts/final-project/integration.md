@@ -70,3 +70,12 @@ I tested the new array with my
 **all 12 channels** properly functioning.
 
 I am not confident enough to reattach this to the board and try again. 
+
+---
+
+# Artifacts
+
+{{downloads}}
+[blink.py](ROOT/code/module-tests/blink.py)
+[all-12-tone.py](ROOT/code/module-tests/all-12-tone.py)
+{{end downloads}}

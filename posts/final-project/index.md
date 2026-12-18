@@ -1,11 +1,8 @@
 ---
 title: Final Project - Sound Laser Planning
 post-created: 2026-09-26
-post-updated: 2026-12-12
+post-updated: 2026-12-18
 ---
-> **NOTE**: This is the final project tracking page. This is *not* a completed
-> final project, and is continuously a work in progress. Check back over the
-> semester to see how the page fleshes out.
 
 # Map
 
@@ -113,17 +110,17 @@ utility of duty cycle variation still stands.
     shifts and drive each transducer. I also designed the enclosure. Everything
     was assembled by hand.
 - **What materials and components were used?**
-  - A complete BOM for a module can be found in [the module
-    page](modules.md#bom). TODO: add BOM to source board page and mechanical
-    design page.
+  - Complete BOMs can be found in [the module page](modules.md#bom), [the source
+    board page](source-board.md#bom), and the [physical design page](design.md#bom)
 - **Where did they come from?**
   - Materials were available in the MIT EECS EDS (Electronic Design Studio) or
     otherwise ordered from digikey and Alibaba. Notably, the transducers
     were ordered in bulk from Alibaba, and the module PCBs were fabricated by
     JLCPCB.
 - **How much did they cost?**
-  - Please refer to the BOM of each part in [module](modules.md#bom), TODO:
-    other BOMs
+  - Please refer to the BOM of each system. To summarize, each module costs
+    ~$50, the source board costs $35, and the enclosure costs $25. In total, the
+    final systems cost **~$160**. 
 - **What parts and systems were made?**
   - All boards were designed by myself, and the source PCB was fabricated in
     EDS out of a single piece of FR1-Cu stock. The module PCBs were made by
@@ -140,20 +137,28 @@ utility of duty cycle variation still stands.
     Can a phased array be controlled entirely using $4 microcontrollers, or do
     the speed requirements demand an FPGA?
 - **What worked? What didn't?**
+    - **WORKED**: Tones and complete music played using ultrasound, rudimentary steering using
+      electronic phase delays, focused column of sound felt when physically moved, functional and
+     intuitive UI.
+    - **DIDN'T WORK**: Precise and predictable electronic steering to a target, low
+      distortion music playback.
 - **How was it evaluated?**
+    - Audibly, using both microphones and human feedback. For **steering**, I would ask peers to
+      stand at various distances from the array (0.5-3m) and ask them to show
+      with their hands where they detect the beam of sound traveling. I would
+      compare this against where I expect. For **audio**, I would compare the
+      quality of the sound from my MacBook speakers (expected) against that of
+      the phased array. Thus, all evaluation of performance was subjective. 
+    - If I had more time, I would build a small evaluation board consisting of a
+      microcontroller, accelerometer, and 40kHz receiver which could be dragged
+      around in the field of the phased array. This would generate a precise
+      plot of 2D position in space against amplitude of sound to get a clear
+      view of the directivity of the speaker.
 - **What are the implications?**
   - First ever reproducible and modular design of a phased array that anyone
     with maker shop access can build. Contrast to prior designs which require
-    specialized components or processes.
-
+    specialized components (custom transducers, [high voltage
+    BGAs](https://www.microchip.com/en-us/product/hv583)), knowledge (FPGA
+    programming) or processes (micro soldering).
 
 ---
-
-# Demo Ideas
-- Mosquito buzzing ear-to-ear
-- Long distance
-- Reflections
-- [Cymatics](https://en.wikipedia.org/wiki/Cymatics): Baby powder to see sound
-  waves midair
-- Sweeping a sound across a semi-circle of people, and having people raise their
-  hand when they can hear it 

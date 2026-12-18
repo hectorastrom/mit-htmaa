@@ -1,7 +1,7 @@
 ---
 title: Final Project - Modules
 post-created: 2026-10-31
-post-updated: 2026-12-12
+post-updated: 2026-12-18
 ---
 > See the [project map](final-project/index.md#map) to see how it all comes together.
 
@@ -169,7 +169,8 @@ links are retail examples for pricing the strips we cut to length in the lab.*
 | [CDBM1100-G Schottky diode](https://www.digikey.com/en/products/detail/comchip-technology/CDBM1100-G/2021250) | 1 | $0.65 | $0.65 |
 | [Six-pin right-angle socket header](https://www.lcsc.com/product-detail/C46061770.html) | 1 | $0.2192 | $0.22 |
 | [Six-pin right-angle pin header](https://www.digikey.com/en/products/detail/sullins-connector-solutions/GEC06SBSN-M89/862277) | 1 | $0.98 | $0.98 |
-| **Estimated parts total per module** | | | **$41.07** |
+| PCB | 1 | $40 / 5 | $8 |
+| **Estimated parts total per module** | | | **$49.07** |
 
 ---
 # KiCad Design
@@ -470,6 +471,17 @@ another module before demo day that might have all functioning channels as well.
 ---
 For documentation on the programming of the modules, visit [the firmware section](final-project/firmware.md).
 
+
+---
+
+# Artifacts
+
+{{downloads}}
+[place-cans.py](ROOT/kicad/final-module/place-cans.py)
+[all-12-tone.py](ROOT/code/module-tests/all-12-tone.py)
+[blank.py](ARTIFACTS/week-9/wave-test/blank.py)
+[tune.py](ARTIFACTS/week-9/wave-test/tune.py)
+{{end downloads}}
 
 ---
 

@@ -33,10 +33,6 @@ other students in the class made that I found to be *astonishing*.
 ## Learnings
 - Allow more time to work
 - Coding in C++ is actually pretty fun!
-
-## Remaining todo
-1. Particle collision physics
-
 ---
 
 # Planning
@@ -733,3 +729,14 @@ pre {
     line-height: 1.45;
 }
 ```
+
+---
+
+# Artifacts
+
+{{downloads}}
+[display-pixel.cpp](ROOT/fluid-sim/src/display-pixel.cpp)
+[single-particle-fall.cpp](ROOT/fluid-sim/src/single-particle-fall.cpp)
+[multi-particle-gravity.cpp](ROOT/fluid-sim/src/multi-particle-gravity.cpp)
+[multi-particle-dpad-gravity.cpp](ROOT/fluid-sim/src/multi-particle-dpad-gravity.cpp)
+{{end downloads}}

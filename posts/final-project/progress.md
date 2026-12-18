@@ -3,7 +3,7 @@ title: Final Project - Week-by-Week Progress
 post-created: 2026-09-26
 post-updated: 2026-12-12
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 ## Week-by-week Progress
 

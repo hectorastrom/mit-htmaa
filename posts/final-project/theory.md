@@ -3,7 +3,7 @@ title: Final Project - Theory
 post-created: 2026-10-11
 post-updated: 2026-11-21
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 The goal is to build a device capable of steering an audible sound beam toward a
 single person so narrow that the person standing next to them cannot hear it.

@@ -3,7 +3,7 @@ title: Final Project - Integration
 post-created: 2026-12-13
 post-updated: 2026-12-13
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 # Overview
 

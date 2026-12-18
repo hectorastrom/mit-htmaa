@@ -3,7 +3,7 @@ title: Final Project - Source Board
 post-created: 2026-11-12
 post-updated: 2026-12-12
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 # Overview
 This page describes the **source** board that controls high level instructions
@@ -24,7 +24,8 @@ sections of the final design: we use a [touchscreen](#touchscreens) to steer XZ,
 to angle Y, and a [USB-C PD trigger](#sourcing-power) to power our boards. 
 
 
-![From week 12: the steering UI running on the touchscreen of the source board](https://drive.google.com/file/d/1ZDPAGut1p4tgyMtx_nZP_nYuQI7x4pWJ/view?usp=drive_link)
+![UI
+walkthrough](https://drive.google.com/file/d/1OKwMvKYXiXSzcMXr5f-dxN7hxXQIDsqf/view?usp=drive_link)
 
 ---
 

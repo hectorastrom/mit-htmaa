@@ -1,87 +1,222 @@
 ---
-title: Final Project - Sound Laser Planning
+title: Final Project - Ultrasonic Phased Array
 post-created: 2026-09-26
 post-updated: 2026-12-18
 ---
-
-# Map
-
-Wondering where to look first? Here's a map! Hover over each section for links
-to the relevant pages. 
-{{start HTML}}
-<div class="treasure-map">
-<img src="assets/img/final-project/index/treasure-map.webp" onerror="this.onerror=null;this.src='posts/final-project/treasure-map.png'" alt="Treasure map of the project">
-<div class="spot" style="left:35%;top:68%;width:27%;height:30%"><span class="spot-cap"><b>Circuit Island</b>The source board and module circuits.<a href="weekly.html?post=final-project/source-board">Source board</a><a href="weekly.html?post=final-project/modules">Module design</a><a href="weekly.html?post=final-project/integration">Integration</a></span></div>
-<div class="spot" style="left:4.5%;top:67%;width:26%;height:25%"><span class="spot-cap"><b>Theory Ville</b>Phased arrays, interference, and non-linear acoustics.<a href="weekly.html?post=final-project/theory">Theory</a></span></div>
-<div class="spot" style="left:67%;top:14%;width:27%;height:35%"><span class="spot-cap"><b>CAD Clipper</b>Enclosure and mechanical design.<a href="weekly.html?post=final-project/design">Design</a></span></div>
-<div class="spot" style="left:68%;top:70%;width:28.5%;height:26%"><span class="spot-cap"><b>Firmware Wrecks</b>Pico PIO syncing, delay math, and the code that drives it.<a href="weekly.html?post=final-project/firmware">Firmware</a></span></div>
-<div class="spot" style="left:5%;top:18%;width:24%;height:27%"><span class="spot-cap"><b>Progress Cove</b>Week-by-week progress log.<a href="weekly.html?post=final-project/progress">Progress log</a></span></div>
-</div>
-{{end HTML}}
-
----
+![The Ultrasonic Phased Array](summary_slide.png "raw")
 
 # Overview
 
-![Abstract system diagram, depicting the links from UI -> source board ->
-modules](system-diagram.png)
+My HTMAA final project is an 12cm aperture ultrasonic phased array: a highly directional
+speaker that can be electronically steered to play any sound over demodulated
+40kHz ultrasound.
 
-## Description
-For my HTMAA final project, I will be building a "sound laser," capable
-of tracking individuals and directing a beam of sound to only one person out of
-two separated by <50cm. There are two main parts to this project:
-
-1. An acoustic phase array (*the hard part*)
-2. An interface for 2D steering
+I now will break down how this all works, with links to other pages to learn more.
 
 ## System Overview
 The system is a **source board** plus one or more identical **modules**.
 
 - **Source board**: LCD touchscreen for steering and the power conversion (PD
-  or barrel jack to `VM` and `5V`). Also generates the shared `SYNC` line and the
-  steering command.
+  or barrel jack to `VM` and `5V`). Generates the clock line `SYNC` and data line `CMD`.
 - **Module**: drives and assigns phase shifts to transducers. Composed of a Pico
-  W (lots of GPIOs) flashed with the module's identity, 12 H-bridges and 60 transducers. Each module is 5 rows
-      x 12 channel columns.
+ dev board, 12 H-bridges and 60 transducers. Each module is arranged into 5 rows
+ x 12 channel columns. 
 
 {{group w=1 | Source board next to a single module (3D render)}}
 ![](source-board-face)
-![](3d-module-back)
+![](assembled-module.png)
 {{end group}}
 
-Modules chain to each other, and the first one connects to the source, with five
-lines: `VM`, `5V`, `GND`, `CMD`, `SYNC`.
+Modules chain to each other, and the first one connects to the source, with six
+lines: `VM` (20V), `GND`, `5V`, `CMD`, `GND`, and `SYNC`.
 
-- **`SYNC`** is a 40kHz square wave. The **audio is encoded in its duty cycle**,
-  so one line carries both the carrier timing (the "beat of the drum") and the sound.
-- **`CMD`** carries the steering target (x, z), as well as syncing metadata. The source
-  broadcasts one target at a regular cadence. This information is shared across modules.
+![Two modules connected by their six pin headers](connected-modules.png).
 
-**Syncing** works by treating `SYNC` as a clock to re-trigger from, not
-something to phase-lock to. On each cycle, a Pico PIO state machine measures the
-incoming pulse width, then replays it on each transducer channel with *that*
-channel's phase delay.
-Because it re-syncs every cycle, there is no drift to correct, and the added
-cycle of latency is identical on every module. A module's identity gives the
-position of each of its transducers, and from that and the target in `CMD` it
-computes its own delays: linear across columns for horizontal steering, and
-quadratic for depth focus in the near-field.
+> The only limitation on the number of modules that can be chained is **power**
+> and **noise**. Each module empirically draws ~7.5W, so the supply must be sized
+> to power $N$ modules. Additionally, since modules are daisy-chained, there is a single path from 20V
+> back to GND which passes through all modules. Thus, as modules further from
+> the source board source power to drive their transducers, that can affect all
+> other modules in the chain. This is largely mitigated by the use of short-term
+> supply components in the form of bypass and bulk capacitors, but an overall
+> better design is a **mecca** ground loop, where modules have their own 20V and GND
+> connection back to source board. 
 
-![Overview of the SYNC and CMD signals](sync-cmd-overview.png)
+About the communication lines:
+- **`SYNC`** is a 40kHz square wave used to synchronize periods across modules.
+  It's a clock line: the "*beat of the drum*".
+- **`CMD`** carries the steering target (x, z) and audio content shared in a
+  single byte frame broadcast once per period. The first bit (MSB) starts at the
+ rising edge of `SYNC`. This information is shared across modules.
 
-A `.wav` file is just a sample of a sound's amplitude at each moment, implicitly
-encoding the frequency of the sound. The 40kHz carrier signal we drive each
-transmitter with can be thought of a sampling process, emitting discrete samples
-of sound at each 25µs interval. To encode amplitude, we vary the duty cycle of this 40kHz
-signal. 
+The device is controlled with an LCD touchscreen with three menus: steering,
+music, and settings. It takes a single USB-C cable to be powered, using a 30W brick. 
 
-![The duty cycle of a PWM is the digital equivalent to the amplitude of an analog
-signal.](am-sync-signal.png)
+I'll now overview each part of the fabrication process of the array.
 
-Small caveat: because we're replaying sound over ultrasound, operating inside the domain
-of non-linear acoustics, we don't directly map `.wav` amplitude -> PWM duty
-cycle (there is additional equalization and a square root), however the
-utility of duty cycle variation still stands.  
+---
+# Physical Design
+> For more information on the enclosure, read [the design page](design.md).
+
+The final assembled array is built of two modules and one source board. These
+are mounted onto a 3D printed and laser cut enclosure. The enclosure is built
+for the function of holding the modules in place, fixing the source board to the
+opposite face so it can be controlled with a user away from the line-of-sight of
+the beam, and an adjustable kickstand for usage at different heights. 
+
+![Modules are held in place by clips fastened by M3 screws](module-clips.png)
+
+![The source board is mounted on the back with M3 screws to the main ](source-board-mount.png)
+
+![Adjustable kickstand, with four angles: 10°, 20°, 30°, 42°](adjustable-kickstand.png)
+
+The enclosure is designed to hold just two modules, though could be trivially
+widened along a single axis to hold more modules. 
+
+---
+
+# Electronics
+> For more information on the electronics, read [the module](modules.md), 
+> [week 12](week-12.md), and [source board pages](source-board.md).
+
+## Source Board
+
+The source board contains a LCD touchscreen, USB-C PD trigger to negotiate up to
+20 V, a buck converter for a 5V rail for digital logic, an ESP32-S3 for control,
+and a 6-pin header to connect to the first module in the chain.
+
+![Assembled source board at the main menu page](source-board-face)
+
+## Modules
+
+Modules are designed as 12 channel phased array boards. The phased array is
+functional with a single module, but **all characteristics of the phased array
+(directivity, volume) are improved with the connection of more modules.** 
+
+![Taking two modules out of the
+enclosure](https://drive.google.com/file/d/1OkOXUsdHkZVk5pA6Ky_AAQkJ-yzZbjKB/view?usp=drive_link)
+
+One column is five 10 mm transducers. This column is driven by one
+[TB67H451FNG](https://www.digikey.com/en/products/detail/toshiba-semiconductor-and-storage/TB67H451FNG-EL/11568781)
+H-bridge with a "staircase" signal: a square wave with an adjustable BRAKE
+period in the middle. Bridges are driven by two separate GPIO pins which run
+differentially except when in a BRAKE state. Each leg swings between 0V and
+20V, and the transducer is connected between the two legs, so it sees the
+*difference* between them:
+
+| State | + leg | - leg | Voltage across transducer |
+|---|---|---|---|
+| High | 20 V | 0 V | +20 V |
+| Brake | 0 V | 0 V | 0 V |
+| Low | 0 V | 20 V | -20 V |
+
+The transducer sees a +-20V differential swing, which makes 40Vpp overall across
+each transducer.
+
+We make great use of the PIOs on each Pico, which are fast co-processors on the
+RP2040 MPU that can be programmed in assembly for insanely fast functions. In
+particular, one PIO state machine is used to read the byte sent each period by
+`CMD` (containing information about steering angle and sound content) and fetch
+the correct phase delays across the entire array, while the other PIO state
+machine writes those phase delays to each H-bridge GPIO. Whenever the sound
+source, steering direction, volume, or settings are changed on the touchscreen,
+the look-up table read by the `CMD` fetch PIO is rebuilt in <3s. 
+
+---
+
+# Firmware
+> For more information on the firmware, read [the firmware page](firmware.md).
+
+There are two separate sets of firmware: C++ on the ESP32-S3 (source board) and
+MicroPython on each module's Pico. The source board is the leader and the modules
+are headless followers, so everything the UI controls travels down `CMD`.
+
+## Source Board
+
+The source board is a PlatformIO project. [main.cpp](ROOT/final-array/source-board/src/main.cpp)
+sets up the display and touch with the open-source
+[LovyanGFX](https://github.com/lovyan03/LovyanGFX) library, then hands off to two
+util files:
+
+- [ui.hpp](ROOT/final-array/source-board/include/ui.hpp) draws the three menus and
+  reads touch. A control never talks to the modules directly: it edits a shared
+  `want` struct (angle, depth, volume, apodization, audio source) and calls
+  `sourceChanged()`.
+- [source.hpp](ROOT/final-array/source-board/include/source.hpp) turns `want` into
+  `SYNC` and `CMD`. Both lines come out of the ESP32's **I2S peripheral** at a 40kHz
+  sample rate: the word-select pin is `SYNC`, and the data pin is `CMD`, with each
+  bit repeated four times so one byte lasts 3.125 µs. A task on the second core keeps
+  the DMA (direct memory access) fed, so the CPU doesn't have to directly write
+  the signal.
+  
+> Limiting the `CMD` signal to a byte is not necessary, but was a design decision
+> made early to make transmission simple, robust, and reduce the size of
+> constructed phase delay tables. If I had even one more week to work on this, the
+> first thing I would do is expand the size of the `CMD` byte. 
+
+In tone mode, the stream is a loop of periods carrying the steering angle (gate on)
+alternating with brake periods carrying the volume and depth codes (gate off), which
+is also how a tone gets its pitch. In music mode, the song is read in blocks from the
+microSD card into a ring buffer, and each byte (one of 64 amplitude levels plus one of
+just four steering angles) is sent as that period's `CMD`. Songs are preprocessed on a
+laptop by [music_to_bin.py](ROOT/final-array/modules/music_to_bin.py), using the
+amplitude levels from [dac_levels.py](ROOT/final-array/modules/dac_levels.py),
+written as FAT32 `.bin` files in the card's root. Switching between tone and
+music is announced with a marker byte so the modules know to rebuild.
+
+## Modules
+
+Both modules run the same
+[array24_ui.py](ROOT/final-array/modules/array24_ui.py), and a tiny boot file
+([left](ROOT/final-array/modules/left_boot.py) /
+[right](ROOT/final-array/modules/right_boot.py)) only tells each one which global
+channels (0..11 or 12..23) it owns. 
+
+Each 25µs period is split into 32 **ticks**, defining the resolution at which we
+can change the signal at each bridge. Raising the number of ticks will greatly
+improve array performance at the cost of more memory. 
+
+At boot, the Pico precomputes a table of 32 output
+words for **every possible `CMD` byte** ($2^8$ total): the delay of each channel for that steering
+angle (and focal depth), and when each H-bridge pin goes high, brakes, or goes
+low. The overall size of this table is $32 \text{words} \times 4 \text{B}
+\times 2^8 \text{rows} = 32 \text{kB}$
+After that, no CPU is involved in playing sound: 
+
+1. One PIO state machine waits for the `SYNC` rising edge, samples the 8 `CMD` bits, and
+   pushes the address of that byte's table.
+2. A DMA channel hands that address to a second DMA channel, which streams the 32
+   words into a second PIO state machine.
+3. That state machine writes one word to the H-bridge pins every 1/32 of a carrier
+   period (a phase resolution of 11.25°), restarting at the next `SYNC` edge.
+
+The command received in period $n$ plays in period $n+1$, so the latency is exactly 25 µs.
+The CPU only watches which table is being played to pick up volume, depth, and mode
+changes, and rebuilds the tables when they change. If `SYNC` disappears, (e.g.
+if an upstream module disconnects) then the bridges are not driven. 
+
+---
+
+# Usage
+
+The device is controlled with an LCD touchscreen with three menus: steering,
+music, and settings. 
+
+![UI
+walkthrough](https://drive.google.com/file/d/1OKwMvKYXiXSzcMXr5f-dxN7hxXQIDsqf/view?usp=drive_link)
+
+The steering page supports steering in the horizontal (X) axis and depth (Z)
+axis. Horizontal steering is facilitated by linear phase delays across the
+array, while depth steering is facilitated by quadratic phase factor to form a
+hyperbolic phase delay across the channels. 
+
+A five minute `.bin` music clip takes about 11.6 MB of storage, meaning we could store
+approximately 700 five minute songs on the source board with an 8 GB microSD
+card.
+
+The settings page controls volume and toggles **apodization**, a reweighting of
+the power outputs of channels to drastically reduce side lobes at the cost of a
+wider main lobe. 
 
 ---
 
@@ -97,12 +232,12 @@ utility of duty cycle variation still stands.
     The main precedent for a constructed ultrasonic phased array resembling the
     design of my own is [Lucy
     Fauth](https://hackaday.io/project/159467-open-source-ultrasonic-phased-array).
-    However ultrasonic phased arrays are used commercially, often with
-    nanofabricated CMUT transducers or small diced piezo dies, for medical
-    imaging and brain computer interfaces.
+    Ultrasonic phased arrays are also used commercially in medical
+    imaging and brain computer interfaces, often with
+    nanofabricated CMUT transducers or small diced piezo dies.
 - **What sources did you use?**
   - A complete list of my references and similar work can be found in [the
-    references page](references.md)
+    references page](references.md).
 - **What did you design?**
   - I designed a modular ultrasonic phased array, consisting of a source board —
     a touchscreen UI for steering the beam and memory for storing and
@@ -119,8 +254,8 @@ utility of duty cycle variation still stands.
     JLCPCB.
 - **How much did they cost?**
   - Please refer to the BOM of each system. To summarize, each module costs
-    ~$50, the source board costs $35, and the enclosure costs $25. In total, the
-    final systems cost **~$160**. 
+    $50, the source board costs $35, and the enclosure costs $25. In total, the
+    final built array cost **~$160**. 
 - **What parts and systems were made?**
   - All boards were designed by myself, and the source PCB was fabricated in
     EDS out of a single piece of FR1-Cu stock. The module PCBs were made by
@@ -128,8 +263,7 @@ utility of duty cycle variation still stands.
     in interesting ways.
 - **What tools and processes were used?**
   - Milling for creating boards, soldering + reflow for mounting components,
-    laser cutting acrylic for the enclosure design, 3D printing for the
-    adjustable stand on the enclosure, and embedded programming of each device.
+    laser cutting and 3D printing for the enclosure, and embedded programming of each device.
 - **What questions were answered?**
   - What is the quality of sound that can be played over ultrasound using
     off-the-shelf 10mm transducers? How precise can an ultrasound beam become
@@ -160,5 +294,3 @@ utility of duty cycle variation still stands.
     specialized components (custom transducers, [high voltage
     BGAs](https://www.microchip.com/en-us/product/hv583)), knowledge (FPGA
     programming) or processes (micro soldering).
-
----

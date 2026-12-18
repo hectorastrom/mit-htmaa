@@ -87,6 +87,7 @@ const sizeClasses = {
 //   fit   show the whole photo, bars fill the rest of the window (default)
 //   fill  crop to fill the frame instead (also implied by pos=)
 //   pos=  which part of a cropped photo shows: top, left, "30% 20%", ... (default: center)
+//   raw   no polaroid frame, tilt, or caption: just the plain image at full width
 //   rot=  rotate the photo clockwise by 90, -90, 180 (the frame follows the new orientation)
 const parseOpts = (title = "") => {
   const pos = title.match(/\bpos=(.+?)(?=\s+(?:w=|fit\b|fill\b|rot=)|$)/)?.[1];
@@ -274,6 +275,8 @@ renderer.image = ({ href, title, text }) => {
     ? `<figcaption><b>Figure ${++figNum}</b>: ${text}</figcaption>`
     : "";
   const video = videoSrc(href);
+  if (!video && /(^|\s)raw(\s|$)/.test(title ?? ""))
+    return `<img class="raw-img" src="${imgSrc(href)}" data-fb="${imgFallbacks(href).join("|")}" onerror="${onImgError}" alt="${text.replace(/"/g, "&quot;")}">`;
   if (video)
     return `<figure class="video-embed"><div><iframe src="${video}" allow="fullscreen" allowfullscreen loading="lazy" title="${text || "Video"}"></iframe></div>${caption}</figure>`;
   return `<figure class="${parseOpts(title ?? "").cls}">${polaroid(href, text, title ?? "")}${caption}</figure>`;
@@ -693,7 +696,7 @@ lightbox.innerHTML = `<img alt="">`;
 document.body.append(lightbox);
 const lightboxImg = lightbox.querySelector("img");
 lightbox.addEventListener("click", () => lightbox.close());
-document.querySelectorAll(".polaroid img:not(.tape), .collage-item img").forEach((img) =>
+document.querySelectorAll(".polaroid img:not(.tape), .collage-item img, img.raw-img").forEach((img) =>
   img.addEventListener("click", () => {
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;

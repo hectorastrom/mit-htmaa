@@ -45,6 +45,9 @@ img {
     padding-bottom: 2.5rem;
 }
 
+/* ![alt](img "raw"): plain image, no frame */
+img.raw-img { width: 100%; padding: 0; margin: 1.5rem 0; cursor: zoom-in; }
+
 .img-w-100 { width: 75%; }
 .img-w-50 { width: 45%; }
 .img-w-25 { width: 25%; }

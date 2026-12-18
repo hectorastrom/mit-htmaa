@@ -3,7 +3,7 @@ title: Final Project - References
 post-created: 2026-09-26
 post-updated: 2026-12-14
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 # References
 ### Inspiration

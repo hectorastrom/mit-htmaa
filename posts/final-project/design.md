@@ -3,7 +3,7 @@ title: Final Project - Physical Design
 post-created: 2026-10-19
 post-updated: 2026-12-18
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 # Design
 This page concerns the physical design of the phased array. In particular, I'll

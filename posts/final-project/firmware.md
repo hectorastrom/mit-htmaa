@@ -3,7 +3,7 @@ title: Final Project - Firmware
 post-created: 2026-12-12
 post-updated: 2026-12-18
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 # Firmware
 This section describes the firmware that control both the source board and
@@ -34,7 +34,14 @@ blank state by driving both IN1/IN2=HI on the TB67 H-bridges. Duty cycle $D$ can
 from 0 to just below 1 (at least 2/40,000 bits non-zero, so that a START and END can
 be detected). 
 
-TODO: add interactive staricase widget from notebook.
+Drag the slider to change $D$ and watch the staircase change:
+
+<iframe
+  src="../week-artifacts/final-project/code/signals/staircase.html"
+  title="Interactive staircase wave"
+  loading="lazy"
+  style="width:100%;height:410px;border:0">
+</iframe>
 
 The amplitude of our 40kHz sound wave with a braking period $D$ is
 $$\frac{4V}{\pi}\sin\left(\frac{\pi D}{2}\right).$$
@@ -118,6 +125,27 @@ by everything:
 The source board stores sound and accepts control over XZ steering. It must then
 transmit commands that contain the information needed for modules to replay that
 sound in the correct direction.
+
+## Music Preprocessing
+Music is stored on a 8GB microSD card inserted into the Sense module on the XIAO
+ESP32-S3. Music is preprocessed to minimize distortion when played over
+ultrasound. The preprocessing sequence is:
+
+1. **Resample** to mono, 40kHz (one sample per carrier period)
+1. **Bandpass** 300-5000Hz, so the double integral in SRAM doesn't explode.
+1. **Square-root amplitude modulation** (SRAM) ($m = 0.9$)
+1. **Pre-equalization** to up-weight high frequencies (that would otherwise be
+   attenuated by the narrow transducer bandwidth)
+1. **Fade in/out** to avoid sudden clicks
+1. **Quantization-aware noise shaping** onto the 64 duty levels, pushing
+   quantization noise out of the audio band
+
+One byte per 25µs period is written to a `.bin` file on a microSD card for the
+ESP32 to read from during playback.
+
+This runs offline with
+[music_to_bin.py](ROOT/code/array-tests/music_to_bin.py). The motivation for this process
+was discovered in [signals.ipynb](ROOT/code/signals/signals.ipynb).
 
 ---
 

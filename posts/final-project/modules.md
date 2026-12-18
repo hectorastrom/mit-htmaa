@@ -3,7 +3,7 @@ title: Final Project - Modules
 post-created: 2026-10-31
 post-updated: 2026-12-18
 ---
-> See the [project map](final-project/index.md#map) to see how it all comes together.
+> Lost? See the [root](final-project/index.md) page for an overview of how everything fits together.
 
 # Ultrasonic Phased Array Module
 This page describes the circuit theory, parts, and design for the ultrasonic
